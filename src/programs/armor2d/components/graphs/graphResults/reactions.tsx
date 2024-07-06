@@ -1,5 +1,5 @@
 import { IReactionForGraphic } from '@/programs/armor2d/store/graphics/graphResults'
-import Arrow from '../graphEsquema/arrow'
+import Arrow from '../graphSchema/arrow'
 
 interface Props {
   reactions: IReactionForGraphic[]

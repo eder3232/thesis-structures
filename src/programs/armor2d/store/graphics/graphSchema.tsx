@@ -68,10 +68,10 @@ export const atomGetGraph = atom<IResponse>((get) => {
     const xTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateX
     const zTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateZ
 
-    const inverpValue = 0.25
+    const interpValue = 0.25
 
-    const xText = xFrom + inverpValue * (xTo - xFrom)
-    const zText = zFrom + inverpValue * (zTo - zFrom)
+    const xText = xFrom + interpValue * (xTo - xFrom)
+    const zText = zFrom + interpValue * (zTo - zFrom)
     return {
       name: edge.name,
       coordinates3dName: [xText, zText, 0],

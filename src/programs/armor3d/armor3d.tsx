@@ -12,8 +12,10 @@ import EdgesTable from './components/edgesTable/edgesTable'
 import VerticesErrors from './components/errors/verticesErrors'
 import EdgesErrors from './components/errors/edgesErrors'
 import AreRestrictedOnTop from './components/areRestrictedsOnTop'
-import { atomGetErrors } from './store/errors/errors'
 import Results from './components/results/results'
+import GraphSchema3D from './components/graphs/graphSchema/graphSchema3D'
+
+import { atomGetErrors } from './store/errors/errors'
 
 const Armor3D = () => {
   const [errors] = useAtom(atomGetErrors)
@@ -36,6 +38,8 @@ const Armor3D = () => {
         <VerticesErrors />
         <EdgesErrors />
       </div>
+
+      <GraphSchema3D />
 
       <div className="flex flex-col gap-4">
         <TypographyH2>Resultados: </TypographyH2>

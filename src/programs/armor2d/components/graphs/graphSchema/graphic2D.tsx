@@ -15,7 +15,7 @@ import {
   IForce,
   IReaction,
   atomGetGraph,
-} from '../../../store/graphics/graphEsquema'
+} from '../../../store/graphics/graphSchema'
 import Arrow from './arrow'
 import RollerSuport from './rollerSuport'
 import ArticulatedSuport from './articulatedSuport'
@@ -28,7 +28,7 @@ const Graphic2D = () => {
   // console.log(graph)
   return (
     <div className="w-80 md:w-[500px] bg-primary/10 h-80 md:h-[500px]">
-      <Canvas>
+      <Canvas camera={{ position: [0, 0, 5], up: [0, 0, 1] }}>
         <Content
           points={graph.points}
           lines={graph.lines}
@@ -40,7 +40,7 @@ const Graphic2D = () => {
   )
 }
 
-interface IGraficoArmor2DProps {
+interface IContentProps {
   points: Array<{
     name: string
     coordinates3d: [number, number, number]
@@ -55,12 +55,7 @@ interface IGraficoArmor2DProps {
   reactions: IReaction[]
 }
 
-const Content = ({
-  lines,
-  points,
-  forces,
-  reactions,
-}: IGraficoArmor2DProps) => {
+const Content = ({ lines, points, forces, reactions }: IContentProps) => {
   const { size, viewport } = useThree()
   const font2 = useFont('/font/Anta_Regular.json')
 
@@ -101,7 +96,7 @@ const Content = ({
   // console.log(reactions)
 
   return (
-    <>
+    <group>
       {/* <OrthographicCamera
         ref={camera}
         makeDefault
@@ -221,7 +216,7 @@ const Content = ({
           size={0.4}
         /> */}
       </group>
-    </>
+    </group>
   )
 }
 
