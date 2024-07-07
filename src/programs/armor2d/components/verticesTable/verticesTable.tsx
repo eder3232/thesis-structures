@@ -65,9 +65,9 @@ const VerticesTable = () => {
               <TableHead className="eder-head-text" colSpan={2}>
                 Restringido
               </TableHead>
-              <TableHead className="eder-head-text" rowSpan={2}>
+              {/* <TableHead className="eder-head-text" rowSpan={2}>
                 Condiciones especiales
-              </TableHead>
+              </TableHead> */}
               {areDofDefinedByUser && (
                 <TableHead className="eder-head-text" colSpan={2}>
                   Grado de libertad
@@ -353,14 +353,14 @@ const VerticesTable = () => {
                     }
                   />
                 </TableCell>
-
+                {/* 
                 <TableCell className="text-center">
                   <SpecialConditions
                     index={index}
                     valueX={vertex.isRestrictedX}
                     valueZ={vertex.isRestrictedZ}
                   />
-                </TableCell>
+                </TableCell> */}
 
                 {areDofDefinedByUser && (
                   <>

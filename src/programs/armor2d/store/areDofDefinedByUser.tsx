@@ -2,7 +2,7 @@ import { atom } from 'jotai'
 import { atomSetVerticesResetDofs } from './vertices'
 import { atomGetAreRestrictedOnTop } from './areRestrictedsOnTop'
 
-const atomAreDofDefinedByUser = atom(true)
+const atomAreDofDefinedByUser = atom(false)
 
 export const atomGetAreDofDefinedByUser = atom((get) =>
   get(atomAreDofDefinedByUser)
