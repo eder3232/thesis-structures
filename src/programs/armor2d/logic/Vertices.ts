@@ -1,24 +1,29 @@
+export interface ICoordinates<T> {
+  x: T
+  z: T
+}
+
 export interface IVertex {
   id: string
-  coordinates: { x: number; z: number }
-  forces: { x: number; z: number }
-  displacements: { x: number; z: number }
-  isRestricted: { x: boolean; z: boolean }
+  coordinates: ICoordinates<number>
+  forces: ICoordinates<number>
+  displacements: ICoordinates<number>
+  isRestricted: ICoordinates<boolean>
   DOF: {
     x: { internal: number; user: number }
     z: { internal: number; user: number }
   }
-  springs: { x: number; z: number }
+  springs: ICoordinates<number>
 }
 
 interface IInputVertex {
   id: string
-  coordinates: { x: number; z: number }
-  forces: { x: number; z: number }
-  displacements: { x: number; z: number }
-  isRestricted: { x: boolean; z: boolean }
-  userDOF?: { x: number; z: number }
-  springs: { x: number; z: number }
+  coordinates: ICoordinates<number>
+  forces: ICoordinates<number>
+  displacements: ICoordinates<number>
+  isRestricted: ICoordinates<boolean>
+  userDOF?: ICoordinates<number>
+  springs: ICoordinates<number>
 }
 
 export interface IVerticesUtils {
