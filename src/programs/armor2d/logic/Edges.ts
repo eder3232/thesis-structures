@@ -38,12 +38,6 @@ interface IInputEdge {
   elasticity: number
 }
 
-export interface IEdgesGetData {
-  edges: Map<string, IEdge>
-  vertices: Map<string, IVertex>
-  utils: IVerticesUtils
-}
-
 export class Edges {
   data = new Map<string, IEdge>()
   vertices: Map<string, IVertex>
@@ -134,7 +128,7 @@ export class Edges {
     })
   }
 
-  getData(): IEdgesGetData {
+  getData() {
     return {
       edges: this.data,
       vertices: this.vertices,
@@ -142,3 +136,5 @@ export class Edges {
     }
   }
 }
+
+export type IEdgesGetData = ReturnType<typeof Edges.prototype.getData>
