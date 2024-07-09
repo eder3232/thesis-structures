@@ -1,6 +1,6 @@
 export interface IAxisCoordinates<T> {
   x: T
-  z: T
+  y: T
 }
 
 export interface IAxisDOF<T> {

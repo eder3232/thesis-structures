@@ -81,17 +81,25 @@ export class Edges {
 
     //Valores necesarios
     const fromX = this.vertices.get(from)!.coordinates['x']
-    const fromZ = this.vertices.get(from)!.coordinates['z']
+    const fromY = this.vertices.get(from)!.coordinates['y']
 
     const toX = this.vertices.get(to)!.coordinates['x']
-    const toZ = this.vertices.get(to)!.coordinates['z']
+    const toY = this.vertices.get(to)!.coordinates['y']
 
     const lengthEdge = Math.sqrt(
-      Math.pow(toX - fromX, 2) + Math.pow(toZ - fromZ, 2)
+      Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2)
     )
 
+    console.log({
+      fromX,
+      fromY,
+      toX,
+      toY,
+      lengthEdge,
+    })
+
     const cos = (toX - fromX) / lengthEdge
-    const sin = (toZ - fromZ) / lengthEdge
+    const sin = (toY - fromY) / lengthEdge
     const ea_l = (elasticity * area) / lengthEdge
 
     const DOF: IDOF = {
@@ -139,8 +147,8 @@ export class Edges {
       coordinates: {
         xi: fromX,
         xj: toX,
-        zi: fromZ,
-        zj: toZ,
+        zi: fromY,
+        zj: toY,
       },
     })
   }

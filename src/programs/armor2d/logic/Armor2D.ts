@@ -122,7 +122,7 @@ export class Armor2D {
       dofUnrestricted: u,
       dofTotal: t,
       dofForVertex: dofForVertex,
-      lengthTableDOF: 2 * dofForVertex,
+      lengthTableDOF: edgesData.utils.axisDOF.length * dofForVertex,
       isRestrictedAbove: true,
     }
 
