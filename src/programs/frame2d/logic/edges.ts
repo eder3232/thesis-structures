@@ -1,4 +1,9 @@
-import { IVertex, IVerticesGetData, IVerticesUtils } from './vertices'
+import {
+  IAxisCoordinates,
+  IVertex,
+  IVerticesGetData,
+  IVerticesUtils,
+} from './vertices'
 
 interface IInputBase {
   id: string
@@ -37,10 +42,8 @@ export interface IEdge extends IInputBase {
   cos: number
   DOF: IDOF
   coordinates: {
-    xi: number
-    xj: number
-    zi: number
-    zj: number
+    i: IAxisCoordinates<number>
+    j: IAxisCoordinates<number>
   }
 }
 
@@ -90,14 +93,6 @@ export class Edges {
       Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2)
     )
 
-    console.log({
-      fromX,
-      fromY,
-      toX,
-      toY,
-      lengthEdge,
-    })
-
     const cos = (toX - fromX) / lengthEdge
     const sin = (toY - fromY) / lengthEdge
     const ea_l = (elasticity * area) / lengthEdge
@@ -145,10 +140,8 @@ export class Edges {
       cos,
       DOF,
       coordinates: {
-        xi: fromX,
-        xj: toX,
-        zi: fromY,
-        zj: toY,
+        i: { x: fromX, y: fromY },
+        j: { x: toX, y: toY },
       },
     })
   }
