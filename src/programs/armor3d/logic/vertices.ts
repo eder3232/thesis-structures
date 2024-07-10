@@ -1,36 +1,39 @@
-export interface ICoordinates<T> {
+export interface IAxisCoordinates<T> {
   x: T
   y: T
   z: T
 }
 
-export interface IVertex {
+export interface IAxisDOF<T> {
+  x: T
+  y: T
+  z: T
+}
+
+interface IVertexBase {
   id: string
-  coordinates: ICoordinates<number>
-  forces: ICoordinates<number>
-  displacements: ICoordinates<number>
-  isRestrained: ICoordinates<boolean>
+  coordinates: IAxisCoordinates<number>
+  forces: IAxisDOF<number>
+  displacements: IAxisDOF<number>
+  isRestrained: IAxisDOF<boolean>
+  springs: IAxisDOF<number>
+}
+
+export interface IVertex extends IVertexBase {
   DOF: {
     x: { internal: number; user: number }
     y: { internal: number; user: number }
     z: { internal: number; user: number }
   }
-  springs: ICoordinates<number>
 }
 
-interface IInputVertex {
-  id: string
-  coordinates: ICoordinates<number>
-  forces: ICoordinates<number>
-  displacements: ICoordinates<number>
-  springs: ICoordinates<number>
-  isRestrained: ICoordinates<boolean>
-  userDOF?: ICoordinates<number>
+interface IInputVertex extends IVertexBase {
+  userDOF?: IAxisDOF<number>
 }
 
 export interface IVerticesUtils {
-  axis: ReadonlyArray<'x' | 'y' | 'z'>
-  // axisDOF: ReadonlyArray<'x' | 'y' | 'z'>
+  axisCoordinates: ReadonlyArray<'x' | 'y' | 'z'>
+  axisDOF: ReadonlyArray<'x' | 'y' | 'z'>
   restrictedDOF: number
   unrestrictedDOF: number
   totalDOF: number
@@ -44,8 +47,8 @@ export class Vertices {
   data = new Map<string, IVertex>()
 
   utils: IVerticesUtils = {
-    axis: ['x', 'y', 'z'],
-    // axisDOF: ['x', 'y', 'z'],
+    axisCoordinates: ['x', 'y', 'z'],
+    axisDOF: ['x', 'y', 'z'],
     restrictedDOF: 0,
     unrestrictedDOF: 0,
     totalDOF: 0,
@@ -81,7 +84,7 @@ export class Vertices {
       )
     }
     // Verificar que los grados de libertad restringidos no tengan una fuerza aplicada
-    for (const a of this.utils.axis) {
+    for (const a of this.utils.axisCoordinates) {
       if (isRestrained[a] === true && forces[a] !== 0) {
         throw new Error(
           `El vertice con el ${id} tiene un grado de libertad restringido con una fuerza aplicada. No puede haber una fuerza aplicada en un grado de libertad restringido.`
@@ -94,7 +97,7 @@ export class Vertices {
       }
     }
     // Verificar si un grado de libertad que posee un resorte, no este restringido.
-    for (const a of this.utils.axis) {
+    for (const a of this.utils.axisCoordinates) {
       if (springs[a] !== 0 && isRestrained[a] === true) {
         throw new Error(
           `El vertices ${id}en el eje ${a} tiene un resortes y está restringido, el grado de libertad no puede estar restringido, ya que de ser asi calculariamos la reacción, pero lo que queremos calcular en ese grado de libertad es el desplazamiento, con el que podras calcular la fuerza interna del resorte.`
@@ -103,7 +106,7 @@ export class Vertices {
     }
     // Contando grados de libertad
 
-    for (const axis of this.utils.axis) {
+    for (const axis of this.utils.axisCoordinates) {
       if (isRestrained[axis]) {
         this.utils.restrictedDOF += 1
       } else {
@@ -123,18 +126,18 @@ export class Vertices {
     //   z: { internal: 0, user: userDOF['z'] },
     // }
 
-    const enumerator = this.data.size * this.utils.axis.length
+    const enumerator = this.data.size * this.utils.axisCoordinates.length
 
-    for (const [index, element] of this.utils.axis.entries()) {
+    for (const [index, element] of this.utils.axisCoordinates.entries()) {
       DOF[element].internal = enumerator + index
     }
 
     if (this.settings.userHasDefinedDOF && userDOF) {
-      for (const axis of this.utils.axis) {
+      for (const axis of this.utils.axisCoordinates) {
         DOF[axis].user = userDOF[axis]
       }
     } else {
-      for (const axis of this.utils.axis) {
+      for (const axis of this.utils.axisCoordinates) {
         DOF[axis].user = DOF[axis].internal + 1
       }
     }

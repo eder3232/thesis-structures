@@ -1,7 +1,7 @@
 import { atom } from 'jotai'
 import { IErrorLogic } from '../interfaces/errors'
 import { Armor3D, ILocalArrays, IOrderDOF } from '../logic/armor3D'
-import { Edges } from '../logic/edges'
+import { Edges, IEdgesGetData } from '../logic/edges'
 import { Vertices } from '../logic/vertices'
 import { atomGetAreDofDefinedByUser } from './areDofDefinedByUser'
 import { atomGetAreRestrictedOnTop } from './areRestrictedsOnTop'
@@ -61,12 +61,28 @@ interface IResponse {
   errors: IErrorLogic[]
 
   results: ISpringsResults
+
+  data: IEdgesGetData
 }
 
 export const atomGetResults = atom<IResponse>((get) => {
   const response: IResponse = {
     status: 'ok',
     errors: [],
+    data: {
+      vertices: new Map(),
+      edges: new Map(),
+      verticesUtils: {
+        axisCoordinates: ['x', 'z'],
+        axisDOF: ['x', 'z'],
+        restrictedDOF: 0,
+        unrestrictedDOF: 0,
+        totalDOF: 0,
+      },
+      verticesSettings: {
+        userHasDefinedDOF: false,
+      },
+    },
     results: {
       locals: new Map(),
       orderDOF: [],
@@ -195,6 +211,9 @@ export const atomGetResults = atom<IResponse>((get) => {
     response.status = status
     return response
   }
+
+  //TODO VERIFICAR:
+  response.data = edges.getData()
 
   // Creando la instancia de clase Armor2D
 

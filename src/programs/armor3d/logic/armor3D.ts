@@ -104,7 +104,7 @@ export class Armor3D {
     this.verticesSettings = edgesData.verticesSettings
     this.edges = edgesData.edges
 
-    const dofForVertex = this.verticesUtils.axis.length
+    const dofForVertex = this.verticesUtils.axisCoordinates.length
 
     const u = this.verticesUtils.unrestrictedDOF
     const r = this.verticesUtils.restrictedDOF
@@ -201,7 +201,7 @@ export class Armor3D {
 
   generateDataArray() {
     for (const [key, value] of this.vertices) {
-      this.verticesUtils.axis.map((a) => {
+      this.verticesUtils.axisCoordinates.map((a) => {
         const dataPartial: Partial<IDataArray> = {}
         dataPartial.name = `Node-${key}-${a}`
         dataPartial.dofInternal = value.DOF[a]['internal']
@@ -281,7 +281,7 @@ export class Armor3D {
 
   assembler(e: ILocalArrays, global: number[][]) {
     const copyGlobal = structuredClone(global)
-    const lengthTableDOF = this.verticesUtils.axis.length * 2
+    const lengthTableDOF = this.verticesUtils.axisCoordinates.length * 2
     for (let i = 0; i < lengthTableDOF; i++) {
       const row = this.utils.dofPointerInDataArray.get(e.tableDOF[i])
       for (let j = 0; j < lengthTableDOF; j++) {

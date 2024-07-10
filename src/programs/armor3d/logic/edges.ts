@@ -2,7 +2,7 @@ import {
   IVertex,
   IVerticesUtils,
   IVerticesSettings,
-  ICoordinates,
+  IAxisCoordinates,
   IVerticesGetData,
 } from './vertices'
 
@@ -28,8 +28,8 @@ export interface IEdge {
   cz: number
   DOF: IDOF
   coordinates: {
-    i: ICoordinates
-    j: ICoordinates
+    i: IAxisCoordinates<number>
+    j: IAxisCoordinates<number>
   }
 }
 
@@ -97,13 +97,13 @@ export class Edges {
       table: [],
     }
 
-    this.verticesUtils.axis.map((a) =>
+    this.verticesUtils.axisCoordinates.map((a) =>
       DOF.table.push({
         internal: this.vertices.get(from)!.DOF[a].internal,
         user: this.vertices.get(from)!.DOF[a].user,
       })
     )
-    this.verticesUtils.axis.map((a) =>
+    this.verticesUtils.axisCoordinates.map((a) =>
       DOF.table.push({
         internal: this.vertices.get(to)!.DOF[a].internal,
         user: this.vertices.get(to)!.DOF[a].user,

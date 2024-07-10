@@ -3,6 +3,7 @@ import { atomGetErrors } from '../errors/errors'
 import { atomGetVertices } from '../vertices'
 import { atomGetEdges } from '../edges'
 import { ICoordinate3D } from '../../interfaces/utils'
+import { atomGetResults } from '../results'
 
 type IStatus = 'prevalidationError' | 'ok'
 
@@ -43,29 +44,29 @@ export const atomGetGraphSchema = atom((get) => {
     return response
   }
 
-  const vertices = get(atomGetVertices)
-  const edges = get(atomGetEdges)
+  const results = get(atomGetResults)
 
-  response.points = vertices.map((vertex) => ({
-    name: vertex.name,
-    coordinates3d: [vertex.coordinateX, vertex.coordinateY, vertex.coordinateZ],
+  const edges = results.data.edges
+  // const vertices = get(atomGetVertices)
+  const vertices = results.data.vertices
+
+  response.points = Array.from(vertices.values()).map((vertex) => ({
+    name: vertex.id,
+    coordinates3d: [
+      vertex.coordinates.x,
+      vertex.coordinates.y,
+      vertex.coordinates.z,
+    ],
   }))
 
-  response.lines = edges.map((edge) => {
-    const xFrom = vertices.find(
-      (vertex) => vertex.name === edge.from
-    )!.coordinateX
-    const xTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateX
+  response.lines = Array.from(edges.values()).map((edge) => {
+    const xFrom = edge.coordinates.i.x
+    const yFrom = edge.coordinates.i.y
+    const zFrom = edge.coordinates.i.z
 
-    const yFrom = vertices.find(
-      (vertex) => vertex.name === edge.from
-    )!.coordinateY
-    const yTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateY
-
-    const zFrom = vertices.find(
-      (vertex) => vertex.name === edge.from
-    )!.coordinateZ
-    const zTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateZ
+    const xTo = edge.coordinates.j.x
+    const yTo = edge.coordinates.j.y
+    const zTo = edge.coordinates.j.z
 
     const interpValue = 0.25
 
@@ -74,7 +75,7 @@ export const atomGetGraphSchema = atom((get) => {
     const zText = zFrom + interpValue * (zTo - zFrom)
 
     return {
-      name: edge.name,
+      name: edge.id,
       coordinates3dName: [xText, yText, zText],
       coordinates3dFrom: [xFrom, yFrom, zFrom],
       coordinates3dTo: [xTo, yTo, zTo],
@@ -86,19 +87,19 @@ export const atomGetGraphSchema = atom((get) => {
 
   const forces: IForce[] = []
 
-  vertices.map((vertex) => {
+  Array.from(vertices.values()).map((vertex) => {
     const obj: IForce = {
       forceValue: 0,
       applicationPoint: [
-        vertex.coordinateX,
-        vertex.coordinateY,
-        vertex.coordinateZ,
+        vertex.coordinates.x,
+        vertex.coordinates.y,
+        vertex.coordinates.z,
       ],
       directorCosines: [0, 0, 0],
     }
-    if (vertex.forceX !== 0) {
-      obj.forceValue = vertex.forceX
-      if (vertex.forceX > 0) {
+    if (vertex.forces.x !== 0) {
+      obj.forceValue = vertex.forces.x
+      if (vertex.forces.x > 0) {
         obj.directorCosines = [0, 0, 270]
       } else {
         obj.directorCosines = [0, 0, 90]
@@ -107,19 +108,19 @@ export const atomGetGraphSchema = atom((get) => {
     }
   })
 
-  vertices.map((vertex) => {
+  Array.from(vertices.values()).map((vertex) => {
     const obj: IForce = {
       forceValue: 0,
       applicationPoint: [
-        vertex.coordinateX,
-        vertex.coordinateY,
-        vertex.coordinateZ,
+        vertex.coordinates.x,
+        vertex.coordinates.y,
+        vertex.coordinates.z,
       ],
       directorCosines: [0, 0, 0],
     }
-    if (vertex.forceY !== 0) {
-      obj.forceValue = vertex.forceY
-      if (vertex.forceY > 0) {
+    if (vertex.forces.y !== 0) {
+      obj.forceValue = vertex.forces.y
+      if (vertex.forces.y > 0) {
         obj.directorCosines = [0, 0, 0]
       } else {
         obj.directorCosines = [180, 0, 0]
@@ -128,20 +129,20 @@ export const atomGetGraphSchema = atom((get) => {
     }
   })
 
-  vertices.map((vertex) => {
+  Array.from(vertices.values()).map((vertex) => {
     const obj: IForce = {
       forceValue: 0,
       applicationPoint: [
-        vertex.coordinateX,
-        vertex.coordinateY,
-        vertex.coordinateZ,
+        vertex.coordinates.x,
+        vertex.coordinates.y,
+        vertex.coordinates.z,
       ],
       directorCosines: [0, 0, 0],
     }
 
-    if (vertex.forceZ !== 0) {
-      obj.forceValue = vertex.forceZ
-      if (vertex.forceZ > 0) {
+    if (vertex.forces.z !== 0) {
+      obj.forceValue = vertex.forces.z
+      if (vertex.forces.z > 0) {
         obj.directorCosines = [90, 0, 0]
       } else {
         obj.directorCosines = [-90, 0, 0]
