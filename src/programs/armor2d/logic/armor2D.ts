@@ -1,6 +1,6 @@
 import { twoDimensionalArray } from '../utils/twoDimensionalArray'
-import { IEdge, IEdgesGetData } from './Edges'
-import { IVertex, IVerticesUtils } from './Vertices'
+import { IEdge, IEdgesGetData } from './edges'
+import { IVertex, IVerticesUtils } from './vertices'
 
 import { add, inv, multiply, subtract, transpose, zeros } from 'mathjs'
 import { tablePrinter } from '../utils/printer'
@@ -109,7 +109,7 @@ export class Armor2D {
   constructor(edgesData: IEdgesGetData) {
     this.vertices = structuredClone(edgesData.vertices)
     this.edges = structuredClone(edgesData.edges)
-    this.verticesUtils = structuredClone(edgesData.utils)
+    this.verticesUtils = structuredClone(edgesData.verticesUtils)
 
     const dofForVertex = this.verticesUtils.axisDOF.length
 
@@ -122,7 +122,7 @@ export class Armor2D {
       dofUnrestricted: u,
       dofTotal: t,
       dofForVertex: dofForVertex,
-      lengthTableDOF: edgesData.utils.axisDOF.length * dofForVertex,
+      lengthTableDOF: edgesData.verticesUtils.axisDOF.length * dofForVertex,
       isRestrictedAbove: true,
     }
 

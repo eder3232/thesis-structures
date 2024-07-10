@@ -1,4 +1,10 @@
-import { IVertex, IVerticesGetData, IVerticesUtils } from './Vertices'
+import {
+  IAxisCoordinates,
+  IVertex,
+  IVerticesGetData,
+  IVerticesSettings,
+  IVerticesUtils,
+} from './vertices'
 
 export interface IEdge {
   id: string
@@ -12,10 +18,8 @@ export interface IEdge {
   from: string
   to: string
   coordinates: {
-    xi: number
-    xj: number
-    zi: number
-    zj: number
+    i: IAxisCoordinates<number>
+    j: IAxisCoordinates<number>
   }
 }
 
@@ -42,9 +46,11 @@ export class Edges {
   data = new Map<string, IEdge>()
   vertices: Map<string, IVertex>
   utils: IVerticesUtils
+  verticesSettings: IVerticesSettings
   constructor(vertices: IVerticesGetData) {
     this.vertices = vertices.data
     this.utils = vertices.utils
+    this.verticesSettings = vertices.settings
   }
   add({ id, from, to, area, elasticity }: IInputEdge) {
     // Validaciones
@@ -120,10 +126,14 @@ export class Edges {
       from,
       to,
       coordinates: {
-        xi: fromX,
-        xj: toX,
-        zi: fromZ,
-        zj: toZ,
+        i: {
+          x: fromX,
+          z: fromZ,
+        },
+        j: {
+          x: toX,
+          z: toZ,
+        },
       },
     })
   }
@@ -132,7 +142,8 @@ export class Edges {
     return {
       edges: this.data,
       vertices: this.vertices,
-      utils: this.utils,
+      verticesUtils: this.utils,
+      verticesSettings: this.verticesSettings,
     }
   }
 }

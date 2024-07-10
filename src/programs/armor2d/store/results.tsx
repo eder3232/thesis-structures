@@ -1,13 +1,13 @@
 import { atom } from 'jotai'
 import { IErrorLogic } from '../interfaces/errors'
-import { ILocalArrays, IOrderDOF } from '../logic/Armor2D'
+import { ILocalArrays, IOrderDOF } from '../logic/armor2D'
 import { atomGetEdgesErrors } from './errors/edgesErrors'
 import { atomGetVertices } from './vertices'
 import { atomGetEdges } from './edges'
 import { atomGetAreRestrictedOnTop } from './areRestrictedsOnTop'
-import { Vertices } from '../logic/Vertices'
-import { Edges, IEdgesGetData } from '../logic/Edges'
-import { Armor2D } from '../logic/Armor2D'
+import { Vertices } from '../logic/vertices'
+import { Edges, IEdgesGetData } from '../logic/edges'
+import { Armor2D } from '../logic/armor2D'
 import { atomGetAreDofDefinedByUser } from './areDofDefinedByUser'
 
 interface IArmor2DResults {
@@ -82,12 +82,15 @@ export const atomGetResults = atom<IResponse>((get) => {
     data: {
       vertices: new Map(),
       edges: new Map(),
-      utils: {
+      verticesUtils: {
         axis: ['x', 'z'],
         axisDOF: ['x', 'z'],
         restrictedDOF: 0,
         unrestrictedDOF: 0,
         totalDOF: 0,
+      },
+      verticesSettings: {
+        userHasDefinedDOF: false,
       },
     },
     results: {
@@ -220,7 +223,8 @@ export const atomGetResults = atom<IResponse>((get) => {
 
   response.data.vertices = edges.getData().vertices
   response.data.edges = edges.getData().edges
-  response.data.utils = edges.getData().utils
+  response.data.verticesUtils = edges.getData().verticesUtils
+  response.data.verticesSettings = edges.getData().verticesSettings
 
   // Creando la instancia de clase Armor2D
 

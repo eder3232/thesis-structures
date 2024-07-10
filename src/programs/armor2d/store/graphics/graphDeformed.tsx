@@ -122,13 +122,13 @@ export const atomGetGraphResults = atom<IResponse>((get) => {
       ),
       coordinates: [
         [
-          edge.coordinates.xi + xDeltaFrom * factorScale,
-          edge.coordinates.zi + zDeltaFrom * factorScale,
+          edge.coordinates.i.x + xDeltaFrom * factorScale,
+          edge.coordinates.i.z + zDeltaFrom * factorScale,
           0,
         ],
         [
-          edge.coordinates.xj + xDeltaTo * factorScale,
-          edge.coordinates.zj + zDeltaTo * factorScale,
+          edge.coordinates.j.x + xDeltaTo * factorScale,
+          edge.coordinates.j.z + zDeltaTo * factorScale,
           0,
         ],
       ],
@@ -139,7 +139,7 @@ export const atomGetGraphResults = atom<IResponse>((get) => {
   const reactions: IReactionForGraphic[] = []
 
   Array.from(vertices.values()).map((vertex) => {
-    results.data.utils.axisDOF.map((axis) => {
+    results.data.verticesUtils.axisDOF.map((axis) => {
       if (vertex.isRestricted[axis]) {
         reactions.push({
           applicationPoint: [vertex.coordinates.x, vertex.coordinates.z, 0],

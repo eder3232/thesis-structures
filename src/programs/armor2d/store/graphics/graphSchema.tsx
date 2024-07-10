@@ -3,6 +3,7 @@ import { atomGetErrors } from '../errors/errors'
 import { atomGetVertices } from '../vertices'
 import { atomGetEdges } from '../edges'
 import { ICoordinate3D } from '../../interfaces/utils'
+import { atomGetResults } from '../results'
 
 type IStatus = 'prevalidationError' | 'ok'
 
@@ -50,30 +51,29 @@ export const atomGetGraph = atom<IResponse>((get) => {
     return response
   }
 
-  const vertices = get(atomGetVertices)
-  const edges = get(atomGetEdges)
+  const results = get(atomGetResults)
 
-  response.points = vertices.map((vertex) => ({
-    name: vertex.name,
-    coordinates3d: [vertex.coordinateX, vertex.coordinateZ, 0],
+  const edges = results.data.edges
+  // const vertices = get(atomGetVertices)
+  const vertices = results.data.vertices
+
+  response.points = Array.from(vertices.values()).map((vertex) => ({
+    name: vertex.id,
+    coordinates3d: [vertex.coordinates.x, vertex.coordinates.z, 0],
   }))
 
-  response.lines = edges.map((edge) => {
-    const xFrom = vertices.find(
-      (vertex) => vertex.name === edge.from
-    )!.coordinateX
-    const zFrom = vertices.find(
-      (vertex) => vertex.name === edge.from
-    )!.coordinateZ
-    const xTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateX
-    const zTo = vertices.find((vertex) => vertex.name === edge.to)!.coordinateZ
+  response.lines = Array.from(edges.values()).map((edge) => {
+    const xFrom = edge.coordinates.i.x
+    const zFrom = edge.coordinates.i.z
+    const xTo = edge.coordinates.j.x
+    const zTo = edge.coordinates.j.z
 
     const interpValue = 0.25
 
     const xText = xFrom + interpValue * (xTo - xFrom)
     const zText = zFrom + interpValue * (zTo - zFrom)
     return {
-      name: edge.name,
+      name: edge.id,
       coordinates3dName: [xText, zText, 0],
       coordinates3dFrom: [xFrom, zFrom, 0],
       coordinates3dTo: [xTo, zTo, 0],
@@ -88,15 +88,15 @@ export const atomGetGraph = atom<IResponse>((get) => {
   // z = 270, mirando hacia la derecha
   // O sea parte del eje
 
-  vertices.map((vertex) => {
+  Array.from(vertices.values()).map((vertex) => {
     const obj: IForce = {
       forceValue: 0,
-      applicationPoint: [vertex.coordinateX, vertex.coordinateZ, 0],
+      applicationPoint: [vertex.coordinates.x, vertex.coordinates.z, 0],
       directorCosines: [0, 0, 0],
     }
-    if (vertex.forceX !== 0) {
-      obj.forceValue = vertex.forceX
-      if (vertex.forceX > 0) {
+    if (vertex.forces.x !== 0) {
+      obj.forceValue = vertex.forces.x
+      if (vertex.forces.x > 0) {
         obj.directorCosines = [0, 0, 270]
       } else {
         obj.directorCosines = [0, 0, 90]
@@ -104,16 +104,16 @@ export const atomGetGraph = atom<IResponse>((get) => {
       forces.push(obj)
     }
   })
-  vertices.map((vertex) => {
+  Array.from(vertices.values()).map((vertex) => {
     const obj: IForce = {
       forceValue: 0,
-      applicationPoint: [vertex.coordinateX, vertex.coordinateZ, 0],
+      applicationPoint: [vertex.coordinates.x, vertex.coordinates.z, 0],
       directorCosines: [0, 0, 0],
     }
 
-    if (vertex.forceZ !== 0) {
-      obj.forceValue = vertex.forceZ
-      if (vertex.forceZ > 0) {
+    if (vertex.forces.z !== 0) {
+      obj.forceValue = vertex.forces.z
+      if (vertex.forces.z > 0) {
         obj.directorCosines = [0, 0, 0]
       } else {
         obj.directorCosines = [0, 0, 180]
@@ -126,18 +126,18 @@ export const atomGetGraph = atom<IResponse>((get) => {
 
   const reactions: IReaction[] = []
 
-  vertices.map((vertex) => {
+  Array.from(vertices.values()).map((vertex) => {
     let existSuport = true
     const obj: IReaction = {
       reactionType: 'rollerSuport',
-      applicationPoint: [vertex.coordinateX, vertex.coordinateZ, 0],
+      applicationPoint: [vertex.coordinates.x, vertex.coordinates.z, 0],
       directorCosines: [0, 0, 0],
     }
-    if (vertex.isRestrictedX && vertex.isRestrictedZ) {
+    if (vertex.isRestricted.x && vertex.isRestricted.z) {
       obj.reactionType = 'articulatedSuport'
-    } else if (vertex.isRestrictedX) {
+    } else if (vertex.isRestricted.x) {
       obj.directorCosines = [0, 0, 90]
-    } else if (vertex.isRestrictedZ) {
+    } else if (vertex.isRestricted.z) {
       obj.directorCosines = [0, 0, 0]
     } else {
       existSuport = false

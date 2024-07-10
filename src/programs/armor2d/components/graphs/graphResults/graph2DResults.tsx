@@ -9,7 +9,6 @@ import {
   useFont,
 } from '@react-three/drei'
 import { useAtom } from 'jotai'
-import { useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import {
   IBar,

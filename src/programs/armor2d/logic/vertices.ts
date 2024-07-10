@@ -1,29 +1,30 @@
-export interface ICoordinates<T> {
+export interface IAxisCoordinates<T> {
+  x: T
+  z: T
+}
+export interface IAxisDOF<T> {
   x: T
   z: T
 }
 
-export interface IVertex {
+interface IVertexBase {
   id: string
-  coordinates: ICoordinates<number>
-  forces: ICoordinates<number>
-  displacements: ICoordinates<number>
-  isRestricted: ICoordinates<boolean>
+  coordinates: IAxisCoordinates<number>
+  forces: IAxisCoordinates<number>
+  displacements: IAxisCoordinates<number>
+  isRestricted: IAxisCoordinates<boolean>
+  springs: IAxisCoordinates<number>
+}
+
+export interface IVertex extends IVertexBase {
   DOF: {
     x: { internal: number; user: number }
     z: { internal: number; user: number }
   }
-  springs: ICoordinates<number>
 }
 
-interface IInputVertex {
-  id: string
-  coordinates: ICoordinates<number>
-  forces: ICoordinates<number>
-  displacements: ICoordinates<number>
-  isRestricted: ICoordinates<boolean>
-  userDOF?: ICoordinates<number>
-  springs: ICoordinates<number>
+interface IInputVertex extends IVertexBase {
+  userDOF?: IAxisDOF<number>
 }
 
 export interface IVerticesUtils {
@@ -32,11 +33,6 @@ export interface IVerticesUtils {
   restrictedDOF: number
   unrestrictedDOF: number
   totalDOF: number
-}
-
-export interface IVerticesGetData {
-  data: Map<string, IVertex>
-  utils: IVerticesUtils
 }
 
 export interface IVerticesSettings {
@@ -146,10 +142,13 @@ export class Vertices {
     })
   }
 
-  getData(): IVerticesGetData {
+  getData() {
     return {
       data: this.data,
       utils: this.utils,
+      settings: this.settings,
     }
   }
 }
+
+export type IVerticesGetData = ReturnType<typeof Vertices.prototype.getData>

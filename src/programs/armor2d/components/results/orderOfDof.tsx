@@ -8,7 +8,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 
-import { IOrderDOF } from '../../logic/Armor2D'
+import { IOrderDOF } from '../../logic/armor2D'
 
 interface Props {
   orderOfDof: IOrderDOF[]
