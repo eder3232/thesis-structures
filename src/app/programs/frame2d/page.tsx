@@ -1,9 +1,9 @@
-import Frame2D from '@/programs/frame2d/frame2D'
+import Frame2DComponent from '@/programs/frame2d/frame2D'
 
 const Page = () => {
   return (
     <div>
-      <Frame2D />
+      <Frame2DComponent />
     </div>
   )
 }

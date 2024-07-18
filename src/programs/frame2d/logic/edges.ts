@@ -1,5 +1,6 @@
 import {
   IAxisCoordinates,
+  IAxisDOF,
   IVertex,
   IVerticesGetData,
   IVerticesUtils,
@@ -12,17 +13,12 @@ interface IInputBase {
   inertia: number
   from: string
   to: string
-}
-interface IInputEdge extends IInputBase {
   fixedEndMoments: {
-    ix: number
-    iy: number
-    iz: number
-    jx: number
-    jy: number
-    jz: number
+    i: IAxisDOF<number>
+    j: IAxisDOF<number>
   }
 }
+interface IInputEdge extends IInputBase {}
 
 interface IDOF {
   string: {
@@ -139,6 +135,7 @@ export class Edges {
       sin,
       cos,
       DOF,
+      fixedEndMoments,
       coordinates: {
         i: { x: fromX, y: fromY },
         j: { x: toX, y: toY },
