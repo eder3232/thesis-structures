@@ -21,4 +21,11 @@ export const programs = [
     imageURL: '/programs/armor3d.png',
     status: 'En desarrollo',
   },
+  {
+    name: 'Pórticos 2D',
+    description: 'Programa para resolver pórticos en dos dimensiones.',
+    path: '/programs/frame2d',
+    imageURL: '/programs/frame2d.png',
+    status: 'En desarrollo',
+  },
 ]
