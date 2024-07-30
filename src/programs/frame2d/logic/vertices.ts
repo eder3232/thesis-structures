@@ -1,13 +1,4 @@
-export interface IAxisCoordinates<T> {
-  x: T
-  y: T
-}
-
-export interface IAxisDOF<T> {
-  x: T
-  y: T
-  z: T
-}
+import { IAxisCoordinates, IAxisDOF } from '../interfaces/axis'
 
 export interface IBaseVertex {
   id: string
@@ -80,6 +71,18 @@ export class Vertices {
         `El vertice con el ${id} ya existe. No pueden haber dos vertices con el mismo id.`
       )
     }
+    // Verificar si no existe otro vertice en la misma coordenada
+    for (const [, vertex] of this.data) {
+      if (
+        vertex.coordinates.x === coordinates.x &&
+        vertex.coordinates.y === coordinates.y
+      ) {
+        throw new Error(
+          `Ya existe un vertice en las coordenadas ${coordinates.x}, ${coordinates.y}.`
+        )
+      }
+    }
+
     // Verificar que los grados de libertad restringidos no tengan una fuerza aplicada
     for (const a of this.utils.axisDOF) {
       if (isRestrained[a] === true && forces[a] !== 0) {
