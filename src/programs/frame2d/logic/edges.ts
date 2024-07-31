@@ -1,10 +1,5 @@
-import {
-  IAxisCoordinates,
-  IAxisDOF,
-  IVertex,
-  IVerticesGetData,
-  IVerticesUtils,
-} from './vertices'
+import { IAxisCoordinates, IAxisDOF } from '../interfaces/axis'
+import { IVertex, IVerticesGetData, IVerticesUtils } from './vertices'
 
 interface IInputBase {
   id: string

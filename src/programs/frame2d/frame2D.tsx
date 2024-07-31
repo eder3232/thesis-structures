@@ -7,6 +7,7 @@ import TypographyH2 from '@/components/typography/typography-h2'
 import TypographyH3 from '@/components/typography/typography-h3'
 import AreDofDefinedByUser from './components/areDofDefinedByUser'
 import VerticesTable from './components/verticesTable/verticesTable'
+import EdgesTable from './components/edgesTable/edgesTable'
 
 const Frame2DComponent = () => {
   return (
@@ -20,6 +21,8 @@ const Frame2DComponent = () => {
       <TypographyH2>Nudos</TypographyH2>
 
       <VerticesTable />
+
+      <EdgesTable />
     </div>
   )
 }

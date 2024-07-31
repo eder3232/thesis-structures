@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from 'uuid'
 import { IInputReactVertices } from '../interfaces/vertices'
+import { IInputReactEdges } from '../interfaces/edges'
 export const initialVerticesData: IInputReactVertices[] = [
   {
     name: 'v1',
@@ -125,6 +126,101 @@ export const initialVerticesData: IInputReactVertices[] = [
     userDOFX: 16,
     userDOFY: 17,
     userDOFZ: 18,
+    id: uuidv4(),
+  },
+]
+
+let baseColumna = 0.25
+let alturaColumna = 0.25
+let areaColumna = baseColumna * alturaColumna
+let inerciaColumna = (baseColumna * Math.pow(alturaColumna, 3)) / 12
+let elasticidadColumna = 217370.6512 // / 100 ** 2
+
+let baseViga = 0.25
+let alturaViga = 0.5
+let areaViga = baseViga * alturaViga
+let inerciaViga = (baseViga * Math.pow(alturaViga, 3)) / 12
+
+let elasticidadViga = 217370.6512 // / 100 ** 2
+inerciaColumna = 213333.33
+areaColumna = 1600
+areaViga = 1600
+inerciaViga = 213333.33
+
+export const initialEdgesData: IInputReactEdges[] = [
+  {
+    name: 'e1',
+    from: 'v1',
+    to: 'v2',
+    area: areaColumna,
+    elasticity: elasticidadColumna,
+    inertia: inerciaColumna,
+    fixedEndMomentsIX: 0,
+    fixedEndMomentsIY: 0,
+    fixedEndMomentsIZ: 0,
+    fixedEndMomentsJX: 0,
+    fixedEndMomentsJY: 0,
+    fixedEndMomentsJZ: 0,
+    id: uuidv4(),
+  },
+  {
+    name: 'e2',
+    from: 'v2',
+    to: 'v5',
+    area: areaColumna,
+    elasticity: elasticidadColumna,
+    inertia: inerciaColumna,
+    fixedEndMomentsIX: 0,
+    fixedEndMomentsIY: 0,
+    fixedEndMomentsIZ: 0,
+    fixedEndMomentsJX: 0,
+    fixedEndMomentsJY: 0,
+    fixedEndMomentsJZ: 0,
+    id: uuidv4(),
+  },
+  {
+    name: 'e3',
+    from: 'v3',
+    to: 'v6',
+    area: areaColumna,
+    elasticity: elasticidadColumna,
+    inertia: inerciaColumna,
+    fixedEndMomentsIX: 0,
+    fixedEndMomentsIY: 0,
+    fixedEndMomentsIZ: 0,
+    fixedEndMomentsJX: 0,
+    fixedEndMomentsJY: 0,
+    fixedEndMomentsJZ: 0,
+    id: uuidv4(),
+  },
+  {
+    name: 'e4',
+    from: 'v4',
+    to: 'v5',
+    area: areaViga,
+    elasticity: elasticidadViga,
+    inertia: inerciaViga,
+    fixedEndMomentsIX: 0,
+    fixedEndMomentsIY: 75,
+    fixedEndMomentsIZ: 6562.5,
+    fixedEndMomentsJX: 0,
+    fixedEndMomentsJY: 75,
+    fixedEndMomentsJZ: -6562.5,
+    id: uuidv4(),
+  },
+  {
+    name: 'e5',
+    from: 'v5',
+    to: 'v6',
+    area: areaViga,
+    elasticity: elasticidadViga,
+    inertia: inerciaViga,
+    fixedEndMomentsIX: 0,
+    fixedEndMomentsIY: 14000,
+    fixedEndMomentsIZ: 816666.67,
+    fixedEndMomentsJX: 0,
+    fixedEndMomentsJY: 14000,
+    fixedEndMomentsJZ: -816666.67,
     id: uuidv4(),
   },
 ]
