@@ -1,13 +1,15 @@
-'use client'
+"use client";
 
-import { useAtom } from 'jotai'
+import { useAtom } from "jotai";
 
-import TypographyH1 from '@/components/typography/typography-h1'
-import TypographyH2 from '@/components/typography/typography-h2'
-import TypographyH3 from '@/components/typography/typography-h3'
-import AreDofDefinedByUser from './components/areDofDefinedByUser'
-import VerticesTable from './components/verticesTable/verticesTable'
-import EdgesTable from './components/edgesTable/edgesTable'
+import TypographyH1 from "@/components/typography/typography-h1";
+import TypographyH2 from "@/components/typography/typography-h2";
+import TypographyH3 from "@/components/typography/typography-h3";
+import AreDofDefinedByUser from "./components/areDofDefinedByUser";
+import VerticesTable from "./components/verticesTable/verticesTable";
+import EdgesTable from "./components/edgesTable/edgesTable";
+import VerticesErrors from "./components/errors/verticesErrors";
+import EdgesErrors from "./components/errors/edgesErrors";
 
 const Frame2DComponent = () => {
   return (
@@ -23,8 +25,14 @@ const Frame2DComponent = () => {
       <VerticesTable />
 
       <EdgesTable />
-    </div>
-  )
-}
 
-export default Frame2DComponent
+      <div className="flex flex-col gap-2">
+        <VerticesErrors />
+
+        <EdgesErrors />
+      </div>
+    </div>
+  );
+};
+
+export default Frame2DComponent;
