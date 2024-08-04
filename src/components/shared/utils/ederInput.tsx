@@ -1,24 +1,30 @@
-import { Input } from '@/components/ui/input'
-import { cn } from '@/lib/utils'
-import { ClickAwayListener } from '@mui/base'
-import { evaluate } from 'mathjs'
-import { useEffect, useRef, useState } from 'react'
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { ClickAwayListener } from "@mui/base";
+import { evaluate } from "mathjs";
+import { useEffect, useRef, useState } from "react";
 
 interface EderInputProps {
-  value: number
-  onChange: (value: number) => void
-  disabled?: boolean
+  value: number;
+  onChange: (value: number) => void;
+  disabled?: boolean;
+  id?: string;
 }
 
-const EderInput: React.FC<EderInputProps> = ({ value, onChange, disabled }) => {
-  const [showValue, setShowValue] = useState<string>(value.toString() || '0')
+const EderInput: React.FC<EderInputProps> = ({
+  value,
+  onChange,
+  disabled,
+  id,
+}) => {
+  const [showValue, setShowValue] = useState<string>(value.toString() || "0");
   // const [evaluatedValue, setEvaluatedValue] = useState<string>('')
-  const [isEditMode, setIsEditMode] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const [isEditMode, setIsEditMode] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setShowValue(value.toString() || '0')
-  }, [value])
+    setShowValue(value.toString() || "0");
+  }, [value]);
 
   // useEffect(() => {
   //   setShowValue(value.toString() || '0')
@@ -62,9 +68,9 @@ const EderInput: React.FC<EderInputProps> = ({ value, onChange, disabled }) => {
             value={showValue}
             onChange={(e) => setShowValue(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                setIsEditMode(false)
-                setShowValue(inputRef.current?.value || '')
+              if (e.key === "Enter") {
+                setIsEditMode(false);
+                setShowValue(inputRef.current?.value || "");
               }
             }}
             // onBlur={() => {
@@ -73,27 +79,28 @@ const EderInput: React.FC<EderInputProps> = ({ value, onChange, disabled }) => {
             onBlur={() => {
               // onChange(Number(inputRef.current?.value))
               try {
-                onChange(evaluate(inputRef.current?.value || '0'))
+                onChange(evaluate(inputRef.current?.value || "0"));
               } catch {
-                onChange(NaN)
+                onChange(NaN);
               }
             }}
+            id={id}
           />
         ) : (
           <div
             className={cn(
-              'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+              "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
               {
-                'cursor-not-allowed opacity-50': disabled,
-              }
+                "cursor-not-allowed opacity-50": disabled,
+              },
             )}
             onClick={(e) => {
-              if (disabled) return
-              e.stopPropagation()
-              setIsEditMode(true)
+              if (disabled) return;
+              e.stopPropagation();
+              setIsEditMode(true);
               setTimeout(() => {
-                inputRef.current?.focus()
-              }, 0)
+                inputRef.current?.focus();
+              }, 0);
             }}
           >
             {value}
@@ -101,7 +108,7 @@ const EderInput: React.FC<EderInputProps> = ({ value, onChange, disabled }) => {
         )}
       </ClickAwayListener>
     </div>
-  )
-}
+  );
+};
 
-export default EderInput
+export default EderInput;
