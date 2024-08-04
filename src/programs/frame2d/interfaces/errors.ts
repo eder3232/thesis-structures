@@ -1,7 +1,7 @@
 import { IErrorsCode } from "../store/errors/errorsCode";
 
 type ISeverity = "error" | "warning" | "info";
-type ITypeError = "vertices" | "edges" | "logic";
+type ITypeError = "vertices" | "edges" | "fem" | "logic";
 
 interface IErrorBase {
   name: string;
@@ -17,6 +17,10 @@ export interface IErrorVertices extends IErrorBase {
 
 export interface IErrorEdges extends IErrorBase {
   typeError: "edges";
+}
+
+export interface IErrorFEM extends IErrorBase {
+  typeError: "fem";
 }
 
 export interface IErrorLogic extends IErrorBase {

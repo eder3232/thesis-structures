@@ -10,11 +10,12 @@ import VerticesTable from "./components/verticesTable/verticesTable";
 import EdgesTable from "./components/edgesTable/edgesTable";
 import VerticesErrors from "./components/errors/verticesErrors";
 import EdgesErrors from "./components/errors/edgesErrors";
+import FEMErrors from "./components/errors/femErrors";
 
 const Frame2DComponent = () => {
   return (
     <div className="flex flex-col gap-4">
-      <TypographyH1>Armaduras 2D</TypographyH1>
+      <TypographyH1>Porticos 2D</TypographyH1>
 
       <p>Ingresa los datos:</p>
 
@@ -30,6 +31,8 @@ const Frame2DComponent = () => {
         <VerticesErrors />
 
         <EdgesErrors />
+
+        <FEMErrors />
       </div>
     </div>
   );
