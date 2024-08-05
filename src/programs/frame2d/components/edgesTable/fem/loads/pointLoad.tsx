@@ -1,19 +1,21 @@
-import EderInput from "@/components/shared/utils/ederInput";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  atomGetFEM,
-  atomSetLoadPointDelete,
-  atomSetLoadPointUpdate,
-} from "../../../../store/fem/fem";
-import Image from "next/image";
-import React, { useState } from "react";
 import { useAtom } from "jotai";
-import { atomGetEdgeLength } from "../../../../store/edges";
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import EderInput from "@/components/shared/utils/ederInput";
+
 import { X } from "lucide-react";
-import { cn } from "@/lib/utils";
+
+import {
+  atomSetLoadPointDelete,
+  atomSetLoadPointUpdate,
+} from "../../../../store/fem/loadPoint";
+import { atomGetEdgeLength } from "../../../../store/edges";
+import { atomGetFEM } from "../../../../store/fem/fem";
 
 interface IPointLoad {
   loadIndex: number;
@@ -23,6 +25,7 @@ interface IPointLoad {
 const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
   const [FEM] = useAtom(atomGetFEM);
   const currentFEM = FEM[edgeIndex];
+  const currentLoad = currentFEM.loads.point[loadIndex];
 
   const [edgeLength] = useAtom(atomGetEdgeLength);
 
@@ -42,6 +45,11 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
 
   return (
     <div className="relative space-y-4 border px-2 py-4">
+      <div>
+        <span className="font-semibold italic">
+          Carga puntual #{loadIndex + 1}
+        </span>
+      </div>
       <div className="relative flex h-12 w-24 justify-center md:h-48 md:w-96">
         <Image
           // style={{ objectFit: "contain" }}
@@ -68,7 +76,7 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
         <div className="grid w-full max-w-32 items-center gap-1.5">
           <Label htmlFor="load">P</Label>
           <EderInput
-            value={currentFEM.loads.point[loadIndex].load}
+            value={currentLoad.load}
             onChange={(value) => {
               setLoadPointUpdate({
                 edgeIndex,
@@ -84,7 +92,7 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
         <div className="grid w-full max-w-32 items-center gap-1.5">
           <Label htmlFor="position">x</Label>
           <EderInput
-            value={currentFEM.loads.point[loadIndex].position}
+            value={currentLoad.position}
             onChange={(value) => {
               setLoadPointUpdate({
                 edgeIndex,
@@ -113,64 +121,34 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
         <div className="flex min-w-min flex-col gap-2 lg:flex-row">
           <div className="containerDiv">
             <Label>Ix</Label>
-            <Input
-              value={currentFEM.loads.point[loadIndex].FEM.femIX.toFixed(
-                decimals,
-              )}
-              disabled
-            />
+            <Input value={currentLoad.FEM.femIX.toFixed(decimals)} disabled />
           </div>
 
           <div className="containerDiv">
             <Label>Iy</Label>
-            <Input
-              value={currentFEM.loads.point[loadIndex].FEM.femIY.toFixed(
-                decimals,
-              )}
-              disabled
-            />
+            <Input value={currentLoad.FEM.femIY.toFixed(decimals)} disabled />
           </div>
 
           <div className="containerDiv">
             <Label>Iz</Label>
-            <Input
-              value={currentFEM.loads.point[loadIndex].FEM.femIZ.toFixed(
-                decimals,
-              )}
-              disabled
-            />
+            <Input value={currentLoad.FEM.femIZ.toFixed(decimals)} disabled />
           </div>
         </div>
 
         <div className="flex min-w-min flex-col gap-2 lg:flex-row">
           <div className="containerDiv">
             <Label>Jx</Label>
-            <Input
-              value={currentFEM.loads.point[loadIndex].FEM.femJX.toFixed(
-                decimals,
-              )}
-              disabled
-            />
+            <Input value={currentLoad.FEM.femJX.toFixed(decimals)} disabled />
           </div>
 
           <div className="containerDiv">
             <Label>Jy</Label>
-            <Input
-              value={currentFEM.loads.point[loadIndex].FEM.femJY.toFixed(
-                decimals,
-              )}
-              disabled
-            />
+            <Input value={currentLoad.FEM.femJY.toFixed(decimals)} disabled />
           </div>
 
           <div className="containerDiv">
             <Label>Jz</Label>
-            <Input
-              value={currentFEM.loads.point[loadIndex].FEM.femJZ.toFixed(
-                decimals,
-              )}
-              disabled
-            />
+            <Input value={currentLoad.FEM.femJZ.toFixed(decimals)} disabled />
           </div>
         </div>
       </div>

@@ -7,24 +7,26 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 import { PlusCircle } from "lucide-react";
-import { atomSetLoadPointAdd } from "@/programs/frame2d/store/fem/fem";
+import { atomSetLoadPointAdd } from "../../../store/fem/loadPoint";
+import { atomSetLoadDistributedAdd } from "../../../store/fem/loadDistributed";
 
 interface Props {
   index: number;
 }
 
 const AddLoadsButtons = ({ index }: Props) => {
-  const [, setAddLoadPoint] = useAtom(atomSetLoadPointAdd);
+  const [, setLoadPointAdd] = useAtom(atomSetLoadPointAdd);
+  const [, setLoadDistributedAdd] = useAtom(atomSetLoadDistributedAdd);
   return (
     <div
       className={cn(
-        "flex flex-col gap-2 border bg-neutral-100 px-2 py-4",
+        "flex flex-col gap-2 border px-2 py-4",
         "[&_.spanCharge]:font-bold",
       )}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
+          <div className="relative flex h-6 w-6 justify-center md:h-8 md:w-8">
             <Image
               src="/imagesForPrograms/frame2d/loadsIcons/pointLoadIcon.jpg"
               alt="pointLoad"
@@ -37,12 +39,7 @@ const AddLoadsButtons = ({ index }: Props) => {
           <span className="spanCharge">Carga puntual</span>
         </div>
 
-        <Button
-          size="icon"
-          onClick={() => {
-            setAddLoadPoint({ index });
-          }}
-        >
+        <Button size="icon" onClick={() => setLoadPointAdd({ index })}>
           <PlusCircle className="h-6 w-6" />
         </Button>
       </div>
@@ -51,7 +48,7 @@ const AddLoadsButtons = ({ index }: Props) => {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
+          <div className="relative flex h-6 w-6 justify-center md:h-8 md:w-8">
             <Image
               src="/imagesForPrograms/frame2d/loadsIcons/distributedLoadIcon.jpg"
               alt="distributedLoad"
@@ -63,12 +60,7 @@ const AddLoadsButtons = ({ index }: Props) => {
           <span className="spanCharge">Carga distribuida</span>
         </div>
 
-        <Button
-          size="icon"
-          onClick={() => {
-            console.log("Agregar carga distribuida");
-          }}
-        >
+        <Button size="icon" onClick={() => setLoadDistributedAdd({ index })}>
           <PlusCircle className="h-6 w-6" />
         </Button>
       </div>
@@ -77,7 +69,7 @@ const AddLoadsButtons = ({ index }: Props) => {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
+          <div className="relative flex h-6 w-6 justify-center md:h-8 md:w-8">
             <Image
               // style={{ objectFit: "contain" }}
               src="/imagesForPrograms/frame2d/loadsIcons/momentIcon.jpg"

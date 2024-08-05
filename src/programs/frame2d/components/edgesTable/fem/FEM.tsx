@@ -1,56 +1,33 @@
 import { useAtom } from "jotai";
-import Image from "next/image";
 
-import { cn } from "@/lib/utils";
-import {
-  Calculator,
-  Check,
-  ChevronsUpDown,
-  MinusCircle,
-  PlusCircle,
-} from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-
-import { Checkbox } from "@/components/ui/checkbox";
+import { TableCell } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-
-import EderInput from "@/components/shared/utils/ederInput";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Calculator, ChevronsUpDown } from "lucide-react";
 
 import { atomGetEdges } from "../../../store/edges";
-import {
-  atomGetFEM,
-  atomSetLoadPointAdd,
-  atomSetFEMAreUserInputCustomFEM,
-} from "../../../store/fem/fem";
 import { atomGetEdgesErrors } from "../../../store/errors/edgesErrors";
 import { atomGetVerticesErrors } from "../../../store/errors/verticesErrors";
+import {
+  atomGetFEM,
+  atomSetFEMAreUserInputCustomFEM,
+} from "../../../store/fem/fem";
 
-import CustomFEM from "./customFEM";
 import AddLoadsButtons from "./addLoadsButtons";
+import CustomFEM from "./customFEM";
 import LoadList from "./loadsList";
 
 interface Props {
@@ -69,8 +46,6 @@ const FEM = ({ index }: Props) => {
     atomSetFEMAreUserInputCustomFEM,
   );
 
-  const [, setAddLoadPoint] = useAtom(atomSetLoadPointAdd);
-
   const currentEdge = [
     edges[index].femIX,
     edges[index].femIY,
@@ -81,6 +56,8 @@ const FEM = ({ index }: Props) => {
   ];
 
   const currentFEM = FEM[index];
+
+  console.log(currentFEM);
 
   return (
     <>
@@ -107,7 +84,7 @@ const FEM = ({ index }: Props) => {
               <DialogTitle>Momentos de empotramiento perfecto</DialogTitle>
 
               <DialogDescription>
-                Puedes agregar las cargas aplicadadas de los tipos de carga
+                Puedes agregar las cargas aplicadas de los tipos de carga
                 disponibles, o puedes ingresar tus propios momentos de
                 empotramiento perfecto.
               </DialogDescription>
@@ -141,12 +118,12 @@ const FEM = ({ index }: Props) => {
                 className="w-full space-y-2"
               >
                 <div className="flex items-center justify-between space-x-4 px-4">
-                  <h4 className="text-sm font-semibold">
+                  <h4 className="font-semibold">
                     Aquí puedes ingresar las cargas aplicadas de manera
                     interactiva:
                   </h4>
                   <CollapsibleTrigger asChild>
-                    <Button variant="ghost" size="sm" className="w-9 p-0">
+                    <Button size="sm" className="w-9 p-0">
                       <ChevronsUpDown className="h-4 w-4" />
                       <span className="sr-only">Toggle</span>
                     </Button>
@@ -174,12 +151,12 @@ const FEM = ({ index }: Props) => {
                 className="w-full space-y-2"
               >
                 <div className="flex items-center justify-between space-x-4 px-4">
-                  <h4 className="text-sm font-semibold">
+                  <h4 className="font-semibold">
                     O puedes ingresar tus propios momentos de empotramiento
                     perfecto aquí:
                   </h4>
                   <CollapsibleTrigger asChild>
-                    <Button variant="ghost" size="sm" className="w-9 p-0">
+                    <Button size="sm" className="w-9 p-0">
                       <ChevronsUpDown className="h-4 w-4" />
                       <span className="sr-only">Toggle</span>
                     </Button>
