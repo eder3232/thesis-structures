@@ -11,8 +11,10 @@ import EdgesTable from "./components/edgesTable/edgesTable";
 import VerticesErrors from "./components/errors/verticesErrors";
 import EdgesErrors from "./components/errors/edgesErrors";
 import FEMErrors from "./components/errors/femErrors";
+import { atomEffectUpdateFEMs } from "./store/fem/fem";
 
 const Frame2DComponent = () => {
+  useAtom(atomEffectUpdateFEMs);
   return (
     <div className="flex flex-col gap-4">
       <TypographyH1>Porticos 2D</TypographyH1>

@@ -34,7 +34,7 @@ import {
   atomSetFEMAreUserInputCustomFEM,
 } from "../../../store/fem/fem";
 import { Checkbox } from "@/components/ui/checkbox";
-import LoadList from "./loads-list";
+import LoadList from "./loadsList";
 import { atomGetEdgesErrors } from "../../../store/errors/edgesErrors";
 import { atomGetVerticesErrors } from "../../../store/errors/verticesErrors";
 import Image from "next/image";
@@ -58,12 +58,12 @@ const FEM = ({ index }: Props) => {
   const [, setAddLoadPoint] = useAtom(atomSetLoadPointAdd);
 
   const currentEdge = [
-    edges[index].fixedEndMomentsIX,
-    edges[index].fixedEndMomentsIY,
-    edges[index].fixedEndMomentsIZ,
-    edges[index].fixedEndMomentsJX,
-    edges[index].fixedEndMomentsJY,
-    edges[index].fixedEndMomentsJZ,
+    edges[index].femIX,
+    edges[index].femIY,
+    edges[index].femIZ,
+    edges[index].femJX,
+    edges[index].femJY,
+    edges[index].femJZ,
   ];
 
   const currentFEM = FEM[index];
@@ -131,10 +131,11 @@ const FEM = ({ index }: Props) => {
                   <div className="flex items-center gap-2">
                     <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
                       <Image
-                        objectFit="contain"
                         src="/imagesForPrograms/frame2d/loadsIcons/pointLoadIcon.jpg"
                         alt="pointLoad"
-                        fill
+                        height={40}
+                        width={40}
+                        className="h-full w-auto"
                       />
                     </div>
 
@@ -157,10 +158,11 @@ const FEM = ({ index }: Props) => {
                   <div className="flex items-center gap-2">
                     <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
                       <Image
-                        objectFit="contain"
                         src="/imagesForPrograms/frame2d/loadsIcons/distributedLoadIcon.jpg"
                         alt="distributedLoad"
-                        fill
+                        height={40}
+                        width={40}
+                        className="h-full w-auto"
                       />
                     </div>
                     <span className="spanCharge">Carga distribuida</span>
@@ -182,10 +184,12 @@ const FEM = ({ index }: Props) => {
                   <div className="flex items-center gap-2">
                     <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
                       <Image
-                        objectFit="contain"
+                        // style={{ objectFit: "contain" }}
                         src="/imagesForPrograms/frame2d/loadsIcons/momentIcon.jpg"
                         alt="momentLoad"
-                        fill
+                        height={40}
+                        width={40}
+                        className="h-full w-auto"
                       />
                     </div>
                     <span className="spanCharge">Momento</span>

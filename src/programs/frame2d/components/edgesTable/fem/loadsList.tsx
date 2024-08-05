@@ -1,6 +1,6 @@
 import { atomGetFEM } from "@/programs/frame2d/store/fem/fem";
 import { useAtom } from "jotai";
-import PointLoad from "./loads/point-load";
+import PointLoad from "./loads/pointLoad";
 
 interface Props {
   edgeIndex: number;

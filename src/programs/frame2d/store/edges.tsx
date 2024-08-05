@@ -7,6 +7,7 @@ import { IInputReactEdges } from "../interfaces/edges";
 import { atomGetVertices } from "./vertices";
 import { atomSetFEMAddRow, atomSetFEMRemoveRow } from "./fem/fem";
 import { atomGetEdgesErrors } from "./errors/edgesErrors";
+import { IFEM } from "../interfaces/fem";
 
 type stringFields = "name" | "from" | "to";
 
@@ -14,12 +15,12 @@ type numberFields =
   | "area"
   | "elasticity"
   | "inertia"
-  | "fixedEndMomentsIX"
-  | "fixedEndMomentsIY"
-  | "fixedEndMomentsIZ"
-  | "fixedEndMomentsJX"
-  | "fixedEndMomentsJY"
-  | "fixedEndMomentsJZ";
+  | "femIX"
+  | "femIY"
+  | "femIZ"
+  | "femJX"
+  | "femJY"
+  | "femJZ";
 
 const atomEdges = atom<IInputReactEdges[]>(initialEdgesData);
 
@@ -118,12 +119,12 @@ export const atomSetEdgesAddNewRow = atom(null, (_get, set, index: number) => {
         area: 0,
         elasticity: 0,
         inertia: 0,
-        fixedEndMomentsIX: 0,
-        fixedEndMomentsIY: 0,
-        fixedEndMomentsIZ: 0,
-        fixedEndMomentsJX: 0,
-        fixedEndMomentsJY: 0,
-        fixedEndMomentsJZ: 0,
+        femIX: 0,
+        femIY: 0,
+        femIZ: 0,
+        femJX: 0,
+        femJY: 0,
+        femJZ: 0,
       });
     }),
   );
@@ -140,4 +141,20 @@ export const atomSetEdgesDeleteRow = atom(null, (_get, set, index: number) => {
   );
 
   set(atomSetFEMRemoveRow, { index });
+});
+
+export const atomSetEdgesUpdateFEMs = atom(null, (_get, set, FEMs: IFEM[]) => {
+  set(
+    atomEdges,
+    produce((draft) => {
+      draft.map((edge, index) => {
+        edge.femIX = FEMs[index].femIX;
+        edge.femIY = FEMs[index].femIY;
+        edge.femIZ = FEMs[index].femIZ;
+        edge.femJX = FEMs[index].femJX;
+        edge.femJY = FEMs[index].femJY;
+        edge.femJZ = FEMs[index].femJZ;
+      });
+    }),
+  );
 });

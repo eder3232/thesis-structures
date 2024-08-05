@@ -44,10 +44,12 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
     <div className="relative space-y-4 border px-2 py-4">
       <div className="relative flex h-12 w-24 justify-center md:h-48 md:w-96">
         <Image
-          objectFit="contain"
+          // style={{ objectFit: "contain" }}
+          className="h-full w-auto"
           src="/imagesForPrograms/frame2d/loads/pointLoad.jpg"
           alt="ponitLoad"
-          fill
+          width={200}
+          height={100}
         />
       </div>
 
@@ -112,9 +114,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <div className="containerDiv">
             <Label>Ix</Label>
             <Input
-              value={currentFEM.loads.point[
-                loadIndex
-              ].FEM.fixedEndMomentsIX.toFixed(decimals)}
+              value={currentFEM.loads.point[loadIndex].FEM.femIX.toFixed(
+                decimals,
+              )}
               disabled
             />
           </div>
@@ -122,9 +124,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <div className="containerDiv">
             <Label>Iy</Label>
             <Input
-              value={currentFEM.loads.point[
-                loadIndex
-              ].FEM.fixedEndMomentsIY.toFixed(decimals)}
+              value={currentFEM.loads.point[loadIndex].FEM.femIY.toFixed(
+                decimals,
+              )}
               disabled
             />
           </div>
@@ -132,9 +134,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <div className="containerDiv">
             <Label>Iz</Label>
             <Input
-              value={currentFEM.loads.point[
-                loadIndex
-              ].FEM.fixedEndMomentsIZ.toFixed(decimals)}
+              value={currentFEM.loads.point[loadIndex].FEM.femIZ.toFixed(
+                decimals,
+              )}
               disabled
             />
           </div>
@@ -144,9 +146,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <div className="containerDiv">
             <Label>Jx</Label>
             <Input
-              value={currentFEM.loads.point[
-                loadIndex
-              ].FEM.fixedEndMomentsJX.toFixed(decimals)}
+              value={currentFEM.loads.point[loadIndex].FEM.femJX.toFixed(
+                decimals,
+              )}
               disabled
             />
           </div>
@@ -154,9 +156,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <div className="containerDiv">
             <Label>Jy</Label>
             <Input
-              value={currentFEM.loads.point[
-                loadIndex
-              ].FEM.fixedEndMomentsJY.toFixed(decimals)}
+              value={currentFEM.loads.point[loadIndex].FEM.femJY.toFixed(
+                decimals,
+              )}
               disabled
             />
           </div>
@@ -164,9 +166,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <div className="containerDiv">
             <Label>Jz</Label>
             <Input
-              value={currentFEM.loads.point[
-                loadIndex
-              ].FEM.fixedEndMomentsJZ.toFixed(decimals)}
+              value={currentFEM.loads.point[loadIndex].FEM.femJZ.toFixed(
+                decimals,
+              )}
               disabled
             />
           </div>
