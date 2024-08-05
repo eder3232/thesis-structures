@@ -1,8 +1,14 @@
 import { useAtom } from "jotai";
+import Image from "next/image";
 
-import { Calculator, Check, MinusCircle, PlusCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import EderInput from "@/components/shared/utils/ederInput";
+import {
+  Calculator,
+  Check,
+  ChevronsUpDown,
+  MinusCircle,
+  PlusCircle,
+} from "lucide-react";
 import {
   Table,
   TableBody,
@@ -12,8 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { Separator } from "@/components/ui/separator";
-
+import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,17 +32,26 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+
+import EderInput from "@/components/shared/utils/ederInput";
+
 import { atomGetEdges } from "../../../store/edges";
 import {
   atomGetFEM,
   atomSetLoadPointAdd,
   atomSetFEMAreUserInputCustomFEM,
 } from "../../../store/fem/fem";
-import { Checkbox } from "@/components/ui/checkbox";
-import LoadList from "./loadsList";
 import { atomGetEdgesErrors } from "../../../store/errors/edgesErrors";
 import { atomGetVerticesErrors } from "../../../store/errors/verticesErrors";
-import Image from "next/image";
+
+import CustomFEM from "./customFEM";
+import AddLoadsButtons from "./addLoadsButtons";
+import LoadList from "./loadsList";
 
 interface Props {
   // edge: IInputReactEdges
@@ -119,98 +133,67 @@ const FEM = ({ index }: Props) => {
                 </label>
               </div>
 
-              {/* Botones para agregar cargas */}
-
-              <div
-                className={cn(
-                  "flex flex-col gap-2 border bg-neutral-100 px-2 py-4",
-                  "[&_.spanCharge]:font-bold",
-                )}
+              <Collapsible
+                open={!currentFEM.areUserInputCustomFEM}
+                onOpenChange={(e) =>
+                  setFEMAreUserInputCustomFEM({ index, value: !e })
+                }
+                className="w-full space-y-2"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
-                      <Image
-                        src="/imagesForPrograms/frame2d/loadsIcons/pointLoadIcon.jpg"
-                        alt="pointLoad"
-                        height={40}
-                        width={40}
-                        className="h-full w-auto"
-                      />
-                    </div>
-
-                    <span className="spanCharge">Carga puntual</span>
-                  </div>
-
-                  <Button
-                    size="icon"
-                    onClick={() => {
-                      setAddLoadPoint({ index });
-                    }}
-                  >
-                    <PlusCircle className="h-6 w-6" />
-                  </Button>
+                <div className="flex items-center justify-between space-x-4 px-4">
+                  <h4 className="text-sm font-semibold">
+                    Aquí puedes ingresar las cargas aplicadas de manera
+                    interactiva:
+                  </h4>
+                  <CollapsibleTrigger asChild>
+                    <Button variant="ghost" size="sm" className="w-9 p-0">
+                      <ChevronsUpDown className="h-4 w-4" />
+                      <span className="sr-only">Toggle</span>
+                    </Button>
+                  </CollapsibleTrigger>
                 </div>
+                {/* <div className="rounded-md border px-4 py-3 font-mono text-sm">
+                  @radix-ui/primitives
+                </div> */}
+                <CollapsibleContent className="space-y-2">
+                  {/* Botones para agregar cargas */}
 
-                <Separator className="mt-2" />
+                  <AddLoadsButtons index={index} />
 
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
-                      <Image
-                        src="/imagesForPrograms/frame2d/loadsIcons/distributedLoadIcon.jpg"
-                        alt="distributedLoad"
-                        height={40}
-                        width={40}
-                        className="h-full w-auto"
-                      />
-                    </div>
-                    <span className="spanCharge">Carga distribuida</span>
-                  </div>
+                  {/* Lista de cargas aplicadas */}
 
-                  <Button
-                    size="icon"
-                    onClick={() => {
-                      console.log("Agregar carga distribuida");
-                    }}
-                  >
-                    <PlusCircle className="h-6 w-6" />
-                  </Button>
+                  <LoadList edgeIndex={index} />
+                </CollapsibleContent>
+              </Collapsible>
+
+              <Collapsible
+                open={currentFEM.areUserInputCustomFEM}
+                onOpenChange={(e) =>
+                  setFEMAreUserInputCustomFEM({ index, value: e })
+                }
+                className="w-full space-y-2"
+              >
+                <div className="flex items-center justify-between space-x-4 px-4">
+                  <h4 className="text-sm font-semibold">
+                    O puedes ingresar tus propios momentos de empotramiento
+                    perfecto aquí:
+                  </h4>
+                  <CollapsibleTrigger asChild>
+                    <Button variant="ghost" size="sm" className="w-9 p-0">
+                      <ChevronsUpDown className="h-4 w-4" />
+                      <span className="sr-only">Toggle</span>
+                    </Button>
+                  </CollapsibleTrigger>
                 </div>
+                {/* <div className="rounded-md border px-4 py-3 font-mono text-sm">
+                  @radix-ui/primitives
+                </div> */}
+                <CollapsibleContent className="space-y-2">
+                  {/* Custom input  para los FEM */}
 
-                <Separator className="mt-2" />
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-12justify-center relative flex h-12 md:h-16 md:w-16">
-                      <Image
-                        // style={{ objectFit: "contain" }}
-                        src="/imagesForPrograms/frame2d/loadsIcons/momentIcon.jpg"
-                        alt="momentLoad"
-                        height={40}
-                        width={40}
-                        className="h-full w-auto"
-                      />
-                    </div>
-                    <span className="spanCharge">Momento</span>
-                  </div>
-
-                  <Button
-                    size="icon"
-                    onClick={() => {
-                      console.log("Agregar carga distribuida");
-                    }}
-                  >
-                    <PlusCircle className="h-6 w-6" />
-                  </Button>
-                </div>
-              </div>
-
-              {/* Lista de cargas aplicadas */}
-
-              <LoadList edgeIndex={index} />
-
-              {/* Custom input  para los FEM */}
+                  <CustomFEM index={index} />
+                </CollapsibleContent>
+              </Collapsible>
             </div>
           </DialogContent>
         </Dialog>

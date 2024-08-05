@@ -93,9 +93,22 @@ export const atomSumFEM = atom((get) => {
   }));
 });
 
+const atomFinalFEM = atom((get) => {
+  const sumFEM = get(atomSumFEM);
+  const fem = get(atomFEM);
+
+  return fem.map((e, i) => {
+    if (e.areUserInputCustomFEM) {
+      return e.customFEM;
+    } else {
+      return sumFEM[i];
+    }
+  });
+});
+
 export const atomEffectUpdateFEMs = atomEffect((get, set) => {
-  const value = get(atomSumFEM);
-  set(atomSetEdgesUpdateFEMs, value);
+  const finalFEM = get(atomFinalFEM);
+  set(atomSetEdgesUpdateFEMs, finalFEM);
 });
 
 export const atomSetFEMAreUserInputCustomFEM = atom(
@@ -105,6 +118,26 @@ export const atomSetFEMAreUserInputCustomFEM = atom(
       atomFEM,
       produce((draft) => {
         draft[index].areUserInputCustomFEM = value;
+      }),
+    );
+  },
+);
+
+export const atomSetFEMCustomFEM = atom(
+  null,
+  (
+    _get,
+    set,
+    {
+      field,
+      index,
+      value,
+    }: { field: keyof IFEM; index: number; value: number },
+  ) => {
+    set(
+      atomFEM,
+      produce((draft) => {
+        draft[index].customFEM[field] = value;
       }),
     );
   },

@@ -47,7 +47,7 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           // style={{ objectFit: "contain" }}
           className="h-full w-auto"
           src="/imagesForPrograms/frame2d/loads/pointLoad.jpg"
-          alt="ponitLoad"
+          alt="pointLoad"
           width={200}
           height={100}
         />
