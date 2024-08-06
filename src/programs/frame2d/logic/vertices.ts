@@ -62,13 +62,13 @@ export class Vertices {
     //Validaciones
     if (this.settings.userHasDefinedDOF && userDOF === undefined) {
       throw new Error(
-        `Se debe proporcionar unos grados de libertad para el vertice: ${id}`,
+        `Se debe proporcionar unos grados de libertad para el vértice: ${id}`,
       );
     }
     // Verificar si el vertice ya existe
     if (this.data.has(id)) {
       throw new Error(
-        `El vertice con el ${id} ya existe. No pueden haber dos vertices con el mismo id.`,
+        `El vértice con el ${id} ya existe. No pueden haber dos vertices con el mismo id.`,
       );
     }
     // Verificar si no existe otro vertice en la misma coordenada
@@ -78,7 +78,7 @@ export class Vertices {
         vertex.coordinates.y === coordinates.y
       ) {
         throw new Error(
-          `Ya existe un vertice en las coordenadas ${coordinates.x}, ${coordinates.y}.`,
+          `Ya existe un vértice en las coordenadas ${coordinates.x}, ${coordinates.y}.`,
         );
       }
     }
@@ -87,12 +87,12 @@ export class Vertices {
     for (const a of this.utils.axisDOF) {
       if (isRestrained[a] === true && forces[a] !== 0) {
         throw new Error(
-          `El vertice con el ${id} tiene un grado de libertad restringido con una fuerza aplicada. No puede haber una fuerza aplicada en un grado de libertad restringido.`,
+          `El vértice con el ${id} tiene un grado de libertad restringido con una fuerza aplicada. No puede haber una fuerza aplicada en un grado de libertad restringido.`,
         );
       }
       if (isRestrained[a] === false && displacements[a] !== 0) {
         throw new Error(
-          `El vertice con el ${id} tiene un grado de libertad libre con un desplazamiento aplicado. No puede haber un desplazamiento aplicado en un grado de libertad libre.`,
+          `El vértice con el ${id} tiene un grado de libertad libre con un desplazamiento aplicado. No puede haber un desplazamiento aplicado en un grado de libertad libre.`,
         );
       }
     }
@@ -100,7 +100,7 @@ export class Vertices {
     for (const a of this.utils.axisDOF) {
       if (springs[a] !== 0 && isRestrained[a] === true) {
         throw new Error(
-          `El vertices ${id}en el eje ${a} tiene un resortes y está restringido, el grado de libertad no puede estar restringido, ya que de ser asi calculariamos la reacción, pero lo que queremos calcular en ese grado de libertad es el desplazamiento, con el que podras calcular la fuerza interna del resorte.`,
+          `El vertices ${id}en el eje ${a} tiene un resortes y está restringido, el grado de libertad no puede estar restringido, ya que de ser asi calcularíamos la reacción, pero lo que queremos calcular en ese grado de libertad es el desplazamiento, con el que podrás calcular la fuerza interna del resorte.`,
         );
       }
     }

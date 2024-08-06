@@ -38,7 +38,16 @@ export const atomGetVerticesErrors = atom<IErrorVertices[]>((get) => {
     if (isNaN(vertex.forceX)) {
       verticesErrors.push({
         name: "Fuerza con valor no numérico.",
-        message: `El nudo ${vertex.forceX} tiene un valor de fuerza no numerico en el eje X.`,
+        message: `El nudo ${vertex.name} tiene un valor de fuerza no numérico en el eje X.`,
+        typeError: "vertices",
+        errorCode: "e110",
+        severity: "error",
+      });
+    }
+    if (isNaN(vertex.forceY)) {
+      verticesErrors.push({
+        name: "Fuerza con valor no numérico.",
+        message: `El nudo ${vertex.name} tiene un valor de fuerza no numérico en el eje X.`,
         typeError: "vertices",
         errorCode: "e110",
         severity: "error",
@@ -47,7 +56,7 @@ export const atomGetVerticesErrors = atom<IErrorVertices[]>((get) => {
     if (isNaN(vertex.forceZ)) {
       verticesErrors.push({
         name: "Fuerza con valor no numérico.",
-        message: `El nudo ${vertex.forceZ} tiene un valor de fuerza no numerico en el eje Z.`,
+        message: `El nudo ${vertex.name} tiene un valor de fuerza no numérico en el eje Z.`,
         typeError: "vertices",
         errorCode: "e110",
         severity: "error",
@@ -104,6 +113,66 @@ export const atomGetVerticesErrors = atom<IErrorVertices[]>((get) => {
         message: `El nudo ${vertex.name} tiene un valor de grado de libertad no numérico en el eje Z.`,
         typeError: "vertices",
         errorCode: "e113",
+        severity: "error",
+      });
+    }
+  });
+
+  // Dentro de un nudo, un grado de libertad no puede tener una fuerza aplicada si este esta restringido y no puede tener un desplazamiento si este esta restringido
+
+  vertices.forEach((vertex, index) => {
+    if (vertex.isRestrictedX && vertex.forceX !== 0) {
+      verticesErrors.push({
+        name: "Fuerza aplicada en grado de libertad restringido",
+        message: `El nudo ${vertex.name} tiene una fuerza aplicada en un grado de libertad restringido en el eje X. Un grado de libertad restringido no puede tener una fuerza aplicada.`,
+        typeError: "vertices",
+        errorCode: "e114",
+        severity: "error",
+      });
+    }
+    if (vertex.isRestrictedY && vertex.forceY !== 0) {
+      verticesErrors.push({
+        name: "Fuerza aplicada en grado de libertad restringido",
+        message: `El nudo ${vertex.name} tiene una fuerza aplicada en un grado de libertad restringido en el eje Y. Un grado de libertad restringido no puede tener una fuerza aplicada.`,
+        typeError: "vertices",
+        errorCode: "e114",
+        severity: "error",
+      });
+    }
+    if (vertex.isRestrictedZ && vertex.forceZ !== 0) {
+      verticesErrors.push({
+        name: "Fuerza aplicada en grado de libertad restringido",
+        message: `El nudo ${vertex.name} tiene una fuerza aplicada en un grado de libertad restringido en el eje Z. Un grado de libertad restringido no puede tener una fuerza aplicada.`,
+        typeError: "vertices",
+        errorCode: "e114",
+        severity: "error",
+      });
+    }
+
+    if (!vertex.isRestrictedX && vertex.displacementX !== 0) {
+      verticesErrors.push({
+        name: "Desplazamiento aplicado en grado de libertad no restringido",
+        message: `El nudo ${vertex.name} tiene un desplazamiento aplicado en un grado de libertad no restringido en el eje X. Un grado de libertad no restringido no puede tener un desplazamiento aplicado.`,
+        typeError: "vertices",
+        errorCode: "e115",
+        severity: "error",
+      });
+    }
+    if (!vertex.isRestrictedY && vertex.displacementY !== 0) {
+      verticesErrors.push({
+        name: "Desplazamiento aplicado en grado de libertad no restringido",
+        message: `El nudo ${vertex.name} tiene un desplazamiento aplicado en un grado de libertad no restringido en el eje Y. Un grado de libertad no restringido no puede tener un desplazamiento aplicado.`,
+        typeError: "vertices",
+        errorCode: "e115",
+        severity: "error",
+      });
+    }
+    if (!vertex.isRestrictedZ && vertex.displacementZ !== 0) {
+      verticesErrors.push({
+        name: "Desplazamiento aplicado en grado de libertad no restringido",
+        message: `El nudo ${vertex.name} tiene un desplazamiento aplicado en un grado de libertad no restringido en el eje Z. Un grado de libertad no restringido no puede tener un desplazamiento aplicado.`,
+        typeError: "vertices",
+        errorCode: "e115",
         severity: "error",
       });
     }

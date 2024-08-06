@@ -9,7 +9,7 @@ export const atomGetEdgesErrors = atom<IErrorEdges[]>((get) => {
 
   const edgesErrors: IErrorEdges[] = [];
 
-  //Los nombres deben ser unicos y se debe saber cual es el que esta repetido
+  //Los nombres deben ser únicos y se debe saber cual es el que esta repetido
 
   const names = edges.map((edge) => edge.name);
 
@@ -38,7 +38,7 @@ export const atomGetEdgesErrors = atom<IErrorEdges[]>((get) => {
   edges.forEach((edge, index) => {
     if (isNaN(edge.elasticity)) {
       edgesErrors.push({
-        name: "Elasticidad con valor no numerico.",
+        name: "Elasticidad con valor no numérico.",
         message: `La barra ${edge.name} tiene un valor de elasticidad no numérico`,
         typeError: "edges",
         errorCode: "e210",
@@ -47,7 +47,7 @@ export const atomGetEdgesErrors = atom<IErrorEdges[]>((get) => {
     }
     if (isNaN(edge.area)) {
       edgesErrors.push({
-        name: "Area con valor no numerico.",
+        name: "Area con valor no numérico.",
         message: `La barra ${edge.name} tiene un valor de area no numérico`,
         typeError: "edges",
         errorCode: "e211",
@@ -56,7 +56,7 @@ export const atomGetEdgesErrors = atom<IErrorEdges[]>((get) => {
     }
     if (isNaN(edge.inertia)) {
       edgesErrors.push({
-        name: "Inercia con valor no numerico.",
+        name: "Inercia con valor no numérico.",
         message: `La barra ${edge.name} tiene un valor de inercia no numérico`,
         typeError: "edges",
         errorCode: "e212",

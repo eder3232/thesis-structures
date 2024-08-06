@@ -183,7 +183,7 @@ export const atomGetResults = atom<IResponse>((get) => {
         status = "verticesError";
         response.errors.push({
           name: "Error en la lógica al agregar un nudo",
-          message: `Ha ocurrido un error al agregar el nudo ${vertex.id}: ${e.message}`,
+          message: `Ha ocurrido un error al agregar el nudo ${vertex.name}: ${e.message}`,
           typeError: "logic",
           errorCode: "e300",
           severity: "error",
@@ -223,7 +223,7 @@ export const atomGetResults = atom<IResponse>((get) => {
         status = "edgesError";
         response.errors.push({
           name: "Error en la lógica al agregar una barra",
-          message: `Ha ocurrido un error al agregar la barra ${edge.id}: ${e.message}`,
+          message: `Ha ocurrido un error al agregar la barra ${edge.name}: ${e.message}`,
           typeError: "logic",
           errorCode: "e301",
           severity: "error",
@@ -293,7 +293,7 @@ export const atomGetResults = atom<IResponse>((get) => {
     response.results.u.globalSolved = frame2D.joinGlobalDisplacements();
     frame2D.addDisplacementForEachEdge(); //TODO FALTA COMPLETAR
 
-    response.results.utils.internalForces = frame2D.calculateInternalForces();
+    // response.results.utils.internalForces = frame2D.calculateInternalForces();
   } else {
     response.status = "inverseMatrixError";
     response.errors.push({

@@ -38,6 +38,22 @@ export const errorsCode = {
     errorCode: 113,
     severity: "error",
   },
+  e114: {
+    name: "Nudo con el mismo grado de libertad restringido y con fuerza aplicada",
+    message:
+      "El nudo tiene un grado de libertad restringido con una fuerza aplicada. No puede haber una fuerza aplicada en un grado de libertad restringido.",
+    typeError: "vertices",
+    errorCode: 114,
+    severity: "error",
+  },
+  e115: {
+    name: "Nudo con grado de libertad no restringido y con desplazamiento aplicado",
+    message:
+      "El nudo tiene un grado de libertad libre con un desplazamiento aplicado. No puede haber un desplazamiento aplicado en un grado de libertad libre.",
+    typeError: "vertices",
+    errorCode: 115,
+    severity: "error",
+  },
   e200: {
     name: "Nombre de barra duplicado",
     message: "No pueden haber dos barras con el mismo nombre.",
