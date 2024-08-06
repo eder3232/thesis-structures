@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { useAtom } from "jotai";
+
+import Image from "next/image";
 
 import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
@@ -11,7 +12,6 @@ import TypographyH3 from "@/components/typography/typography-h3";
 import { Terminal } from "lucide-react";
 
 import { atomGetResults } from "../../store/results";
-import { atomGetAreDofDefinedByUser } from "../../store/areDofDefinedByUser";
 import { atomGetAreRestrictedOnTop } from "../../store/areRestrictedsOnTop";
 
 import Locals from "./locals/locals";
@@ -24,12 +24,7 @@ import Graph2DDeformed from "../graphs/graphDeformed/graph2DDeformed";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
-  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
   const [areRestrictedOnTop] = useAtom(atomGetAreRestrictedOnTop);
-
-  // response.results.locals.forEach((local, key) => {
-  //   console.log(key, local)
-  // })
 
   return (
     <div className="flex flex-col gap-2">
@@ -60,7 +55,7 @@ const Results = () => {
               </p>
               <p>
                 Puedes invertir el orden, haciendo que los grados de libertad
-                restringidos esten en la parte superior o en la parte inferior
+                restringidos estén en la parte superior o en la parte inferior
                 con la opción inicial de los resultados.
               </p>
 
@@ -69,7 +64,7 @@ const Results = () => {
             {/* Matriz de rigidez global por pasos*/}
             <div className="flex flex-col gap-2">
               <TypographyH3>
-                Ensamblando de la matriz globlal de rigideces:
+                Ensamblando de la matriz global de rigideces:
               </TypographyH3>
 
               <p>Proceso de ensamblado de la matriz global de rigideces.</p>
@@ -365,7 +360,7 @@ const Results = () => {
                       Solución de las fuerzas restringidas:
                     </TypographyH3>
                     <p>
-                      Se despeja de la ecuacion global de rigidez las fuerzas
+                      Se despeja de la ecuación global de rigidez las fuerzas
                       restringidas:
                     </p>
 
@@ -518,7 +513,7 @@ const Results = () => {
                 </div>
               )}
             </div>
-            {/* Graficos */}
+            {/* Gráficos */}
             <div className="flex flex-col gap-4">
               <TypographyH3>Gráficos:</TypographyH3>
 
