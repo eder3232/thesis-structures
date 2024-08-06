@@ -1,15 +1,11 @@
-import { Cone, Cylinder, FontData, Text3D, useFont } from '@react-three/drei'
-
-// import font from '../../../../../public/font/Anta_Regular.json'
-// const fontUnk = font as unknown
-// const fontTyped = fontUnk as FontData
+import { Cone, Cylinder, Text3D, useFont } from "@react-three/drei";
 
 interface Props {
-  applicationPoint: [number, number, number]
-  directorCosines: [number, number, number]
-  arrowSize: number
-  sphereSize: number
-  forceValue: number
+  applicationPoint: [number, number, number];
+  directorCosines: [number, number, number];
+  arrowSize: number;
+  sphereSize: number;
+  forceValue: number;
 }
 
 const Arrow = ({
@@ -19,14 +15,14 @@ const Arrow = ({
   sphereSize,
   forceValue,
 }: Props) => {
-  const font2 = useFont('/font/Anta_Regular.json')
-  const cilinderHeight = arrowSize * 0.7
-  const cilinderWidth = arrowSize * 0.025
-  const coneHeight = arrowSize * 0.3
-  const coneWidth = arrowSize * 0.1
+  const font2 = useFont("/font/Anta_Regular.json");
+  const cylinderHeight = arrowSize * 0.7;
+  const cylinderWidth = arrowSize * 0.025;
+  const coneHeight = arrowSize * 0.3;
+  const coneWidth = arrowSize * 0.1;
 
-  const textHeight = arrowSize * 0.15
-  const textOffset = arrowSize * 0.25
+  const textHeight = arrowSize * 0.15;
+  const textOffset = arrowSize * 0.25;
 
   return (
     <group
@@ -38,8 +34,8 @@ const Arrow = ({
       position={[applicationPoint[0], applicationPoint[1], applicationPoint[2]]}
     >
       <Cylinder
-        args={[cilinderWidth, cilinderWidth, cilinderHeight]}
-        position={[0, -cilinderHeight / 2 - coneHeight - sphereSize, 0]}
+        args={[cylinderWidth, cylinderWidth, cylinderHeight]}
+        position={[0, -cylinderHeight / 2 - coneHeight - sphereSize, 0]}
       >
         <meshBasicMaterial color="blue" />
       </Cylinder>
@@ -56,7 +52,7 @@ const Arrow = ({
         font={font2.data}
         position={[
           -textOffset,
-          -cilinderHeight / 2 - coneHeight - sphereSize,
+          -cylinderHeight / 2 - coneHeight - sphereSize,
           0,
         ]}
         rotation={[
@@ -69,7 +65,7 @@ const Arrow = ({
         <meshNormalMaterial />
       </Text3D>
     </group>
-  )
-}
+  );
+};
 
-export default Arrow
+export default Arrow;

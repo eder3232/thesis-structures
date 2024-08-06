@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useState } from "react";
 
+import { cn } from "@/lib/utils";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -17,27 +17,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { cn } from '@/lib/utils'
+} from "@/components/ui/table";
 
 const decimalsArray = [
-  { id: 0, name: '0' },
-  { id: 1, name: '1' },
-  { id: 2, name: '2' },
-  { id: 3, name: '3' },
-  { id: 4, name: '4' },
-  { id: 5, name: '5' },
-  { id: 6, name: '6' },
-  { id: 7, name: '7' },
-  { id: 8, name: '8' },
-]
+  { id: 0, name: "0" },
+  { id: 1, name: "1" },
+  { id: 2, name: "2" },
+  { id: 3, name: "3" },
+  { id: 4, name: "4" },
+  { id: 5, name: "5" },
+  { id: 6, name: "6" },
+  { id: 7, name: "7" },
+  { id: 8, name: "8" },
+];
 
 interface Props {
-  arr: (number | string)[][]
-  name: string
-  caption: string
-  tableOfDof: number[]
-  decimals?: number
+  arr: (number | string)[][];
+  name: string;
+  caption: string;
+  tableOfDof: number[];
+  decimals?: number;
 }
 
 const TwoDimensionalArrayForLocalsInGlobal = ({
@@ -47,13 +46,13 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
   tableOfDof,
   decimals = 2,
 }: Props) => {
-  const index = decimalsArray.findIndex((e) => e.id === decimals)
-  const [selected, setSelected] = useState(decimalsArray[index])
+  const index = decimalsArray.findIndex((e) => e.id === decimals);
+  const [selected, setSelected] = useState(decimalsArray[index]);
 
-  if (arr.length === 0) return <></>
-  if (arr[0].length === 0) return <></>
+  if (arr.length === 0) return <></>;
+  if (arr[0].length === 0) return <></>;
   return (
-    <div className="bg-muted rounded-lg p-2">
+    <div className="rounded-lg bg-muted p-2">
       <Table className="w-auto table-auto overflow-hidden">
         <TableCaption>{caption}</TableCaption>
         <TableHeader>
@@ -68,16 +67,16 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
 
           <TableRow>
             <TableHead className="p-1">
-              <div className="w-full h-full">
+              <div className="h-full w-full">
                 <Select
                   value={selected.name}
                   onValueChange={(e) =>
                     setSelected(
-                      decimalsArray.find((d) => d.name === e) || selected
+                      decimalsArray.find((d) => d.name === e) || selected,
                     )
                   }
                 >
-                  <SelectTrigger className="w-full h-full bg-primary text-primary-foreground">
+                  <SelectTrigger className="h-full w-full bg-primary text-primary-foreground">
                     <SelectValue placeholder="0.00" />
                   </SelectTrigger>
                   <SelectContent>
@@ -91,12 +90,12 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
               </div>
             </TableHead>
 
-            <TableHead className="font-bold text-base bg-muted-foreground/10 text-center text-muted-foreground/90" />
+            <TableHead className="bg-muted-foreground/10 text-center text-base font-bold text-muted-foreground/90" />
 
             {arr[0].map((_, index) => (
               <TableHead
                 key={index}
-                className="font-bold text-base bg-muted-foreground/10 text-center text-muted-foreground/90"
+                className="bg-muted-foreground/10 text-center text-base font-bold text-muted-foreground/90"
               >
                 {index + 1}
               </TableHead>
@@ -104,15 +103,15 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
           </TableRow>
 
           <TableRow>
-            <TableHead className="font-bold text-base bg-muted-foreground/10 text-center text-muted-foreground/90" />
+            <TableHead className="bg-muted-foreground/10 text-center text-base font-bold text-muted-foreground/90" />
             <TableHead className="text-center">GDL</TableHead>
             {tableOfDof.map((dof, index) => (
               <TableHead
                 key={index}
                 // className="font-bold text-base bg-muted-foreground/10 text-center text-muted-foreground/90"
-                className={cn('text-center italic font-bold', {
-                  'text-red-500': index < tableOfDof.length / 2,
-                  'text-blue-500': index >= tableOfDof.length / 2,
+                className={cn("text-center font-bold italic", {
+                  "text-red-500": index < tableOfDof.length / 2,
+                  "text-blue-500": index >= tableOfDof.length / 2,
                 })}
               >
                 {dof + 1}
@@ -124,13 +123,13 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
         <TableBody>
           {arr.map((row, index) => (
             <TableRow key={index}>
-              <TableCell className="font-bold text-base bg-muted-foreground/10 text-center text-muted-foreground/90">
+              <TableCell className="bg-muted-foreground/10 text-center text-base font-bold text-muted-foreground/90">
                 {index + 1}
               </TableCell>
               <TableCell
-                className={cn('text-center italic font-bold', {
-                  'text-red-500': index < tableOfDof.length / 2,
-                  'text-blue-500': index >= tableOfDof.length / 2,
+                className={cn("text-center font-bold italic", {
+                  "text-red-500": index < tableOfDof.length / 2,
+                  "text-blue-500": index >= tableOfDof.length / 2,
                 })}
               >
                 {tableOfDof[index] + 1}
@@ -138,7 +137,7 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
 
               {row.map((cell, index) => (
                 <TableCell key={index} className="border text-right">
-                  {typeof cell === 'number' ? cell.toFixed(selected.id) : cell}
+                  {typeof cell === "number" ? cell.toFixed(selected.id) : cell}
                 </TableCell>
               ))}
             </TableRow>
@@ -152,7 +151,7 @@ const TwoDimensionalArrayForLocalsInGlobal = ({
         </TableFooter> */}
       </Table>
     </div>
-  )
-}
+  );
+};
 
-export default TwoDimensionalArrayForLocalsInGlobal
+export default TwoDimensionalArrayForLocalsInGlobal;

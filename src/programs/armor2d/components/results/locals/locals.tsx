@@ -1,17 +1,19 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import 'katex/dist/katex.min.css'
-import { InlineMath } from 'react-katex'
+import "katex/dist/katex.min.css";
+import { InlineMath } from "react-katex";
 
-import { Switch } from '@/components/ui/switch'
-import { Label } from '@/components/ui/label'
-import TypographyH4 from '@/components/typography/typography-h4'
-import { ILocalArrays } from '../../../logic/armor2D'
-import TwoDimensionalArray from '../shared/twoDimensionalArray'
-import TwoDimensionalArrayForLocalsInGlobal from './twoDimensionalArrayForLocalsInGlobal'
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import TypographyH4 from "@/components/typography/typography-h4";
+
+import { ILocalArrays } from "../../../logic/armor2D";
+
+import TwoDimensionalArray from "../shared/twoDimensionalArray";
+import TwoDimensionalArrayForLocalsInGlobal from "./twoDimensionalArrayForLocalsInGlobal";
 
 interface Props {
-  locals: Map<string, ILocalArrays>
+  locals: Map<string, ILocalArrays>;
 }
 
 const Locals = ({ locals }: Props) => {
@@ -25,7 +27,7 @@ const Locals = ({ locals }: Props) => {
     tableDOF: true,
     //TODO: Cambiar a true, false solo para desarrollo
     all: true,
-  })
+  });
 
   return (
     <div className="flex flex-col gap-4">
@@ -183,15 +185,15 @@ const Locals = ({ locals }: Props) => {
                   showLocal.local_localCoordinates) && (
                   <div className="flex flex-col gap-4">
                     <p>Matriz local de rigidez en coordenadas locales:</p>
-                    <div className="overflow-x-auto relative">
-                      <div className="min-w-min flex items-center">
+                    <div className="relative overflow-x-auto">
+                      <div className="flex min-w-min items-center">
                         <div className="mx-4 text-3xl">
                           <InlineMath math={`k_{${key}}`} />
                         </div>
 
                         {showLocal.withoutEa_localCoordinates && (
                           <>
-                            <div className="mx-4 text-3xl  whitespace-nowrap">
+                            <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath math={`= E \\times A`} />
                             </div>
                             <TwoDimensionalArray
@@ -205,7 +207,7 @@ const Locals = ({ locals }: Props) => {
 
                         {showLocal.local_localCoordinates && (
                           <>
-                            <div className="mx-4 text-3xl whitespace-nowrap">
+                            <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath math={`=`} />
                             </div>
                             <TwoDimensionalArray
@@ -226,11 +228,11 @@ const Locals = ({ locals }: Props) => {
                       Matrices de transformación para pasar de coordenadas
                       locales a globales:
                     </p>
-                    <div className="overflow-x-auto relative">
-                      <div className="min-w-min flex items-center">
+                    <div className="relative overflow-x-auto">
+                      <div className="flex min-w-min items-center">
                         {showLocal.withoutEa_localCoordinates && (
                           <>
-                            <div className="mx-4 text-3xl whitespace-nowrap">
+                            <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath
                                 math={`
                           A
@@ -255,7 +257,7 @@ const Locals = ({ locals }: Props) => {
 
                         {showLocal.transformTransposed && (
                           <>
-                            <div className="mx-4 text-3xl whitespace-nowrap">
+                            <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath
                                 math={`
                           A^T
@@ -284,15 +286,15 @@ const Locals = ({ locals }: Props) => {
                   showLocal.local_globalCoordinates) && (
                   <div className="flex flex-col gap-4">
                     <p>Matrices locales de rigidez en coordenadas globales:</p>
-                    <div className="overflow-x-auto relative">
-                      <div className="min-w-min flex items-center">
-                        <div className="mx-4 text-3xl  whitespace-nowrap">
+                    <div className="relative overflow-x-auto">
+                      <div className="flex min-w-min items-center">
+                        <div className="mx-4 whitespace-nowrap text-3xl">
                           <InlineMath math={`kGlobal_{${key}}`} />
                         </div>
 
                         {showLocal.withoutEa_globalCoordinates && (
                           <>
-                            <div className="mx-4 text-3xl whitespace-nowrap">
+                            <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath math={`= E \\times A`} />
                             </div>
                             <TwoDimensionalArray
@@ -331,7 +333,7 @@ const Locals = ({ locals }: Props) => {
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default Locals
+export default Locals;

@@ -6,25 +6,25 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
+} from "@/components/ui/table";
 
-import { IOrderDOF } from '../../logic/armor2D'
+import { IOrderDOF } from "../../logic/armor2D";
 
 interface Props {
-  orderOfDof: IOrderDOF[]
+  orderOfDof: IOrderDOF[];
 }
 const OrderOfDof = ({ orderOfDof }: Props) => {
   return (
     <div className="max-w-min overflow-x-auto">
-      <div className="p-2 bg-muted rounded-lg">
+      <div className="rounded-lg bg-muted p-2">
         <Table className="table-auto">
           <TableCaption>Orden de los grados de libertad</TableCaption>
           <TableHeader>
             <TableRow>
-              <TableCell>Grado de libertad</TableCell>
-              <TableCell>Restringido</TableCell>
-              <TableCell>Interno</TableCell>
-              <TableCell>Usuario</TableCell>
+              <TableHead>Grado de libertad</TableHead>
+              <TableHead>Restringido</TableHead>
+              <TableHead>Interno</TableHead>
+              <TableHead>Usuario</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="[&_td]:whitespace-nowrap">
@@ -32,7 +32,7 @@ const OrderOfDof = ({ orderOfDof }: Props) => {
               <TableRow key={key}>
                 <TableCell>{dof.name}</TableCell>
                 <TableCell className="text-center">
-                  {dof.isRestricted ? 'Si' : 'No'}
+                  {dof.isRestricted ? "Si" : "No"}
                 </TableCell>
                 <TableCell className="text-center">
                   {dof.dof_internal}
@@ -44,7 +44,7 @@ const OrderOfDof = ({ orderOfDof }: Props) => {
         </Table>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default OrderOfDof
+export default OrderOfDof;

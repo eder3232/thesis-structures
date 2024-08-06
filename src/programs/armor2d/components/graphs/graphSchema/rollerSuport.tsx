@@ -1,14 +1,14 @@
-import { Cone, Sphere } from '@react-three/drei'
+import { Cone, Sphere } from "@react-three/drei";
 
 interface Props {
-  applicationPoint: [number, number, number]
-  directorCosines: [number, number, number]
-  sphereSize: number
-  size: number
+  applicationPoint: [number, number, number];
+  directorCosines: [number, number, number];
+  sphereSize: number;
+  size: number;
 }
-const RollerSuport = ({ size, sphereSize, applicationPoint }: Props) => {
-  const coneWidth = size
-  const coneHeight = size
+const RollerSupport = ({ size, sphereSize, applicationPoint }: Props) => {
+  const coneWidth = size;
+  const coneHeight = size;
   return (
     <group position={applicationPoint}>
       <Cone
@@ -40,7 +40,7 @@ const RollerSuport = ({ size, sphereSize, applicationPoint }: Props) => {
         <meshBasicMaterial color="red" />
       </Sphere>
     </group>
-  )
-}
+  );
+};
 
-export default RollerSuport
+export default RollerSupport;

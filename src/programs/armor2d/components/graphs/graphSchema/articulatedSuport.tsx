@@ -1,19 +1,18 @@
-import { Box, Cone } from '@react-three/drei'
-import React from 'react'
+import { Box, Cone } from "@react-three/drei";
 
 interface Props {
-  applicationPoint: [number, number, number]
-  directorCosines: [number, number, number]
-  sphereSize: number
-  size: number
+  applicationPoint: [number, number, number];
+  directorCosines: [number, number, number];
+  sphereSize: number;
+  size: number;
 }
 
-const ArticulatedSuport = ({ size, sphereSize, applicationPoint }: Props) => {
-  const coneWidth = size
-  const coneHeight = size
-  const boxWidth = size
-  const boxHeight = size / 2.5
-  const boxDepth = size
+const ArticulatedSupport = ({ size, sphereSize, applicationPoint }: Props) => {
+  const coneWidth = size;
+  const coneHeight = size;
+  const boxWidth = size;
+  const boxHeight = size / 2.5;
+  const boxDepth = size;
   return (
     <group
       position={[applicationPoint[0], applicationPoint[1], applicationPoint[2]]}
@@ -33,7 +32,7 @@ const ArticulatedSuport = ({ size, sphereSize, applicationPoint }: Props) => {
         <meshBasicMaterial color="red" />
       </Box>
     </group>
-  )
-}
+  );
+};
 
-export default ArticulatedSuport
+export default ArticulatedSupport;

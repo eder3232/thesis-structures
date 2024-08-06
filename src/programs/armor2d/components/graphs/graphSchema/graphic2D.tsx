@@ -7,27 +7,27 @@ import {
   Sphere,
   Text3D,
   useFont,
-} from '@react-three/drei'
-import { Canvas, useThree } from '@react-three/fiber'
-import { useAtom } from 'jotai'
-import { useRef } from 'react'
+} from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
+import { useAtom } from "jotai";
+import { useRef } from "react";
 import {
   IForce,
   IReaction,
   atomGetGraph,
-} from '../../../store/graphics/graphSchema'
-import Arrow from './arrow'
-import RollerSuport from './rollerSuport'
-import ArticulatedSuport from './articulatedSuport'
+} from "../../../store/graphics/graphSchema";
+import Arrow from "./arrow";
+import RollerSupport from "./rollerSuport";
+import ArticulatedSupport from "./articulatedSuport";
 
 const Graphic2D = () => {
-  const [graph] = useAtom(atomGetGraph)
+  const [graph] = useAtom(atomGetGraph);
 
-  if (graph.status !== 'ok') return null
+  if (graph.status !== "ok") return null;
 
   // console.log(graph)
   return (
-    <div className="w-80 md:w-[500px] bg-primary/10 h-80 md:h-[500px]">
+    <div className="h-80 w-80 bg-primary/10 md:h-[500px] md:w-[500px]">
       <Canvas camera={{ position: [0, 0, 5], up: [0, 0, 1] }}>
         <Content
           points={graph.points}
@@ -37,50 +37,50 @@ const Graphic2D = () => {
         />
       </Canvas>
     </div>
-  )
-}
+  );
+};
 
 interface IContentProps {
   points: Array<{
-    name: string
-    coordinates3d: [number, number, number]
-  }>
+    name: string;
+    coordinates3d: [number, number, number];
+  }>;
   lines: Array<{
-    name: string
-    coordinates3dName: [number, number, number]
-    coordinates3dFrom: [number, number, number]
-    coordinates3dTo: [number, number, number]
-  }>
-  forces: IForce[]
-  reactions: IReaction[]
+    name: string;
+    coordinates3dName: [number, number, number];
+    coordinates3dFrom: [number, number, number];
+    coordinates3dTo: [number, number, number];
+  }>;
+  forces: IForce[];
+  reactions: IReaction[];
 }
 
 const Content = ({ lines, points, forces, reactions }: IContentProps) => {
-  const { size, viewport } = useThree()
-  const font2 = useFont('/font/Anta_Regular.json')
+  const { size, viewport } = useThree();
+  const font2 = useFont("/font/Anta_Regular.json");
 
-  const aspect = size.width / size.height
+  const aspect = size.width / size.height;
   // const aspect = size.width / viewport.width
-  const camera = useRef<any>()
+  const camera = useRef<any>();
 
-  const minX = Math.min(...points.map((p) => p.coordinates3d[0]))
-  const maxX = Math.max(...points.map((p) => p.coordinates3d[0]))
-  const minY = Math.min(...points.map((p) => p.coordinates3d[1]))
-  const maxY = Math.max(...points.map((p) => p.coordinates3d[1]))
+  const minX = Math.min(...points.map((p) => p.coordinates3d[0]));
+  const maxX = Math.max(...points.map((p) => p.coordinates3d[0]));
+  const minY = Math.min(...points.map((p) => p.coordinates3d[1]));
+  const maxY = Math.max(...points.map((p) => p.coordinates3d[1]));
 
-  const centerX = (minX + maxX) / 2
-  const centerY = (minY + maxY) / 2
-  const width = maxX - minX
-  const height = maxY - minY
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+  const width = maxX - minX;
+  const height = maxY - minY;
 
-  const maxReferencialValue = Math.max(width, height)
+  const maxReferencialValue = Math.max(width, height);
 
   const zoom =
-    Math.min(size.width / (width * aspect), size.height / height) * 0.6
+    Math.min(size.width / (width * aspect), size.height / height) * 0.6;
 
-  const sphereSize = maxReferencialValue / 50
+  const sphereSize = maxReferencialValue / 50;
 
-  const textHeight = maxReferencialValue / 20
+  const textHeight = maxReferencialValue / 20;
 
   // useFrame(() => {
   //   if (camera.current) {
@@ -181,8 +181,8 @@ const Content = ({ lines, points, forces, reactions }: IContentProps) => {
 
         {reactions.map((reaction, index) => (
           <group key={index}>
-            {reaction.reactionType === 'rollerSuport' && (
-              <RollerSuport
+            {reaction.reactionType === "rollerSuport" && (
+              <RollerSupport
                 key={index}
                 applicationPoint={reaction.applicationPoint}
                 directorCosines={reaction.directorCosines}
@@ -190,8 +190,8 @@ const Content = ({ lines, points, forces, reactions }: IContentProps) => {
                 size={0.4}
               />
             )}
-            {reaction.reactionType === 'articulatedSuport' && (
-              <ArticulatedSuport
+            {reaction.reactionType === "articulatedSuport" && (
+              <ArticulatedSupport
                 key={index}
                 applicationPoint={reaction.applicationPoint}
                 directorCosines={reaction.directorCosines}
@@ -217,7 +217,7 @@ const Content = ({ lines, points, forces, reactions }: IContentProps) => {
         /> */}
       </group>
     </group>
-  )
-}
+  );
+};
 
-export default Graphic2D
+export default Graphic2D;

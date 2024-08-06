@@ -1,16 +1,18 @@
-import { Checkbox } from '@/components/ui/checkbox'
-import { useAtom } from 'jotai'
+import { useAtom } from "jotai";
+
+import { Checkbox } from "@/components/ui/checkbox";
+
 import {
   atomGetAreRestrictedOnTop,
   atomSetSwitchAreRestrictedOnTop,
-} from '../store/areRestrictedsOnTop'
+} from "../store/areRestrictedsOnTop";
 
 const AreRestrictedOnTop = () => {
-  const [areRestrictedOnTop] = useAtom(atomGetAreRestrictedOnTop)
+  const [areRestrictedOnTop] = useAtom(atomGetAreRestrictedOnTop);
 
   const [, setSwitchAreRestrictedOnTop] = useAtom(
-    atomSetSwitchAreRestrictedOnTop
-  )
+    atomSetSwitchAreRestrictedOnTop,
+  );
 
   return (
     <div className="flex items-center gap-4">
@@ -21,7 +23,7 @@ const AreRestrictedOnTop = () => {
         onCheckedChange={() => setSwitchAreRestrictedOnTop()}
       />
     </div>
-  )
-}
+  );
+};
 
-export default AreRestrictedOnTop
+export default AreRestrictedOnTop;

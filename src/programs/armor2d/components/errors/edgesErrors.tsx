@@ -1,11 +1,13 @@
-import { useAtom } from 'jotai'
-import { atomGetEdgesErrors } from '../../store/errors/edgesErrors'
-import { AlertCircle } from 'lucide-react'
+import { useAtom } from "jotai";
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+import { AlertCircle } from "lucide-react";
+
+import { atomGetEdgesErrors } from "../../store/errors/edgesErrors";
 
 const EdgesErrors = () => {
-  const [edgesErrors] = useAtom(atomGetEdgesErrors)
+  const [edgesErrors] = useAtom(atomGetEdgesErrors);
 
   return (
     <div className="flex flex-col gap-2">
@@ -21,7 +23,7 @@ const EdgesErrors = () => {
         </Alert>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default EdgesErrors
+export default EdgesErrors;

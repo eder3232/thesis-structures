@@ -1,42 +1,43 @@
-import { IBar } from '@/programs/armor2d/store/graphics/graphResults'
-import { Line, Text3D, useFont } from '@react-three/drei'
+import { Line, Text3D, useFont } from "@react-three/drei";
+
+import { IBar } from "../../../store/graphics/graphResults";
 
 interface Props {
-  lines: IBar[]
+  lines: IBar[];
 }
 const Lines = ({ lines }: Props) => {
-  const font2 = useFont('/font/Anta_Regular.json')
-  const figureRefentialSize = 1
+  const font2 = useFont("/font/Anta_Regular.json");
+  const figureRefentialSize = 1;
 
-  const textHeight = figureRefentialSize * 0.15
+  const textHeight = figureRefentialSize * 0.15;
   return (
     <group>
       {lines.map((line, index) => {
-        const interpValue = 0.25
+        const interpValue = 0.25;
 
         const xText =
           line.coordinates[0][0] +
-          interpValue * (line.coordinates[1][0] - line.coordinates[0][0])
+          interpValue * (line.coordinates[1][0] - line.coordinates[0][0]);
 
         const yText =
           line.coordinates[0][1] +
-          interpValue * (line.coordinates[1][1] - line.coordinates[0][1])
+          interpValue * (line.coordinates[1][1] - line.coordinates[0][1]);
 
-        let colorLine = 'black'
+        let colorLine = "black";
 
         switch (line.state) {
-          case 'compression':
-            colorLine = 'red'
-            break
-          case 'tension':
-            colorLine = 'green'
-            break
-          case 'zero':
-            colorLine = 'yellow'
-            break
+          case "compression":
+            colorLine = "red";
+            break;
+          case "tension":
+            colorLine = "green";
+            break;
+          case "zero":
+            colorLine = "yellow";
+            break;
           default:
-            colorLine = 'black'
-            break
+            colorLine = "black";
+            break;
         }
 
         return (
@@ -52,10 +53,10 @@ const Lines = ({ lines }: Props) => {
               <meshNormalMaterial />
             </Text3D>
           </group>
-        )
+        );
       })}
     </group>
-  )
-}
+  );
+};
 
-export default Lines
+export default Lines;

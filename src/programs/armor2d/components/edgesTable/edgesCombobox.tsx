@@ -1,35 +1,41 @@
-import { Button } from '@/components/ui/button'
+import { useState } from "react";
+import { useAtom } from "jotai";
+
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
-} from '@/components/ui/command'
-import { Popover, PopoverTrigger } from '@/components/ui/popover'
-import { PopoverContent } from '@radix-ui/react-popover'
-import { useAtom } from 'jotai'
-import { ChevronsUpDown } from 'lucide-react'
-import { useState } from 'react'
-import { atomSetEdgesCombobox } from '../../store/edges'
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
+import { ChevronsUpDown } from "lucide-react";
+
+import { atomSetEdgesCombobox } from "../../store/edges";
 
 interface Props {
-  collection: { id: string; name: string }[]
-  value: { id: string; name: string; from: string; to: string }
-  field: 'from' | 'to'
-  index: number
+  collection: { id: string; name: string }[];
+  value: { id: string; name: string; from: string; to: string };
+  field: "from" | "to";
+  index: number;
 }
 
 const EdgesCombobox = ({ value, collection, field, index }: Props) => {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
   // const [value, setValue] = useState('')
   // const [vertices] = useAtom(atomGetReactVertices)
-  const [, setReactEdgesCombobox] = useAtom(atomSetEdgesCombobox)
+  const [, setReactEdgesCombobox] = useAtom(atomSetEdgesCombobox);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant={'outline'}
+          variant={"outline"}
           role="combobox"
           aria-expanded={open}
           className="w-36 justify-between"
@@ -43,7 +49,7 @@ const EdgesCombobox = ({ value, collection, field, index }: Props) => {
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent className="w-36 p-0 z-10">
+      <PopoverContent className="z-10 w-36 p-0">
         <Command className="border">
           <CommandInput placeholder="Nudo..." />
           <CommandEmpty className="break-words p-4">
@@ -57,9 +63,9 @@ const EdgesCombobox = ({ value, collection, field, index }: Props) => {
                 value={framework.name}
                 onSelect={(currentValue) => {
                   // setValue(currentValue === value ? '' : currentValue)
-                  setReactEdgesCombobox({ field, index, value: currentValue })
+                  setReactEdgesCombobox({ field, index, value: currentValue });
 
-                  setOpen(false)
+                  setOpen(false);
                 }}
               >
                 {framework.name}
@@ -69,7 +75,7 @@ const EdgesCombobox = ({ value, collection, field, index }: Props) => {
         </Command>
       </PopoverContent>
     </Popover>
-  )
-}
+  );
+};
 
-export default EdgesCombobox
+export default EdgesCombobox;

@@ -1,13 +1,15 @@
-import { Slider } from '@/components/ui/slider'
+import { useAtom } from "jotai";
+
+import { Slider } from "@/components/ui/slider";
+
 import {
   atomGetFactorScale,
   atomSetFactorScale,
-} from '@/programs/armor2d/store/graphics/graphDeformed'
-import { useAtom } from 'jotai'
+} from "../../../store/graphics/graphDeformed";
 
 const SliderFactorScale = () => {
-  const [factorScale] = useAtom(atomGetFactorScale)
-  const [, setFactorScale] = useAtom(atomSetFactorScale)
+  const [factorScale] = useAtom(atomGetFactorScale);
+  const [, setFactorScale] = useAtom(atomSetFactorScale);
 
   return (
     <div className="flex flex-col gap-2">
@@ -18,10 +20,10 @@ const SliderFactorScale = () => {
         min={0}
         max={500}
         step={50}
-        className={'w-64'}
+        className={"w-64"}
       />
     </div>
-  )
-}
+  );
+};
 
-export default SliderFactorScale
+export default SliderFactorScale;

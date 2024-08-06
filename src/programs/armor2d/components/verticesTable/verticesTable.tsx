@@ -1,8 +1,8 @@
-import { useAtom } from 'jotai'
+import { useAtom } from "jotai";
 
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Input } from '@/components/ui/input'
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -10,12 +10,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { cn } from '@/lib/utils'
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
-import { MinusCircle, PlusCircle } from 'lucide-react'
+import { MinusCircle, PlusCircle } from "lucide-react";
 
-import { atomGetAreDofDefinedByUser } from '../../store/areDofDefinedByUser'
+import { atomGetAreDofDefinedByUser } from "../../store/areDofDefinedByUser";
 import {
   atomGetVertices,
   atomSetVerticesAddNewRow,
@@ -24,30 +24,30 @@ import {
   atomSetVerticesNumber,
   atomSetVerticesString,
   atomSetVerticesSwitchRestricted,
-} from '../../store/vertices'
+} from "../../store/vertices";
 
-import SpecialConditions from './specialConditions'
-import EderInput from '@/components/shared/utils/ederInput'
+import SpecialConditions from "./specialConditions";
+import EderInput from "@/components/shared/utils/ederInput";
 
 const VerticesTable = () => {
-  const [vertices] = useAtom(atomGetVertices)
-  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser)
+  const [vertices] = useAtom(atomGetVertices);
+  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
 
-  const [, setVerticesString] = useAtom(atomSetVerticesString)
-  const [, setVerticesNumber] = useAtom(atomSetVerticesNumber)
+  const [, setVerticesString] = useAtom(atomSetVerticesString);
+  const [, setVerticesNumber] = useAtom(atomSetVerticesNumber);
   // const [, setVerticesBoolean] = useAtom(atomSetVerticesBoolean)
   const [, setVerticesSwitchRestricted] = useAtom(
-    atomSetVerticesSwitchRestricted
-  )
+    atomSetVerticesSwitchRestricted,
+  );
 
-  const [, setVerticesAddNewRow] = useAtom(atomSetVerticesAddNewRow)
-  const [, setVerticesDeleteRow] = useAtom(atomSetVerticesDeleteRow)
+  const [, setVerticesAddNewRow] = useAtom(atomSetVerticesAddNewRow);
+  const [, setVerticesDeleteRow] = useAtom(atomSetVerticesDeleteRow);
   return (
     <div className="max-w-full overflow-x-auto overflow-y-visible md:max-w-min">
-      <div className="p-4 bg-muted rounded-lg">
+      <div className="rounded-lg bg-muted p-4">
         <Table className="border">
           <TableHeader>
-            <TableRow className="[&>*]:text-center [&>*]:py-1 [&>.eder-head-text]:font-bold">
+            <TableRow className="[&>*]:py-1 [&>*]:text-center [&>.eder-head-text]:font-bold">
               <TableHead />
               <TableHead />
               <TableHead className="eder-head-text" rowSpan={2}>
@@ -74,8 +74,8 @@ const VerticesTable = () => {
                 </TableHead>
               )}
             </TableRow>
-            <TableRow className="[&>*]:text-center [&>*]:py-1 [&>.eder-head-text]:font-bold">
-              <TableHead className="text-primary px-0">
+            <TableRow className="[&>*]:py-1 [&>*]:text-center [&>.eder-head-text]:font-bold">
+              <TableHead className="px-0 text-primary">
                 <Button
                   size="icon"
                   variant="outline"
@@ -124,8 +124,8 @@ const VerticesTable = () => {
               <TableRow
                 key={vertex.id}
                 className={cn(
-                  '[&>*]:py-1 [&>*]:px-1',
-                  '[&>.eder-result]:text-right'
+                  "[&>*]:px-1 [&>*]:py-1",
+                  "[&>.eder-result]:text-right",
                 )}
               >
                 <TableCell className="text-center">
@@ -152,14 +152,14 @@ const VerticesTable = () => {
                   </Button>
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   <Input
                     type="text"
                     defaultValue={vertex.name}
                     className="w-32"
                     onBlur={(e) =>
                       setVerticesString({
-                        field: 'name',
+                        field: "name",
                         value: e.target.value,
                         index,
                       })
@@ -167,7 +167,7 @@ const VerticesTable = () => {
                   />
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.coordinateX}
@@ -184,14 +184,14 @@ const VerticesTable = () => {
                     value={vertex.coordinateX}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'coordinateX',
+                        field: "coordinateX",
                         value,
                         index,
                       })
                     }
                   />
                 </TableCell>
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.coordinateZ}
@@ -208,7 +208,7 @@ const VerticesTable = () => {
                     value={vertex.coordinateZ}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'coordinateZ',
+                        field: "coordinateZ",
                         value,
                         index,
                       })
@@ -216,7 +216,7 @@ const VerticesTable = () => {
                   />
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.forceX}
@@ -233,7 +233,7 @@ const VerticesTable = () => {
                     value={vertex.forceX}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'forceX',
+                        field: "forceX",
                         value,
                         index,
                       })
@@ -242,7 +242,7 @@ const VerticesTable = () => {
                   />
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.forceZ}
@@ -259,7 +259,7 @@ const VerticesTable = () => {
                     value={vertex.forceZ}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'forceZ',
+                        field: "forceZ",
                         value,
                         index,
                       })
@@ -268,7 +268,7 @@ const VerticesTable = () => {
                   />
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.displacementX}
@@ -285,7 +285,7 @@ const VerticesTable = () => {
                     value={vertex.displacementX}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'displacementX',
+                        field: "displacementX",
                         value,
                         index,
                       })
@@ -293,7 +293,7 @@ const VerticesTable = () => {
                     disabled={!vertex.isRestrictedX}
                   />
                 </TableCell>
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.displacementZ}
@@ -310,7 +310,7 @@ const VerticesTable = () => {
                     value={vertex.displacementZ}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'displacementZ',
+                        field: "displacementZ",
                         value,
                         index,
                       })
@@ -329,7 +329,7 @@ const VerticesTable = () => {
                       //   index,
                       // })
                       setVerticesSwitchRestricted({
-                        axis: 'x',
+                        axis: "x",
                         index,
                       })
                     }
@@ -347,7 +347,7 @@ const VerticesTable = () => {
                     // }
                     onCheckedChange={() =>
                       setVerticesSwitchRestricted({
-                        axis: 'z',
+                        axis: "z",
                         index,
                       })
                     }
@@ -364,7 +364,7 @@ const VerticesTable = () => {
 
                 {areDofDefinedByUser && (
                   <>
-                    <TableCell className="text-left whitespace-nowrap">
+                    <TableCell className="whitespace-nowrap text-left">
                       {/* <Input
                         type="text"
                         defaultValue={vertex.userDOFX}
@@ -381,14 +381,14 @@ const VerticesTable = () => {
                         value={vertex.userDOFX}
                         onChange={(value) =>
                           setVerticesNumber({
-                            field: 'userDOFX',
+                            field: "userDOFX",
                             value,
                             index,
                           })
                         }
                       />
                     </TableCell>
-                    <TableCell className="text-left whitespace-nowrap">
+                    <TableCell className="whitespace-nowrap text-left">
                       {/* <Input
                         type="text"
                         defaultValue={vertex.userDOFZ}
@@ -405,7 +405,7 @@ const VerticesTable = () => {
                         value={vertex.userDOFZ}
                         onChange={(value) =>
                           setVerticesNumber({
-                            field: 'userDOFZ',
+                            field: "userDOFZ",
                             value,
                             index,
                           })
@@ -421,7 +421,7 @@ const VerticesTable = () => {
         {/* <pre>{JSON.stringify(vertices, null, 2)}</pre> */}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default VerticesTable
+export default VerticesTable;

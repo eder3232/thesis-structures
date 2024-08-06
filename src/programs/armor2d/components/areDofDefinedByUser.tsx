@@ -1,16 +1,18 @@
-import { Checkbox } from '@/components/ui/checkbox'
+import { useAtom } from "jotai";
+
+import { Checkbox } from "@/components/ui/checkbox";
+
 import {
   atomGetAreDofDefinedByUser,
   atomSetSwitchAreDofDefinedByUser,
-} from '../store/areDofDefinedByUser'
-import { useAtom } from 'jotai'
+} from "../store/areDofDefinedByUser";
 
 const AreDofDefinedByUser = () => {
-  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser)
+  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
 
   const [, setSwitchAreDofDefinedByUser] = useAtom(
-    atomSetSwitchAreDofDefinedByUser
-  )
+    atomSetSwitchAreDofDefinedByUser,
+  );
   return (
     <div className="flex items-center gap-4">
       <span>¿Desea ingresar los grados de libertad?</span>
@@ -19,7 +21,7 @@ const AreDofDefinedByUser = () => {
         onCheckedChange={() => setSwitchAreDofDefinedByUser()}
       />
     </div>
-  )
-}
+  );
+};
 
-export default AreDofDefinedByUser
+export default AreDofDefinedByUser;

@@ -1,5 +1,7 @@
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
+import { useAtom } from "jotai";
+
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -8,39 +10,38 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
+} from "@/components/ui/dialog";
 import {
   TableBody,
   TableCell,
   TableRow,
   Table,
   TableHeader,
-} from '@/components/ui/table'
+} from "@/components/ui/table";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-import { Terminal } from 'lucide-react'
+import { Terminal } from "lucide-react";
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { useAtom } from 'jotai'
+import EderInput from "@/components/shared/utils/ederInput";
+
 import {
   atomGetVertices,
   atomSetVerticesNumber,
   atomSetVerticesSwitchRestricted,
-} from '../../store/vertices'
-import EderInput from '@/components/shared/utils/ederInput'
+} from "../../store/vertices";
 
 interface Props {
-  index: number
-  valueX: boolean
-  valueZ: boolean
+  index: number;
+  valueX: boolean;
+  valueZ: boolean;
 }
 
 const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
-  const [vertices] = useAtom(atomGetVertices)
+  const [vertices] = useAtom(atomGetVertices);
   const [, setVerticesSwitchRestricted] = useAtom(
-    atomSetVerticesSwitchRestricted
-  )
-  const [, setVerticesNumber] = useAtom(atomSetVerticesNumber)
+    atomSetVerticesSwitchRestricted,
+  );
+  const [, setVerticesNumber] = useAtom(atomSetVerticesNumber);
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -60,7 +61,7 @@ const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
             <Terminal className="h-4 w-4" />
             <AlertTitle>Ojo!</AlertTitle>
             <AlertDescription>
-              Solo se puede asignar un resorte a un grado de libertad{' '}
+              Solo se puede asignar un resorte a un grado de libertad{" "}
               <strong>no restringido</strong> (Debido a que se desea calcular el
               desplazamiento en ese nudo).
               <br />
@@ -91,7 +92,7 @@ const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
                       //   index,
                       // })
                       setVerticesSwitchRestricted({
-                        axis: 'x',
+                        axis: "x",
                         index,
                       })
                     }
@@ -103,7 +104,7 @@ const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
                     value={vertices[index].forceX}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'forceX',
+                        field: "forceX",
                         value,
                         index,
                       })
@@ -124,7 +125,7 @@ const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
                       //   index,
                       // })
                       setVerticesSwitchRestricted({
-                        axis: 'z',
+                        axis: "z",
                         index,
                       })
                     }
@@ -137,7 +138,7 @@ const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
                     value={vertices[index].forceZ}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: 'forceZ',
+                        field: "forceZ",
                         value,
                         index,
                       })
@@ -154,7 +155,7 @@ const SpecialConditions = ({ index, valueX, valueZ }: Props) => {
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};
 
-export default SpecialConditions
+export default SpecialConditions;
