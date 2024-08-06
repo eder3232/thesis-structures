@@ -230,7 +230,7 @@ const Locals = ({ locals }: Props) => {
                     </p>
                     <div className="relative overflow-x-auto">
                       <div className="flex min-w-min items-center">
-                        {showLocal.withoutEa_localCoordinates && (
+                        {showLocal.transform && (
                           <>
                             <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath

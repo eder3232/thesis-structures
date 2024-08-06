@@ -44,6 +44,7 @@ const Results = () => {
 
               <Locals locals={response.results.locals} />
             </div>
+
             <div className="flex flex-col gap-2">
               <TypographyH3>Orden de los grados de libertad:</TypographyH3>
 
