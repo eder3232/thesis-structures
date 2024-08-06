@@ -12,9 +12,13 @@ import VerticesErrors from "./components/errors/verticesErrors";
 import EdgesErrors from "./components/errors/edgesErrors";
 import FEMErrors from "./components/errors/femErrors";
 import { atomEffectUpdateFEMs } from "./store/fem/fem";
+import { atomGetErrors } from "./store/errors/errors";
+import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
+import Results from "./components/results/results";
 
 const Frame2DComponent = () => {
   useAtom(atomEffectUpdateFEMs);
+  const [errors] = useAtom(atomGetErrors);
   return (
     <div className="flex flex-col gap-4">
       <TypographyH1>Porticos 2D</TypographyH1>
@@ -35,6 +39,12 @@ const Frame2DComponent = () => {
         <EdgesErrors />
 
         <FEMErrors />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <TypographyH2>Resultados: </TypographyH2>
+        <AreRestrictedOnTop />
+        {errors.length === 0 && <Results />}
       </div>
     </div>
   );
