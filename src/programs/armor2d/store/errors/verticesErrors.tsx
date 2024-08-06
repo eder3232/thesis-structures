@@ -9,7 +9,7 @@ export const atomGetVerticesErrors = atom<IErrorVertices[]>((get) => {
 
   const verticesErrors: IErrorVertices[] = [];
 
-  //Los nombres deben ser unicos y se debe saber cual es el que esta repetido
+  //Los nombres deben ser únicos y se debe saber cual es el que esta repetido
 
   const names = vertices.map((vertex) => vertex.name);
   const repeatedNames = names.filter(
@@ -104,6 +104,47 @@ export const atomGetVerticesErrors = atom<IErrorVertices[]>((get) => {
         message: `El nudo ${vertex.name} tiene un valor de grado de libertad no numérico en el eje Z.`,
         typeError: "vertices",
         errorCode: "e113",
+        severity: "error",
+      });
+    }
+  });
+
+  // Dentro de un nudo, un grado de libertad no puede tener una fuerza aplicada si este esta restringido y no puede tener un desplazamiento si este esta restringido
+
+  vertices.forEach((vertex, index) => {
+    if (vertex.isRestrictedX && vertex.forceX !== 0) {
+      verticesErrors.push({
+        name: "Fuerza aplicada en grado de libertad restringido",
+        message: `El nudo ${vertex.name} tiene una fuerza aplicada en un grado de libertad restringido en el eje X. Un grado de libertad restringido no puede tener una fuerza aplicada.`,
+        typeError: "vertices",
+        errorCode: "e114",
+        severity: "error",
+      });
+    }
+    if (vertex.isRestrictedZ && vertex.forceZ !== 0) {
+      verticesErrors.push({
+        name: "Fuerza aplicada en grado de libertad restringido",
+        message: `El nudo ${vertex.name} tiene una fuerza aplicada en un grado de libertad restringido en el eje Z. Un grado de libertad restringido no puede tener una fuerza aplicada.`,
+        typeError: "vertices",
+        errorCode: "e114",
+        severity: "error",
+      });
+    }
+    if (!vertex.isRestrictedX && vertex.displacementX !== 0) {
+      verticesErrors.push({
+        name: "Desplazamiento aplicado en grado de libertad no restringido",
+        message: `El nudo ${vertex.name} tiene un desplazamiento aplicado en un grado de libertad no restringido en el eje X. Un grado de libertad no restringido no puede tener un desplazamiento aplicado.`,
+        typeError: "vertices",
+        errorCode: "e115",
+        severity: "error",
+      });
+    }
+    if (!vertex.isRestrictedZ && vertex.displacementZ !== 0) {
+      verticesErrors.push({
+        name: "Desplazamiento aplicado en grado de libertad no restringido",
+        message: `El nudo ${vertex.name} tiene un desplazamiento aplicado en un grado de libertad no restringido en el eje Z. Un grado de libertad no restringido no puede tener un desplazamiento aplicado.`,
+        typeError: "vertices",
+        errorCode: "e115",
         severity: "error",
       });
     }

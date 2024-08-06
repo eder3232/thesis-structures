@@ -9,7 +9,7 @@ export const atomGetEdgesErrors = atom<IErrorEdges[]>((get) => {
 
   const edgesErrors: IErrorEdges[] = [];
 
-  //Los nombres deben ser unicos y se debe saber cual es el que esta repetido
+  //Los nombres deben ser únicos y se debe saber cual es el que esta repetido
 
   const names = edges.map((edge) => edge.name);
 
