@@ -49,6 +49,11 @@ interface IFrame2DResults {
     solved: number[][];
     globalSolved: number[][];
   };
+  FEM: {
+    global: number[][];
+    restricted: number[][];
+    unrestricted: number[][];
+  };
   u: {
     global: (number | string)[][];
     restricted: number[][];
@@ -114,6 +119,11 @@ export const atomGetResults = atom<IResponse>((get) => {
         unrestricted: [],
         solved: [],
         globalSolved: [],
+      },
+      FEM: {
+        global: [],
+        restricted: [],
+        unrestricted: [],
       },
       u: {
         global: [],
@@ -269,6 +279,11 @@ export const atomGetResults = atom<IResponse>((get) => {
   response.results.f.global = responseForces.global;
   response.results.f.restricted = responseForces.restricted;
   response.results.f.unrestricted = responseForces.unrestricted;
+
+  const responseFEM = frame2D.buildForcesFixedEndMoments();
+  response.results.FEM.global = responseFEM.global;
+  response.results.FEM.restricted = responseFEM.restricted;
+  response.results.FEM.unrestricted = responseFEM.unrestricted;
 
   const responseDisplacements = frame2D.buildDisplacements();
 
