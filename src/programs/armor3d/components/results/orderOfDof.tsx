@@ -1,3 +1,5 @@
+import { useAtom } from "jotai";
+
 import {
   Table,
   TableBody,
@@ -6,18 +8,21 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
+} from "@/components/ui/table";
 
-import { IOrderDOF } from '../../logic/armor3D'
+import { IOrderDOF } from "../../logic/armor3D";
+
+import { atomGetAreDofDefinedByUser } from "../../store/areDofDefinedByUser";
 
 interface Props {
-  orderOfDof: IOrderDOF[]
+  orderOfDof: IOrderDOF[];
 }
 
 const OrderOfDof = ({ orderOfDof }: Props) => {
+  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
   return (
     <div className="max-w-min overflow-x-auto">
-      <div className="p-2 bg-muted rounded-lg">
+      <div className="rounded-lg bg-muted p-2">
         <Table className="table-auto">
           <TableCaption>Orden de los grados de libertad</TableCaption>
           <TableHeader>
@@ -25,7 +30,7 @@ const OrderOfDof = ({ orderOfDof }: Props) => {
               <TableCell>Grado de libertad</TableCell>
               <TableCell>Restringido</TableCell>
               <TableCell>Interno</TableCell>
-              <TableCell>Usuario</TableCell>
+              {areDofDefinedByUser && <TableHead>Usuario</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody className="[&_td]:whitespace-nowrap">
@@ -33,19 +38,21 @@ const OrderOfDof = ({ orderOfDof }: Props) => {
               <TableRow key={key}>
                 <TableCell>{dof.name}</TableCell>
                 <TableCell className="text-center">
-                  {dof.isRestricted ? 'Si' : 'No'}
+                  {dof.isRestricted ? "Si" : "No"}
                 </TableCell>
                 <TableCell className="text-center">
                   {dof.dof_internal}
                 </TableCell>
-                <TableCell className="text-center">{dof.dof_user}</TableCell>
+                {areDofDefinedByUser && (
+                  <TableCell className="text-center">{dof.dof_user}</TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default OrderOfDof
+export default OrderOfDof;

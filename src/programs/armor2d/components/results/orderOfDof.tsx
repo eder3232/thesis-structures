@@ -1,3 +1,5 @@
+import { useAtom } from "jotai";
+
 import {
   Table,
   TableBody,
@@ -10,10 +12,13 @@ import {
 
 import { IOrderDOF } from "../../logic/armor2D";
 
+import { atomGetAreDofDefinedByUser } from "../../store/areDofDefinedByUser";
+
 interface Props {
   orderOfDof: IOrderDOF[];
 }
 const OrderOfDof = ({ orderOfDof }: Props) => {
+  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
   return (
     <div className="max-w-min overflow-x-auto">
       <div className="rounded-lg bg-muted p-2">
@@ -24,7 +29,7 @@ const OrderOfDof = ({ orderOfDof }: Props) => {
               <TableHead>Grado de libertad</TableHead>
               <TableHead>Restringido</TableHead>
               <TableHead>Interno</TableHead>
-              <TableHead>Usuario</TableHead>
+              {areDofDefinedByUser && <TableHead>Usuario</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody className="[&_td]:whitespace-nowrap">
@@ -37,7 +42,9 @@ const OrderOfDof = ({ orderOfDof }: Props) => {
                 <TableCell className="text-center">
                   {dof.dof_internal}
                 </TableCell>
-                <TableCell className="text-center">{dof.dof_user}</TableCell>
+                {areDofDefinedByUser && (
+                  <TableCell className="text-center">{dof.dof_user}</TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>
