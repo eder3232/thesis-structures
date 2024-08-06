@@ -126,6 +126,428 @@ const Results = () => {
                 </div>
               </div>
             </div>
+
+            {/* Separando la ecuación global de rigidez: */}
+            <div className="flex flex-col gap-2">
+              <TypographyH3>
+                Separando la ecuación global de rigidez:
+              </TypographyH3>
+
+              <p>
+                Se puede definir la ecuación matricial de rigidez de una forma
+                más reducida:
+              </p>
+              {areRestrictedOnTop ? (
+                <div className="ml-0 text-xl md:ml-8">
+                  <InlineMath
+                    math="\begin{bmatrix} F_r\\F_u \end{bmatrix}
+                      =
+                      \begin{bmatrix} K_{rr} & K_{ru} \\ K_{ur} & K_{uu} \end{bmatrix}
+                      \cdot 
+                      \begin{bmatrix} U_r\\U_u \end{bmatrix} + \begin{bmatrix} F_r^E\\ F_u^E \end{bmatrix}                      
+                      "
+                  />
+                </div>
+              ) : (
+                <div className="ml-0 text-xl md:ml-8">
+                  <InlineMath
+                    math="\begin{bmatrix} F_u\\F_r \end{bmatrix}
+                      =
+                      \begin{bmatrix} K_{uu} & K_{ur} \\ K_{ru} & K_{rr} \end{bmatrix}
+                      \cdot 
+                      \begin{bmatrix} U_u\\U_r \end{bmatrix}"
+                  />
+                </div>
+              )}
+
+              <p>Se forman las siguientes matrices de rigidez:</p>
+
+              <div className="relative overflow-auto">
+                <div className="flex min-w-min items-center">
+                  <div
+                    className={cn("flex flex-col gap-4", {
+                      "flex-col-reverse": areRestrictedOnTop,
+                    })}
+                  >
+                    <TwoDimensionalArray
+                      arr={response.results.f.unrestricted}
+                      name={"Fu"}
+                    />
+                    <TwoDimensionalArray
+                      arr={response.results.f.restricted}
+                      name={"Fr"}
+                    />
+                  </div>
+                  <div className="mx-4 text-2xl">
+                    <InlineMath math="=" />
+                  </div>
+                  <div>
+                    {areRestrictedOnTop ? (
+                      <div className="flex items-center gap-x-4">
+                        <div className="flex flex-col gap-4">
+                          <TwoDimensionalArray
+                            arr={response.results.k.krr}
+                            name={"Krr"}
+                          />
+                          <TwoDimensionalArray
+                            arr={response.results.k.kur}
+                            name={"Kur"}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-4">
+                          <TwoDimensionalArray
+                            arr={response.results.k.kru}
+                            name={"Kru"}
+                          />
+                          <TwoDimensionalArray
+                            arr={response.results.k.kuu}
+                            name={"Kuu"}
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex">
+                        <div className="flex flex-col gap-4">
+                          <TwoDimensionalArray
+                            arr={response.results.k.kuu}
+                            name={"Kuu"}
+                          />
+                          <TwoDimensionalArray
+                            arr={response.results.k.kru}
+                            name={"Kru"}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-4">
+                          <TwoDimensionalArray
+                            arr={response.results.k.kur}
+                            name={"Kur"}
+                          />
+                          <TwoDimensionalArray
+                            arr={response.results.k.krr}
+                            name={"Krr"}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mx-4 text-2xl">
+                    <InlineMath math="\cdot" />
+                  </div>
+
+                  <div
+                    className={cn("flex flex-col gap-4 overflow-x-auto", {
+                      "flex-col-reverse": areRestrictedOnTop,
+                    })}
+                  >
+                    <TwoDimensionalArray
+                      arr={response.results.u.unrestricted}
+                      name={"Uu"}
+                    />
+                    <TwoDimensionalArray
+                      arr={response.results.u.restricted}
+                      name={"Ur"}
+                    />
+                  </div>
+
+                  <div className="mx-4 text-2xl">
+                    <InlineMath math="+" />
+                  </div>
+
+                  <div
+                    className={cn("flex flex-col gap-4 overflow-x-auto", {
+                      "flex-col-reverse": areRestrictedOnTop,
+                    })}
+                  >
+                    <TwoDimensionalArray
+                      arr={response.results.FEM.unrestricted}
+                      name={<InlineMath math="F_u^E" />}
+                    />
+                    <TwoDimensionalArray
+                      arr={response.results.FEM.restricted}
+                      name={<InlineMath math="F_r^E" />}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {response.status === "inverseMatrixError" && (
+                <Alert className="my-2 w-80 md:w-[600px]">
+                  <Terminal className="h-4 w-4" />
+                  <AlertTitle>
+                    Error en la resolución del sistema de ecuaciones
+                  </AlertTitle>
+                  <AlertDescription>
+                    No se pudo resolver el sistema de ecuaciones. Esto puede
+                    deberse a que la matriz de rigidez global no es invertible.
+                  </AlertDescription>
+                </Alert>
+              )}
+
+              {response.status !== "inverseMatrixError" && (
+                <div className="flex flex-col gap-4">
+                  {/* Solución de desplazamientos */}
+                  <div className="flex flex-col gap-2">
+                    <TypographyH3>
+                      Solución de los desplazamientos no restringidos:
+                    </TypographyH3>
+                    <p>
+                      Se resuelve el sistema de ecuaciones matricial para
+                      obtener los desplazamientos.
+                    </p>
+
+                    <div className="ml-0 whitespace-nowrap text-xl md:ml-8">
+                      <InlineMath
+                        math="\begin{bmatrix} U_u \end{bmatrix}
+                        =
+                        \begin{bmatrix} K_{uu} \end{bmatrix}^{-1}
+                        \cdot
+                        \{
+                          \begin{bmatrix} F_u \end{bmatrix}
+                          -
+                          \begin{bmatrix} K_{ur} \end{bmatrix}
+                          \cdot
+                          \begin{bmatrix} U_r \end{bmatrix}
+                        \} 
+                        "
+                      />
+                    </div>
+                    <p>Entonces se tiene la siguiente ecuación:</p>
+
+                    <div className="relative overflow-auto">
+                      <div className="flex min-w-min items-center">
+                        <TwoDimensionalArray
+                          arr={response.results.u.unrestricted}
+                          name={"Uu"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="=" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.k.kuu}
+                          name={"Kuu"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="^{-1}" />
+                        </div>
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="\cdot \{" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.f.unrestricted}
+                          name={"Fu"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="-" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.k.kur}
+                          name={"Kur"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="\cdot" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.u.unrestricted}
+                          name={"Ur"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="\}" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <p>Resolviendo se obtiene:</p>
+
+                    <div className="relative overflow-auto">
+                      <div className="flex min-w-min items-center">
+                        <TwoDimensionalArray
+                          arr={response.results.u.unrestricted}
+                          name={"Uu"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="=" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.u.solved}
+                          name={"UuSolved"}
+                          decimals={6}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Solución de fuerzas */}
+                  <div className="flex flex-col gap-2">
+                    <TypographyH3>
+                      Solución de las fuerzas restringidas:
+                    </TypographyH3>
+                    <p>
+                      Se despeja de la ecuación global de rigidez las fuerzas
+                      restringidas:
+                    </p>
+
+                    <div className="ml-0 whitespace-nowrap text-xl md:ml-8">
+                      <InlineMath
+                        math="\begin{bmatrix} F_r \end{bmatrix}
+                          =
+                          \begin{bmatrix} K_{ru} \end{bmatrix}
+                          \cdot
+                          \begin{bmatrix} U_{u} \end{bmatrix}
+                          +
+                          \begin{bmatrix} K_{rr} \end{bmatrix}
+                          \cdot
+                          \begin{bmatrix} U_{r} \end{bmatrix}
+                          "
+                      />
+                    </div>
+                    <p>Entonces se tiene la siguiente ecuación:</p>
+
+                    <div className="relative overflow-auto">
+                      <div className="flex min-w-min items-center">
+                        <TwoDimensionalArray
+                          arr={response.results.f.restricted}
+                          name={"Fr"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="=" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.k.kru}
+                          name={"Kru"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="\cdot" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.u.solved}
+                          name={"USolved"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="+" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.k.krr}
+                          name={"Krr"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="\cdot" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.u.restricted}
+                          name={"Ur"}
+                        />
+                      </div>
+                    </div>
+
+                    <p>Resolviendo se obtiene:</p>
+
+                    <div className="relative overflow-auto">
+                      <div className="flex min-w-min items-center">
+                        <TwoDimensionalArray
+                          arr={response.results.f.restricted}
+                          name={"Fr"}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="=" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.f.solved}
+                          name={"FrSolved"}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Fuerzas internas */}
+                  <div className="flex flex-col gap-2">
+                    <TypographyH3>
+                      Fuerzas internas de cada elemento:
+                    </TypographyH3>
+                    <p>
+                      Se obtienen las fuerzas internas de cada elemento con los
+                      desplazamientos obtenidos.
+                    </p>
+
+                    {Array.from(response.results.utils.internalForces).map(
+                      ([key, value]) => (
+                        <div key={key}>
+                          <TypographyH4>
+                            Fuerzas internas del elemento: {key}
+                          </TypographyH4>
+
+                          <div className="relative overflow-auto">
+                            <div className="flex min-w-min items-center">
+                              <div className="mx-4 whitespace-nowrap text-2xl">
+                                <InlineMath
+                                  math={`f_{${key}}=k_{${key}} \\times A^T \\times u_{${key}}=`}
+                                />
+                              </div>
+                              <TwoDimensionalArray
+                                arr={value.solution.local_localCoordinates}
+                                name={<InlineMath math={`k_{${key}} `} />}
+                              />
+
+                              <div className="mx-4 whitespace-nowrap text-2xl">
+                                <InlineMath math="\times" />
+                              </div>
+
+                              <TwoDimensionalArray
+                                arr={value.solution.transformTransposed}
+                                // name={`A^T_{${key}} `}
+                                name={<InlineMath math={`A^T_{${key}} `} />}
+                              />
+
+                              <div className="mx-4 whitespace-nowrap text-2xl">
+                                <InlineMath math="\times" />
+                              </div>
+
+                              <TwoDimensionalArray
+                                arr={value.solution.u}
+                                name={<InlineMath math={`u_{${key}} `} />}
+                              />
+
+                              <div className="mx-4 whitespace-nowrap text-2xl">
+                                <InlineMath math="=" />
+                              </div>
+
+                              <TwoDimensionalArray
+                                arr={value.solution.internalForces}
+                                name={<InlineMath math={`f_{${key}} `} />}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ),
+                    )}
+                  </div>
+
+                  <p className="text-xl font-bold">Fin de los resultados!</p>
+                </div>
+              )}
+            </div>
           </div>
         )}
     </div>

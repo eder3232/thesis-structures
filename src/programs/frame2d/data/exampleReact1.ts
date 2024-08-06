@@ -151,7 +151,7 @@ export const initialEdgesData: IInputReactEdges[] = [
   {
     name: "e1",
     from: "v1",
-    to: "v2",
+    to: "v4",
     area: areaColumna,
     elasticity: elasticidadColumna,
     inertia: inerciaColumna,

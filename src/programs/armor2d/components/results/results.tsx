@@ -514,6 +514,7 @@ const Results = () => {
                 </div>
               )}
             </div>
+
             {/* Gráficos */}
             <div className="flex flex-col gap-4">
               <TypographyH3>Gráficos:</TypographyH3>
