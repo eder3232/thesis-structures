@@ -25,7 +25,7 @@ const Locals = ({ locals }: Props) => {
     tableDOFInternal: true,
     tableDOFUser: true,
     //Cambiar a true, false solo para desarrollo
-    all: true,
+    all: false,
   });
 
   return (

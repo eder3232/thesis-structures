@@ -15,13 +15,11 @@ import { atomGetResults } from "../../store/results";
 import { atomGetAreRestrictedOnTop } from "../../store/areRestrictedsOnTop";
 
 import Locals from "./locals/locals";
+import OrderOfDof from "./orderOfDof";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
   const [areRestrictedOnTop] = useAtom(atomGetAreRestrictedOnTop);
-
-  console.log("asdf");
-  console.log(response);
 
   return (
     <div className="flex flex-col gap-2">
@@ -41,6 +39,25 @@ const Results = () => {
               </p>
 
               <Locals locals={response.results.locals} />
+            </div>
+
+            {/* Orden de los grados de libertad */}
+            <div className="flex flex-col gap-2">
+              <TypographyH3>Orden de los grados de libertad:</TypographyH3>
+
+              <p>El orden de los grados de libertad es el siguiente:</p>
+              <p>
+                El programa tomará en cuenta el orden de los grados de libertad
+                para el ordenamiento si es que se ingresaron en la tabla, de lo
+                contrario, se tomará el orden por defecto.
+              </p>
+              <p>
+                Puedes invertir el orden, haciendo que los grados de libertad
+                restringidos estén en la parte superior o en la parte inferior
+                con la opción inicial de los resultados.
+              </p>
+
+              <OrderOfDof orderOfDof={response.results.orderDOF} />
             </div>
           </div>
         )}

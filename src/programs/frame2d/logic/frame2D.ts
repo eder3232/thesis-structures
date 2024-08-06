@@ -239,13 +239,13 @@ export class Frame2D {
     for (const [key, value] of this.vertices) {
       this.verticesUtils.axisDOF.map((a) => {
         const data: IDataArray = {
-          name: `Node-${key}-{a}`,
+          name: `Node-${key}-${a}`,
           dofInternal: value.DOF[a]["internal"],
           dofUser: value.DOF[a]["user"],
           isRestricted: value.isRestrained[a],
           k: value.springs[a],
-          force: 0, //Asign value
-          displacement: 0, //Asign value
+          force: 0, //Assign value
+          displacement: 0, //Assign value
         };
 
         if (value.isRestrained[a]) {
