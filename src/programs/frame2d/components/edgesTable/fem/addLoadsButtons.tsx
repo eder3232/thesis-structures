@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { PlusCircle } from "lucide-react";
 import { atomSetLoadPointAdd } from "../../../store/fem/loadPoint";
 import { atomSetLoadDistributedAdd } from "../../../store/fem/loadDistributed";
+import { atomSetLoadMomentAdd } from "../../../store/fem/loadMoment";
 
 interface Props {
   index: number;
@@ -17,6 +18,8 @@ interface Props {
 const AddLoadsButtons = ({ index }: Props) => {
   const [, setLoadPointAdd] = useAtom(atomSetLoadPointAdd);
   const [, setLoadDistributedAdd] = useAtom(atomSetLoadDistributedAdd);
+  const [, setLoadMomentAdd] = useAtom(atomSetLoadMomentAdd);
+
   return (
     <div
       className={cn(
@@ -82,12 +85,7 @@ const AddLoadsButtons = ({ index }: Props) => {
           <span className="spanCharge">Momento</span>
         </div>
 
-        <Button
-          size="icon"
-          onClick={() => {
-            console.log("Agregar carga distribuida");
-          }}
-        >
+        <Button size="icon" onClick={() => setLoadMomentAdd({ index })}>
           <PlusCircle className="h-6 w-6" />
         </Button>
       </div>

@@ -72,7 +72,7 @@ export const atomSetLoadDistributedUpdate = atom(
         const jy = (q * length) / 2;
 
         const iz = (q * length ** 2) / 12;
-        const jz = (q * length ** 2) / 12;
+        const jz = -(q * length ** 2) / 12;
 
         draft[edgeIndex].loads.distributed[loadIndex].FEM.femIY = iy;
         draft[edgeIndex].loads.distributed[loadIndex].FEM.femJY = jy;

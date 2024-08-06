@@ -29,9 +29,8 @@ const DistributedLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
 
   const [edgeLength] = useAtom(atomGetEdgeLength);
 
-  const [, setLoadPointUpdate] = useAtom(atomSetLoadDistributedUpdate);
-
-  const [, setLoadPointDelete] = useAtom(atomSetLoadDistributedDelete);
+  const [, setLoadUpdate] = useAtom(atomSetLoadDistributedUpdate);
+  const [, setLoadDelete] = useAtom(atomSetLoadDistributedDelete);
 
   if (edgeLength === null) {
     return (
@@ -65,7 +64,7 @@ const DistributedLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
         <Button
           size="icon"
           className="bg-red-500 hover:bg-red-600"
-          onClick={() => setLoadPointDelete({ edgeIndex, loadIndex })}
+          onClick={() => setLoadDelete({ edgeIndex, loadIndex })}
         >
           <X className="h-6 w-6" />
         </Button>
@@ -78,7 +77,7 @@ const DistributedLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <EderInput
             value={currentLoad.load}
             onChange={(value) => {
-              setLoadPointUpdate({
+              setLoadUpdate({
                 edgeIndex,
                 loadIndex,
                 field: "load",

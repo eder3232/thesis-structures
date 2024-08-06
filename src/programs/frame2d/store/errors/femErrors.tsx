@@ -20,13 +20,13 @@ export const atomGetFEMErrors = atom((get) => {
     return femErrors;
   }
 
-  // Validacion de cargas puntuales
+  // Validación de cargas puntuales
   fem.forEach((femRow, index) => {
     femRow.loads.point.forEach((pointLoad, i) => {
       if (isNaN(pointLoad.load)) {
         femErrors.push({
-          name: "Magnitud de carga puntual no numerica",
-          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una magnitud no numerica.`,
+          name: "Magnitud de carga puntual no numérica",
+          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
           typeError: "fem",
           errorCode: "e231",
           severity: "error",
@@ -34,8 +34,8 @@ export const atomGetFEMErrors = atom((get) => {
       }
       if (isNaN(pointLoad.position)) {
         femErrors.push({
-          name: "Ubicación de carga puntual no numerica",
-          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicacion no numerica.`,
+          name: "Ubicación de carga puntual no numérica",
+          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicación no numérica.`,
           typeError: "fem",
           errorCode: "e232",
           severity: "error",
@@ -48,6 +48,55 @@ export const atomGetFEMErrors = atom((get) => {
           message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicación fuera de rango. La longitud de la barra es ${edgesLength[index]}.`,
           typeError: "fem",
           errorCode: "e233",
+          severity: "error",
+        });
+      }
+    });
+  });
+
+  // Validación de cargas uniformemente distribuidas
+  fem.forEach((femRow, index) => {
+    femRow.loads.distributed.forEach((pointLoad, i) => {
+      if (isNaN(pointLoad.load)) {
+        femErrors.push({
+          name: "Magnitud de la carga distribuida no numérica",
+          message: `El momento ${i} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
+          typeError: "fem",
+          errorCode: "e234",
+          severity: "error",
+        });
+      }
+    });
+  });
+
+  // Validación de momentos
+  fem.forEach((femRow, index) => {
+    femRow.loads.moment.forEach((pointLoad, i) => {
+      if (isNaN(pointLoad.load)) {
+        femErrors.push({
+          name: "Magnitud del momento no numérica",
+          message: `El momento ${i} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
+          typeError: "fem",
+          errorCode: "e235",
+          severity: "error",
+        });
+      }
+      if (isNaN(pointLoad.position)) {
+        femErrors.push({
+          name: "Ubicación de carga puntual no numérica",
+          message: `El momento ${i} de la barra ${edges[i].name} tiene una ubicación no numérica.`,
+          typeError: "fem",
+          errorCode: "e236",
+          severity: "error",
+        });
+      }
+
+      if (pointLoad.position < 0 || pointLoad.position > edgesLength[index]) {
+        femErrors.push({
+          name: "Ubicación de carga puntual fuera de rango",
+          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicación fuera de rango. La longitud de la barra es ${edgesLength[index]}.`,
+          typeError: "fem",
+          errorCode: "e237",
           severity: "error",
         });
       }

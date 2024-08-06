@@ -57,8 +57,6 @@ const FEM = ({ index }: Props) => {
 
   const currentFEM = FEM[index];
 
-  console.log(currentFEM);
-
   return (
     <>
       {currentEdge.map((e, i) => (

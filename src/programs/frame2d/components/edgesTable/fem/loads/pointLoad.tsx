@@ -29,9 +29,9 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
 
   const [edgeLength] = useAtom(atomGetEdgeLength);
 
-  const [, setLoadPointUpdate] = useAtom(atomSetLoadPointUpdate);
-
-  const [, setLoadPointDelete] = useAtom(atomSetLoadPointDelete);
+  //Se nombra al setter como setLoadUpdate para no cambiar sus dependencias, y solo cambiar la importación.
+  const [, setLoadUpdate] = useAtom(atomSetLoadPointUpdate);
+  const [, setLoadDelete] = useAtom(atomSetLoadPointDelete);
 
   if (edgeLength === null) {
     return (
@@ -65,7 +65,7 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
         <Button
           size="icon"
           className="bg-red-500 hover:bg-red-600"
-          onClick={() => setLoadPointDelete({ edgeIndex, loadIndex })}
+          onClick={() => setLoadDelete({ edgeIndex, loadIndex })}
         >
           <X className="h-6 w-6" />
         </Button>
@@ -78,7 +78,7 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <EderInput
             value={currentLoad.load}
             onChange={(value) => {
-              setLoadPointUpdate({
+              setLoadUpdate({
                 edgeIndex,
                 loadIndex,
                 field: "load",
@@ -94,7 +94,7 @@ const PointLoad = ({ loadIndex, edgeIndex }: IPointLoad) => {
           <EderInput
             value={currentLoad.position}
             onChange={(value) => {
-              setLoadPointUpdate({
+              setLoadUpdate({
                 edgeIndex,
                 loadIndex,
                 field: "position",

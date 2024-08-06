@@ -75,7 +75,7 @@ export const atomSetLoadPointUpdate = atom(
         const jy = (p * a ** 2 * b) / length ** 2;
 
         const iz = ((p * b ** 2) / length ** 3) * (length + 2 * a);
-        const jz = ((p * a ** 2) / length ** 3) * (length + 2 * b);
+        const jz = -((p * a ** 2) / length ** 3) * (length + 2 * b);
 
         draft[edgeIndex].loads.point[loadIndex].FEM.femIY = iy;
         draft[edgeIndex].loads.point[loadIndex].FEM.femJY = jy;
