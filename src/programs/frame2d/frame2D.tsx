@@ -15,6 +15,7 @@ import { atomEffectUpdateFEMs } from "./store/fem/fem";
 import { atomGetErrors } from "./store/errors/errors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
+import Graphic2D from "./components/graphs/graphSchema/graphic2D";
 
 const Frame2DComponent = () => {
   useAtom(atomEffectUpdateFEMs);
@@ -40,6 +41,8 @@ const Frame2DComponent = () => {
 
         <FEMErrors />
       </div>
+
+      <Graphic2D />
 
       <div className="flex flex-col gap-4">
         <TypographyH2>Resultados: </TypographyH2>
