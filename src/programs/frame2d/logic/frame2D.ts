@@ -35,7 +35,7 @@ export interface ILocalArrays {
 }
 
 interface ISolvedEdges {
-  u: number[];
+  u: number[][];
 }
 
 export class Frame2D {
@@ -670,12 +670,13 @@ export class Frame2D {
         obj.u.push(
           this.solved.u.global[
             this.utils.dofPointerInDataArray.get(DOF.internal) as number
-          ][0],
+          ],
         );
       }
 
       this.solved.edges[key] = obj;
     }
+
     return this.solved.edges;
   }
 
@@ -683,12 +684,13 @@ export class Frame2D {
     const internalForces: Map<
       string,
       {
-        internalForce: number;
+        // internalForce: number;
         solution: {
-          local_localCoordinates: number[][];
-          transformTransposed: number[][];
+          local: number[][];
+          transform: number[][];
           u: number[][];
           internalForces: number[][];
+          FEM: number[][];
         };
       }
     > = new Map();
@@ -717,30 +719,55 @@ export class Frame2D {
       //   )
       // )
 
-      const internalForcesMatrix = multiply(
+      const FEM = [
+        [value.fixedEndMoments.i.x],
+        [value.fixedEndMoments.i.y],
+        [value.fixedEndMoments.i.z],
+        [value.fixedEndMoments.j.x],
+        [value.fixedEndMoments.j.y],
+        [value.fixedEndMoments.j.z],
+      ];
+
+      const internalForcesMatrix = add(
         multiply(
           this.localArrays.get(key)!.local,
-          this.localArrays.get(key)!.transformTransposed,
+          multiply(
+            this.localArrays.get(key)!.transform,
+            this.solved.edges[key].u,
+          ),
         ),
-        this.solved.edges[key].u,
+        FEM,
       );
 
-      const internalForce = multiply(
-        [[-value.cos, -value.sin, value.cos, value.sin]],
-        this.solved.edges[key].u.map((x) => [x]),
-      );
+      // const internalForce = add(
+      //   multiply(
+      //     [[0, -value.cos, -value.sin, 0, value.cos, value.sin]],
+      //     this.solved.edges[key].u.map((x) => [x]),
+      //   ),
+      //   [
+      //     [
+      //       value.fixedEndMoments.i.x,
+      //       value.fixedEndMoments.i.y,
+      //       value.fixedEndMoments.i.z,
+      //       value.fixedEndMoments.j.x,
+      //       value.fixedEndMoments.j.y,
+      //       value.fixedEndMoments.j.z,
+      //     ],
+      //   ],
+      // );
 
       // const probando=multiply(this.localArrays.get(key)!.local_localCoordinates,)
 
       // console.log(fuerzasInternas)
 
       const res = {
-        internalForce: value.ea_l * internalForce[0][0],
+        // internalForce:0,
         solution: {
-          local_localCoordinates: this.localArrays.get(key)!.local,
-          transformTransposed: this.localArrays.get(key)!.transformTransposed,
-          u: transpose([this.solved.edges[key].u]),
-          internalForces: transpose([internalForcesMatrix]),
+          local: this.localArrays.get(key)!.local,
+          transform: this.localArrays.get(key)!.transform,
+          u: this.solved.edges[key].u,
+          internalForces: internalForcesMatrix,
+          FEM: FEM,
         },
       };
 

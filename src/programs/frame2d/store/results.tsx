@@ -24,12 +24,13 @@ interface IFrame2DResults {
     internalForces: Map<
       string,
       {
-        internalForce: number;
+        // internalForce: number;
         solution: {
-          local_localCoordinates: number[][];
-          transformTransposed: number[][];
+          local: number[][];
+          transform: number[][];
           u: number[][];
           internalForces: number[][];
+          FEM: number[][];
         };
       }
     >;
@@ -308,7 +309,7 @@ export const atomGetResults = atom<IResponse>((get) => {
     response.results.u.globalSolved = frame2D.joinGlobalDisplacements();
     frame2D.addDisplacementForEachEdge(); //TODO FALTA COMPLETAR
 
-    // response.results.utils.internalForces = frame2D.calculateInternalForces();
+    response.results.utils.internalForces = frame2D.calculateInternalForces();
   } else {
     response.status = "inverseMatrixError";
     response.errors.push({

@@ -305,6 +305,8 @@ const Results = () => {
                         \{
                           \begin{bmatrix} F_u \end{bmatrix}
                           -
+                          \begin{bmatrix} F_u^E \end{bmatrix}
+                          -
                           \begin{bmatrix} K_{ur} \end{bmatrix}
                           \cdot
                           \begin{bmatrix} U_r \end{bmatrix}
@@ -318,7 +320,7 @@ const Results = () => {
                       <div className="flex min-w-min items-center">
                         <TwoDimensionalArray
                           arr={response.results.u.unrestricted}
-                          name={"Uu"}
+                          name={<InlineMath math="U_u" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -327,7 +329,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.k.kuu}
-                          name={"Kuu"}
+                          name={<InlineMath math="K_{uu}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -340,7 +342,16 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.f.unrestricted}
-                          name={"Fu"}
+                          name={<InlineMath math="F_u" />}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="-" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.FEM.unrestricted}
+                          name={<InlineMath math="F_u^E" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -349,7 +360,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.k.kur}
-                          name={"Kur"}
+                          name={<InlineMath math="K_{ur}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -358,7 +369,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.u.unrestricted}
-                          name={"Ur"}
+                          name={<InlineMath math="U_{r}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -373,7 +384,7 @@ const Results = () => {
                       <div className="flex min-w-min items-center">
                         <TwoDimensionalArray
                           arr={response.results.u.unrestricted}
-                          name={"Uu"}
+                          name={<InlineMath math="U_{u}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -382,7 +393,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.u.solved}
-                          name={"UuSolved"}
+                          name={<InlineMath math="U_{u}Solved" />}
                           decimals={6}
                         />
                       </div>
@@ -410,6 +421,8 @@ const Results = () => {
                           \begin{bmatrix} K_{rr} \end{bmatrix}
                           \cdot
                           \begin{bmatrix} U_{r} \end{bmatrix}
+                          +
+                          \begin{bmatrix} F_{r}^E \end{bmatrix}
                           "
                       />
                     </div>
@@ -419,7 +432,7 @@ const Results = () => {
                       <div className="flex min-w-min items-center">
                         <TwoDimensionalArray
                           arr={response.results.f.restricted}
-                          name={"Fr"}
+                          name={<InlineMath math="F_{r}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -428,7 +441,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.k.kru}
-                          name={"Kru"}
+                          name={<InlineMath math="K_{ru}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -437,7 +450,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.u.solved}
-                          name={"USolved"}
+                          name={<InlineMath math="U_{u}Solved" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -446,7 +459,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.k.krr}
-                          name={"Krr"}
+                          name={<InlineMath math="K_{rr}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -455,7 +468,16 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.u.restricted}
-                          name={"Ur"}
+                          name={<InlineMath math="U_{r}" />}
+                        />
+
+                        <div className="mx-4 whitespace-nowrap text-2xl">
+                          <InlineMath math="+" />
+                        </div>
+
+                        <TwoDimensionalArray
+                          arr={response.results.FEM.restricted}
+                          name={<InlineMath math="F_{r}^E" />}
                         />
                       </div>
                     </div>
@@ -466,7 +488,7 @@ const Results = () => {
                       <div className="flex min-w-min items-center">
                         <TwoDimensionalArray
                           arr={response.results.f.restricted}
-                          name={"Fr"}
+                          name={<InlineMath math="F_{r}" />}
                         />
 
                         <div className="mx-4 whitespace-nowrap text-2xl">
@@ -475,7 +497,7 @@ const Results = () => {
 
                         <TwoDimensionalArray
                           arr={response.results.f.solved}
-                          name={"FrSolved"}
+                          name={<InlineMath math="F_{r}Solved" />}
                         />
                       </div>
                     </div>
@@ -502,12 +524,16 @@ const Results = () => {
                             <div className="flex min-w-min items-center">
                               <div className="mx-4 whitespace-nowrap text-2xl">
                                 <InlineMath
-                                  math={`f_{${key}}=k_{${key}} \\times A^T \\times u_{${key}}=`}
+                                  math={`[\\overline{F}]_{${key}}=[\\overline{K}]_{${key}} \\times [A] \\times [U]_{${key}} + [\\overline{F}^E]_{${key}}=`}
                                 />
                               </div>
                               <TwoDimensionalArray
-                                arr={value.solution.local_localCoordinates}
-                                name={<InlineMath math={`k_{${key}} `} />}
+                                arr={value.solution.local}
+                                name={
+                                  <InlineMath
+                                    math={`\\overline{K}_{${key}} `}
+                                  />
+                                }
                               />
 
                               <div className="mx-4 whitespace-nowrap text-2xl">
@@ -515,9 +541,9 @@ const Results = () => {
                               </div>
 
                               <TwoDimensionalArray
-                                arr={value.solution.transformTransposed}
+                                arr={value.solution.transform}
                                 // name={`A^T_{${key}} `}
-                                name={<InlineMath math={`A^T_{${key}} `} />}
+                                name={<InlineMath math={`A_{${key}} `} />}
                               />
 
                               <div className="mx-4 whitespace-nowrap text-2xl">
@@ -526,7 +552,20 @@ const Results = () => {
 
                               <TwoDimensionalArray
                                 arr={value.solution.u}
-                                name={<InlineMath math={`u_{${key}} `} />}
+                                name={<InlineMath math={`U_{${key}} `} />}
+                              />
+
+                              <div className="mx-4 whitespace-nowrap text-2xl">
+                                <InlineMath math="+" />
+                              </div>
+
+                              <TwoDimensionalArray
+                                arr={value.solution.FEM}
+                                name={
+                                  <InlineMath
+                                    math={`\\overline{F}_{${key}}^E`}
+                                  />
+                                }
                               />
 
                               <div className="mx-4 whitespace-nowrap text-2xl">
@@ -535,7 +574,11 @@ const Results = () => {
 
                               <TwoDimensionalArray
                                 arr={value.solution.internalForces}
-                                name={<InlineMath math={`f_{${key}} `} />}
+                                name={
+                                  <InlineMath
+                                    math={`\\overline{F}_{${key}} `}
+                                  />
+                                }
                               />
                             </div>
                           </div>
