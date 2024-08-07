@@ -26,7 +26,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (isNaN(pointLoad.load)) {
         femErrors.push({
           name: "Magnitud de carga puntual no numérica",
-          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
+          message: `La carga puntual ${i + 1} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
           typeError: "fem",
           errorCode: "e231",
           severity: "error",
@@ -35,7 +35,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (isNaN(pointLoad.position)) {
         femErrors.push({
           name: "Ubicación de carga puntual no numérica",
-          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicación no numérica.`,
+          message: `La carga puntual ${i + 1} de la barra ${edges[i].name} tiene una ubicación no numérica.`,
           typeError: "fem",
           errorCode: "e232",
           severity: "error",
@@ -45,7 +45,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (pointLoad.position < 0 || pointLoad.position > edgesLength[index]) {
         femErrors.push({
           name: "Ubicación de carga puntual fuera de rango",
-          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicación fuera de rango. La longitud de la barra es ${edgesLength[index]}.`,
+          message: `La carga puntual ${i + 1} de la barra ${edges[i].name} tiene una ubicación fuera de rango. La longitud de la barra es ${edgesLength[index]}.`,
           typeError: "fem",
           errorCode: "e233",
           severity: "error",
@@ -60,7 +60,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (isNaN(pointLoad.load)) {
         femErrors.push({
           name: "Magnitud de la carga distribuida no numérica",
-          message: `El momento ${i} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
+          message: `El momento ${i + 1} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
           typeError: "fem",
           errorCode: "e234",
           severity: "error",
@@ -75,7 +75,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (isNaN(pointLoad.load)) {
         femErrors.push({
           name: "Magnitud del momento no numérica",
-          message: `El momento ${i} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
+          message: `El momento ${i + 1} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
           typeError: "fem",
           errorCode: "e235",
           severity: "error",
@@ -84,7 +84,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (isNaN(pointLoad.position)) {
         femErrors.push({
           name: "Ubicación de carga puntual no numérica",
-          message: `El momento ${i} de la barra ${edges[i].name} tiene una ubicación no numérica.`,
+          message: `El momento ${i + 1} de la barra ${edges[i].name} tiene una ubicación no numérica.`,
           typeError: "fem",
           errorCode: "e236",
           severity: "error",
@@ -94,7 +94,7 @@ export const atomGetFEMErrors = atom((get) => {
       if (pointLoad.position < 0 || pointLoad.position > edgesLength[index]) {
         femErrors.push({
           name: "Ubicación de carga puntual fuera de rango",
-          message: `La carga puntual ${i} de la barra ${edges[i].name} tiene una ubicación fuera de rango. La longitud de la barra es ${edgesLength[index]}.`,
+          message: `La carga puntual ${i + 1} de la barra ${edges[i].name} tiene una ubicación fuera de rango. La longitud de la barra es ${edgesLength[index]}.`,
           typeError: "fem",
           errorCode: "e237",
           severity: "error",

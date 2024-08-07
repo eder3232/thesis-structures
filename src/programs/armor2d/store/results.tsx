@@ -1,90 +1,90 @@
-import { atom } from 'jotai'
-import { IErrorLogic } from '../interfaces/errors'
-import { ILocalArrays, IOrderDOF } from '../logic/armor2D'
-import { atomGetEdgesErrors } from './errors/edgesErrors'
-import { atomGetVertices } from './vertices'
-import { atomGetEdges } from './edges'
-import { atomGetAreRestrictedOnTop } from './areRestrictedsOnTop'
-import { Vertices } from '../logic/vertices'
-import { Edges, IEdgesGetData } from '../logic/edges'
-import { Armor2D } from '../logic/armor2D'
-import { atomGetAreDofDefinedByUser } from './areDofDefinedByUser'
+import { atom } from "jotai";
+import { IErrorLogic } from "../interfaces/errors";
+import { ILocalArrays, IOrderDOF } from "../logic/armor2D";
+import { atomGetEdgesErrors } from "./errors/edgesErrors";
+import { atomGetVertices } from "./vertices";
+import { atomGetEdges } from "./edges";
+import { atomGetAreRestrictedOnTop } from "./areRestrictedsOnTop";
+import { Vertices } from "../logic/vertices";
+import { Edges, IEdgesGetData } from "../logic/edges";
+import { Armor2D } from "../logic/armor2D";
+import { atomGetAreDofDefinedByUser } from "./areDofDefinedByUser";
 
 interface IArmor2DResults {
-  orderDOF: IOrderDOF[]
-  locals: Map<string, ILocalArrays>
+  orderDOF: IOrderDOF[];
+  locals: Map<string, ILocalArrays>;
   utils: {
     kGlobalHistory: {
-      label: string
-      value: number[][]
-    }[]
+      label: string;
+      value: number[][];
+    }[];
     internalForces: Map<
       string,
       {
         // u_i: number
         // u_j: number
         // k: number
-        internalForce: number
+        internalForce: number;
         solution: {
-          local_localCoordinates: number[][]
-          transformTransposed: number[][]
-          u: number[][]
-          internalForces: number[][]
-        }
+          local_localCoordinates: number[][];
+          transformTransposed: number[][];
+          u: number[][];
+          internalForces: number[][];
+        };
       }
-    >
-    dofPointerInDataArray: Map<number, number>
-  }
+    >;
+    dofPointerInDataArray: Map<number, number>;
+  };
   k: {
-    global: number[][]
-    krr: number[][]
-    kru: number[][]
-    kur: number[][]
-    kuu: number[][]
-  }
+    global: number[][];
+    krr: number[][];
+    kru: number[][];
+    kur: number[][];
+    kuu: number[][];
+  };
   f: {
-    global: (number | string)[][]
-    restricted: string[][]
-    unrestricted: number[][]
-    solved: number[][]
-    globalSolved: number[][]
-  }
+    global: (number | string)[][];
+    restricted: string[][];
+    unrestricted: number[][];
+    solved: number[][];
+    globalSolved: number[][];
+  };
   u: {
-    global: (number | string)[][]
-    restricted: number[][]
-    unrestricted: string[][]
-    solved: number[][]
-    globalSolved: number[][]
-  }
+    global: (number | string)[][];
+    restricted: number[][];
+    unrestricted: string[][];
+    solved: number[][];
+    globalSolved: number[][];
+  };
 }
 
 type IStatus =
-  | 'prevalidationError'
-  | 'verticesError'
-  | 'edgesError'
-  | 'inverseMatrixError'
-  | 'ok'
+  | "prevalidationError"
+  | "verticesError"
+  | "edgesError"
+  | "inverseMatrixError"
+  | "ok";
 
 interface IResponse {
-  status: IStatus
+  status: IStatus;
 
-  errors: IErrorLogic[]
+  errors: IErrorLogic[];
 
-  results: IArmor2DResults
+  results: IArmor2DResults;
 
-  data: IEdgesGetData
+  data: IEdgesGetData;
 }
 
 export const atomGetResults = atom<IResponse>((get) => {
   const response: IResponse = {
-    status: 'ok',
+    status: "ok",
     errors: [],
     data: {
       vertices: new Map(),
       edges: new Map(),
       verticesUtils: {
-        axis: ['x', 'z'],
-        axisDOF: ['x', 'z'],
+        axis: ["x", "z"],
+        axisDOF: ["x", "z"],
         restrictedDOF: 0,
         unrestrictedDOF: 0,
         totalDOF: 0,
@@ -123,22 +123,22 @@ export const atomGetResults = atom<IResponse>((get) => {
         globalSolved: [],
       },
     },
-  }
+  };
 
-  let status: IStatus = 'ok'
+  let status: IStatus = "ok";
 
-  const errors = get(atomGetEdgesErrors)
+  const errors = get(atomGetEdgesErrors);
 
   // Si hay errores no se calculan los resultados
   if (errors.length > 0) {
-    status = 'prevalidationError'
-    return response
+    status = "prevalidationError";
+    return response;
   }
 
-  const verticesData = get(atomGetVertices)
-  const edgesData = get(atomGetEdges)
-  const areRestrictedOnTop = get(atomGetAreRestrictedOnTop)
-  const areDofDefinedByUser = get(atomGetAreDofDefinedByUser)
+  const verticesData = get(atomGetVertices);
+  const edgesData = get(atomGetEdges);
+  const areRestrictedOnTop = get(atomGetAreRestrictedOnTop);
+  const areDofDefinedByUser = get(atomGetAreDofDefinedByUser);
 
   // Creando la instancia de clase Vertices
 
@@ -146,7 +146,7 @@ export const atomGetResults = atom<IResponse>((get) => {
 
   const vertices = new Vertices({
     userHasDefinedDOF: areDofDefinedByUser,
-  })
+  });
 
   verticesData.map((vertex) => {
     try {
@@ -173,24 +173,24 @@ export const atomGetResults = atom<IResponse>((get) => {
           x: vertex.springX,
           z: vertex.springZ,
         },
-      })
+      });
     } catch (e) {
       if (e instanceof Error) {
-        status = 'verticesError'
+        status = "verticesError";
         response.errors.push({
-          name: 'Error en la lógica al agregar un nudo',
+          name: "Error en la lógica al agregar un nudo",
           message: `Ha ocurrido un error al agregar el nudo ${vertex.id}: ${e.message}`,
-          typeError: 'logic',
-          errorCode: 'e300',
-          severity: 'error',
-        })
+          typeError: "logic",
+          errorCode: "e300",
+          severity: "error",
+        });
       }
     }
-  })
+  });
 
   // Creando la instancia de clase Edges
 
-  const edges = new Edges(vertices.getData())
+  const edges = new Edges(vertices.getData());
 
   edgesData.map((edge) => {
     try {
@@ -200,95 +200,95 @@ export const atomGetResults = atom<IResponse>((get) => {
         to: edge.to,
         area: edge.area,
         elasticity: edge.elasticity,
-      })
+      });
     } catch (e) {
       if (e instanceof Error) {
-        status = 'edgesError'
+        status = "edgesError";
         response.errors.push({
-          name: 'Error en la lógica al agregar una barra',
+          name: "Error en la lógica al agregar una barra",
           message: `Ha ocurrido un error al agregar la barra ${edge.id}: ${e.message}`,
-          typeError: 'logic',
-          errorCode: 'e301',
-          severity: 'error',
-        })
+          typeError: "logic",
+          errorCode: "e301",
+          severity: "error",
+        });
       }
     }
-  })
+  });
 
   // Si hay errores no se calculan los resultados
-  if (status !== 'ok') {
-    response.status = status
-    return response
+  if (status !== "ok") {
+    response.status = status;
+    return response;
   }
 
-  response.data.vertices = edges.getData().vertices
-  response.data.edges = edges.getData().edges
-  response.data.verticesUtils = edges.getData().verticesUtils
-  response.data.verticesSettings = edges.getData().verticesSettings
+  response.data.vertices = edges.getData().vertices;
+  response.data.edges = edges.getData().edges;
+  response.data.verticesUtils = edges.getData().verticesUtils;
+  response.data.verticesSettings = edges.getData().verticesSettings;
 
   // Creando la instancia de clase Armor2D
 
-  const armor2D = new Armor2D(edges.getData())
+  const armor2D = new Armor2D(edges.getData());
 
-  response.results.locals = armor2D.generateLocals()
+  response.results.locals = armor2D.generateLocals();
 
-  armor2D.generateDataArray()
+  armor2D.generateDataArray();
 
   response.results.orderDOF = armor2D.generateOrderOfDOF({
     isRestrictedAbove: areRestrictedOnTop,
-  })
+  });
 
   response.results.utils.dofPointerInDataArray =
-    armor2D.generateDOFPointerInDataArray()
+    armor2D.generateDOFPointerInDataArray();
 
-  const responseKGlobal = armor2D.buildGlobal()
+  const responseKGlobal = armor2D.buildGlobal();
 
-  response.results.k.global = responseKGlobal.kGlobal
+  response.results.k.global = responseKGlobal.kGlobal;
 
-  response.results.utils.kGlobalHistory = responseKGlobal.record
+  response.results.utils.kGlobalHistory = responseKGlobal.record;
 
-  const responseForces = armor2D.buildForces()
+  const responseForces = armor2D.buildForces();
 
-  response.results.f.global = responseForces.global
-  response.results.f.restricted = responseForces.restricted
-  response.results.f.unrestricted = responseForces.unrestricted
+  response.results.f.global = responseForces.global;
+  response.results.f.restricted = responseForces.restricted;
+  response.results.f.unrestricted = responseForces.unrestricted;
 
-  const responseDisplacements = armor2D.buildDisplacements()
+  const responseDisplacements = armor2D.buildDisplacements();
 
-  response.results.u.global = responseDisplacements.global
-  response.results.u.restricted = responseDisplacements.restricted
-  response.results.u.unrestricted = responseDisplacements.unrestricted
+  response.results.u.global = responseDisplacements.global;
+  response.results.u.restricted = responseDisplacements.restricted;
+  response.results.u.unrestricted = responseDisplacements.unrestricted;
 
-  const responseSplitGlobal = armor2D.splitGlobal()
+  const responseSplitGlobal = armor2D.splitGlobal();
 
-  response.results.k.krr = responseSplitGlobal.krr
-  response.results.k.kru = responseSplitGlobal.kru
-  response.results.k.kur = responseSplitGlobal.kur
-  response.results.k.kuu = responseSplitGlobal.kuu
+  response.results.k.krr = responseSplitGlobal.krr;
+  response.results.k.kru = responseSplitGlobal.kru;
+  response.results.k.kur = responseSplitGlobal.kur;
+  response.results.k.kuu = responseSplitGlobal.kuu;
 
-  const { ok, message, uuSolved } = armor2D.solveDisplacements()
+  const { ok, message, uuSolved } = armor2D.solveDisplacements();
 
   if (ok) {
-    response.results.u.solved = uuSolved
-    response.results.f.solved = armor2D.solveForces()
+    response.results.u.solved = uuSolved;
+    response.results.f.solved = armor2D.solveForces();
 
-    response.results.f.globalSolved = armor2D.joinGlobalForces()
-    response.results.u.globalSolved = armor2D.joinGlobalDisplacements()
-    armor2D.addDisplacementForEachEdge() //TODO FALTA COMPLETAR
+    response.results.f.globalSolved = armor2D.joinGlobalForces();
+    response.results.u.globalSolved = armor2D.joinGlobalDisplacements();
+    armor2D.addDisplacementForEachEdge(); //TODO FALTA COMPLETAR
 
-    response.results.utils.internalForces = armor2D.calculateInternalForces()
+    response.results.utils.internalForces = armor2D.calculateInternalForces();
   } else {
-    response.status = 'inverseMatrixError'
+    response.status = "inverseMatrixError";
     response.errors.push({
-      name: 'Error en la lógica al resolver el sistema de ecuaciones',
+      name: "Error en la lógica al resolver el sistema de ecuaciones",
       message: message,
-      typeError: 'logic',
-      errorCode: 'e302',
-      severity: 'error',
-    })
+      typeError: "logic",
+      errorCode: "e302",
+      severity: "error",
+    });
   }
 
   // response.results.
 
-  return response
-})
+  return response;
+});
