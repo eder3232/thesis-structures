@@ -110,6 +110,13 @@ export const errorsCode = {
     errorCode: 302,
     severity: "error",
   },
+  e1000: {
+    name: "Cargando",
+    message: "Calculando, espera 1 segundo",
+    typeError: "logic",
+    errorCode: 1000,
+    severity: "warning",
+  },
 };
 
 export type IErrorsCode = keyof typeof errorsCode;
