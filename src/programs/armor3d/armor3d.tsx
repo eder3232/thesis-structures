@@ -1,24 +1,25 @@
-'use client'
+"use client";
 
-import { useAtom } from 'jotai'
+import { useAtom } from "jotai";
 
-import TypographyH1 from '@/components/typography/typography-h1'
-import TypographyH2 from '@/components/typography/typography-h2'
-import TypographyH3 from '@/components/typography/typography-h3'
+import TypographyH1 from "@/components/typography/typography-h1";
+import TypographyH2 from "@/components/typography/typography-h2";
+import TypographyH3 from "@/components/typography/typography-h3";
 
-import AreDofDefinedByUser from './components/areDofDefinedByUser'
-import VerticesTable from './components/verticesTable/verticesTable'
-import EdgesTable from './components/edgesTable/edgesTable'
-import VerticesErrors from './components/errors/verticesErrors'
-import EdgesErrors from './components/errors/edgesErrors'
-import AreRestrictedOnTop from './components/areRestrictedsOnTop'
-import Results from './components/results/results'
-import GraphSchema3D from './components/graphs/graphSchema/graphSchema3D'
+import AreDofDefinedByUser from "./components/areDofDefinedByUser";
+import VerticesTable from "./components/verticesTable/verticesTable";
+import EdgesTable from "./components/edgesTable/edgesTable";
+import VerticesErrors from "./components/errors/verticesErrors";
+import EdgesErrors from "./components/errors/edgesErrors";
+import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
+import Results from "./components/results/results";
+import GraphSchema3D from "./components/graphs/graphSchema/graphSchema3D";
 
-import { atomGetErrors } from './store/errors/errors'
+import { atomGetErrors } from "./store/errors/errors";
+import DebounceError from "./components/errors/debounceError";
 
 const Armor3D = () => {
-  const [errors] = useAtom(atomGetErrors)
+  const [errors] = useAtom(atomGetErrors);
   return (
     <div className="flex flex-col gap-4">
       <TypographyH1>Armaduras 3D</TypographyH1>
@@ -37,6 +38,7 @@ const Armor3D = () => {
       <div className="flex flex-col gap-4">
         <VerticesErrors />
         <EdgesErrors />
+        <DebounceError />
       </div>
 
       <GraphSchema3D />
@@ -49,7 +51,7 @@ const Armor3D = () => {
         {errors.length === 0 && <Results />}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Armor3D
+export default Armor3D;

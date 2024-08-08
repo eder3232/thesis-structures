@@ -16,6 +16,7 @@ import { atomGetErrors } from "./store/errors/errors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
 import Graphic2D from "./components/graphs/graphSchema/graphic2D";
+import DebounceError from "./components/errors/debounceError";
 
 const Frame2DComponent = () => {
   useAtom(atomEffectUpdateFEMs);
@@ -40,6 +41,8 @@ const Frame2DComponent = () => {
         <EdgesErrors />
 
         <FEMErrors />
+
+        <DebounceError />
       </div>
 
       <Graphic2D />
