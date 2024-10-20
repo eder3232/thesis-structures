@@ -1,37 +1,37 @@
-import { atom } from 'jotai'
-import { IInputReactVertices } from '../interfaces/vertices'
-import { initialVerticesData } from '../data/exampleReact1'
-import { produce } from 'immer'
-import { v4 as uuidv4 } from 'uuid'
-import { atomGetAreRestrictedOnTop } from './areRestrictedsOnTop'
-import { TAxisDOF } from '../interfaces/axis'
+import { atom } from "jotai";
+import { IInputReactVertices } from "../interfaces/vertices";
+import { initialVerticesData } from "../data/exampleReact2";
+import { produce } from "immer";
+import { v4 as uuidv4 } from "uuid";
+import { atomGetAreRestrictedOnTop } from "./areRestrictedsOnTop";
+import { TAxisDOF } from "../interfaces/axis";
 
-const atomVertices = atom<IInputReactVertices[]>(initialVerticesData)
+const atomVertices = atom<IInputReactVertices[]>(initialVerticesData);
 
-export const atomGetVertices = atom((get) => get(atomVertices))
+export const atomGetVertices = atom((get) => get(atomVertices));
 
-const axisCoordinates = ['x', 'y'] as const
-const axisDOF = ['x', 'y', 'z'] as const
+const axisCoordinates = ["x", "y"] as const;
+const axisDOF = ["x", "y", "z"] as const;
 
-type stringFields = 'name'
+type stringFields = "name";
 
 type numberFields =
-  | 'coordinateX'
-  | 'coordinateY'
-  | 'forceX'
-  | 'forceY'
-  | 'forceZ'
-  | 'displacementX'
-  | 'displacementY'
-  | 'displacementZ'
-  | 'springX'
-  | 'springY'
-  | 'springZ'
-  | 'userDOFX'
-  | 'userDOFY'
-  | 'userDOFZ'
+  | "coordinateX"
+  | "coordinateY"
+  | "forceX"
+  | "forceY"
+  | "forceZ"
+  | "displacementX"
+  | "displacementY"
+  | "displacementZ"
+  | "springX"
+  | "springY"
+  | "springZ"
+  | "userDOFX"
+  | "userDOFY"
+  | "userDOFZ";
 
-type booleanFields = 'isRestrictedX' | 'isRestrictedZ'
+type booleanFields = "isRestrictedX" | "isRestrictedZ";
 
 export const atomSetVerticesString = atom(
   null,
@@ -42,16 +42,16 @@ export const atomSetVerticesString = atom(
       field,
       value,
       index,
-    }: { field: stringFields; value: string; index: number }
+    }: { field: stringFields; value: string; index: number },
   ) => {
     set(
       atomVertices,
       produce((draft) => {
-        draft[index][field] = value
-      })
-    )
-  }
-)
+        draft[index][field] = value;
+      }),
+    );
+  },
+);
 
 export const atomSetVerticesNumber = atom(
   null,
@@ -62,16 +62,16 @@ export const atomSetVerticesNumber = atom(
       field,
       value,
       index,
-    }: { field: numberFields; value: number; index: number }
+    }: { field: numberFields; value: number; index: number },
   ) => {
     set(
       atomVertices,
       produce((draft) => {
-        draft[index][field] = value
-      })
-    )
-  }
-)
+        draft[index][field] = value;
+      }),
+    );
+  },
+);
 
 export const atomSetVerticesBoolean = atom(
   null,
@@ -82,16 +82,16 @@ export const atomSetVerticesBoolean = atom(
       field,
       value,
       index,
-    }: { field: booleanFields; value: boolean; index: number }
+    }: { field: booleanFields; value: boolean; index: number },
   ) => {
     set(
       atomVertices,
       produce((draft) => {
-        draft[index][field] = value
-      })
-    )
-  }
-)
+        draft[index][field] = value;
+      }),
+    );
+  },
+);
 
 export const atomSetVerticesSwitchRestricted = atom(
   null,
@@ -99,31 +99,31 @@ export const atomSetVerticesSwitchRestricted = atom(
     set(
       atomVertices,
       produce((draft) => {
-        if (axis === 'x') {
+        if (axis === "x") {
           if (draft[index].isRestrictedX === false) {
-            draft[index]['forceX'] = 0
-            draft[index]['springX'] = 0
+            draft[index]["forceX"] = 0;
+            draft[index]["springX"] = 0;
           }
           if (draft[index].isRestrictedZ === true) {
-            draft[index]['displacementX'] = 0
+            draft[index]["displacementX"] = 0;
           }
-          draft[index]['isRestrictedX'] = !draft[index].isRestrictedX
+          draft[index]["isRestrictedX"] = !draft[index].isRestrictedX;
         }
 
-        if (axis === 'z') {
+        if (axis === "z") {
           if (draft[index].isRestrictedZ === false) {
-            draft[index]['forceZ'] = 0
-            draft[index]['springX'] = 0
+            draft[index]["forceZ"] = 0;
+            draft[index]["springX"] = 0;
           }
           if (draft[index].isRestrictedX === true) {
-            draft[index]['displacementZ'] = 0
+            draft[index]["displacementZ"] = 0;
           }
-          draft[index]['isRestrictedZ'] = !draft[index].isRestrictedZ
+          draft[index]["isRestrictedZ"] = !draft[index].isRestrictedZ;
         }
-      })
-    )
-  }
-)
+      }),
+    );
+  },
+);
 
 export const atomSetVerticesAddNewRow = atom(
   null,
@@ -151,11 +151,11 @@ export const atomSetVerticesAddNewRow = atom(
           userDOFX: draft.length * axisDOF.length + 1,
           userDOFY: draft.length * axisDOF.length + 2,
           userDOFZ: draft.length * axisDOF.length + 3,
-        })
-      })
-    )
-  }
-)
+        });
+      }),
+    );
+  },
+);
 
 export const atomSetVerticesDeleteRow = atom(
   null,
@@ -163,32 +163,32 @@ export const atomSetVerticesDeleteRow = atom(
     set(
       atomVertices,
       produce((draft) => {
-        draft.splice(index, 1)
-      })
-    )
+        draft.splice(index, 1);
+      }),
+    );
     set(atomSetVerticesResetDofs, {
       areRestrictedOnTop: _get(atomGetAreRestrictedOnTop),
-    })
-  }
-)
+    });
+  },
+);
 
 export const atomSetVerticesResetDofs = atom(
   null,
   (_get, set, { areRestrictedOnTop }: { areRestrictedOnTop: boolean }) => {
-    let restrictedCounter = 0
-    let unrestrictedCounter = 0
+    let restrictedCounter = 0;
+    let unrestrictedCounter = 0;
 
     const numberOfRestricted = _get(atomGetVertices).reduce((a, c) => {
-      if (c.isRestrictedX) a++
-      if (c.isRestrictedZ) a++
-      return a
-    }, 0)
+      if (c.isRestrictedX) a++;
+      if (c.isRestrictedZ) a++;
+      return a;
+    }, 0);
 
     const numberOfUnrestricted = _get(atomGetVertices).reduce((a, c) => {
-      if (!c.isRestrictedX) a++
-      if (!c.isRestrictedZ) a++
-      return a
-    }, 0)
+      if (!c.isRestrictedX) a++;
+      if (!c.isRestrictedZ) a++;
+      return a;
+    }, 0);
 
     set(
       atomVertices,
@@ -196,41 +196,41 @@ export const atomSetVerticesResetDofs = atom(
         if (areRestrictedOnTop) {
           draft.forEach((vertex) => {
             if (vertex.isRestrictedX) {
-              vertex.userDOFX = restrictedCounter + 1
-              restrictedCounter++
+              vertex.userDOFX = restrictedCounter + 1;
+              restrictedCounter++;
             } else {
-              vertex.userDOFX = numberOfRestricted + unrestrictedCounter + 1
-              unrestrictedCounter++
+              vertex.userDOFX = numberOfRestricted + unrestrictedCounter + 1;
+              unrestrictedCounter++;
             }
             if (vertex.isRestrictedZ) {
-              vertex.userDOFZ = restrictedCounter + 1
-              restrictedCounter++
+              vertex.userDOFZ = restrictedCounter + 1;
+              restrictedCounter++;
             } else {
-              vertex.userDOFZ = numberOfRestricted + unrestrictedCounter + 1
-              unrestrictedCounter++
+              vertex.userDOFZ = numberOfRestricted + unrestrictedCounter + 1;
+              unrestrictedCounter++;
             }
-          })
+          });
         } else {
           draft.forEach((vertex) => {
             if (vertex.isRestrictedX) {
-              vertex.userDOFX = numberOfUnrestricted + restrictedCounter + 1
-              restrictedCounter++
+              vertex.userDOFX = numberOfUnrestricted + restrictedCounter + 1;
+              restrictedCounter++;
             } else {
-              vertex.userDOFX = unrestrictedCounter + 1
-              unrestrictedCounter++
+              vertex.userDOFX = unrestrictedCounter + 1;
+              unrestrictedCounter++;
             }
             if (vertex.isRestrictedZ) {
-              vertex.userDOFZ = numberOfUnrestricted + restrictedCounter + 1
-              restrictedCounter++
+              vertex.userDOFZ = numberOfUnrestricted + restrictedCounter + 1;
+              restrictedCounter++;
             } else {
-              vertex.userDOFZ = unrestrictedCounter + 1
-              unrestrictedCounter++
+              vertex.userDOFZ = unrestrictedCounter + 1;
+              unrestrictedCounter++;
             }
-          })
+          });
         }
-      })
-    )
-  }
-)
+      }),
+    );
+  },
+);
 
 //TODO: Fixear bug, al eliminar un vertice, se eliminan los DOF de los vertices restantes, pero no se actualizan los DOF de los vertices restantes.

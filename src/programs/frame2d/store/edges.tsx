@@ -2,7 +2,7 @@ import { atom } from "jotai";
 import { produce } from "immer";
 import { v4 as uuidv4 } from "uuid";
 
-import { initialEdgesData } from "../data/exampleReact1";
+import { initialEdgesData } from "../data/exampleReact2";
 import { IInputReactEdges } from "../interfaces/edges";
 import { atomGetVertices } from "./vertices";
 import { atomSetFEMAddRow, atomSetFEMRemoveRow } from "./fem/fem";
@@ -32,7 +32,7 @@ export const atomGetEdgeLength = atom((get) => {
   const edgesErrors = get(atomGetEdgesErrors);
 
   //TODO: PROBABLEMENTE AQUI SE GENERE UN ERROR
-  if (edgesErrors.length > 0) return null;
+  if (edgesErrors.length > 0) return [];
 
   return edges.map((edge) => {
     const xFrom =

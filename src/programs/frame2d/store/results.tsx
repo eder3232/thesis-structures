@@ -71,7 +71,7 @@ type IStatus =
   | "inverseMatrixError"
   | "ok";
 
-interface IResponse {
+export interface IResponseResults {
   status: IStatus;
 
   errors: IErrorLogic[];
@@ -81,8 +81,8 @@ interface IResponse {
   data: IEdgesGetData;
 }
 
-export const atomGetResults = atom<IResponse>((get) => {
-  const response: IResponse = {
+export const atomGetResults = atom<IResponseResults>((get) => {
+  const response: IResponseResults = {
     status: "ok",
     errors: [],
     data: {
