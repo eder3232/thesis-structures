@@ -103,7 +103,8 @@ const EderInput: React.FC<EderInputProps> = ({
               }, 0);
             }}
           >
-            {value}
+            {Number.isInteger(value) ? value : parseFloat(value.toFixed(4))}
+            {/* {value} */}
           </div>
         )}
       </ClickAwayListener>
