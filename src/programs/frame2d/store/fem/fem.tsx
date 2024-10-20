@@ -39,7 +39,7 @@ interface IMomentProperties {
   FEM: IFEM;
 }
 
-interface IInputReactFEM {
+export interface IInputReactFEM {
   areUserInputCustomFEM: boolean;
   loads: {
     point: IPointProperties[];
