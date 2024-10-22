@@ -17,8 +17,8 @@ import {
   IReaction,
   atomGetGraph,
 } from "../../../store/graphics/graphSchema";
-import { atomGetGraphShear } from "../../../store/graphics/graphShear";
-import { IDiagramData } from "@/programs/frame2d/store/graphics/computeShear";
+import { atomGetGraphShear } from "../../../store/graphics/shear/graphShear";
+import { IDiagramData } from "@/programs/frame2d/store/graphics/shear/computeShear";
 
 const Graphic2DShear = () => {
   const [graph] = useAtom(atomGetGraphShear);
