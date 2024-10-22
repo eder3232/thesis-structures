@@ -20,6 +20,7 @@ import OrderOfDof from "./orderOfDof";
 import GlobalByStep from "./globalByStep";
 import TwoDimensionalArray from "./shared/twoDimensionalArray";
 import Graphic2DShear from "../graphs/graphShear/graphic2Dshear";
+import Graphic2DMoment from "../graphs/graphMoment/graphic2Dmoment";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
@@ -601,7 +602,7 @@ const Results = () => {
 
                     <div className="flex flex-col gap-6">
                       <TypographyH4>Diagrama de momento flector:</TypographyH4>
-                      <Graphic2DShear />
+                      <Graphic2DMoment />
                     </div>
 
                     {/* <div className="flex flex-col gap-6">
