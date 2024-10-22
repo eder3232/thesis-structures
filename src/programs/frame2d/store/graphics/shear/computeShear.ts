@@ -1,8 +1,8 @@
-import { edges1 } from "./../../data/exampleNode1";
-import { IEdge } from "../../logic/edges";
-import { IInputReactFEM } from "../fem/fem";
-import { IResponseResults } from "../results";
-import { IInputReactEdges } from "../../interfaces/edges";
+import { edges1 } from "./../../../data/exampleNode1";
+import { IEdge } from "../../../logic/edges";
+import { IInputReactFEM } from "../../fem/fem";
+import { IResponseResults } from "../../results";
+import { IInputReactEdges } from "../../../interfaces/edges";
 
 export interface IDiagramData {
   edgeId: string;
@@ -54,8 +54,8 @@ export function computeShear({
 
   const maxValue = Math.max(...allValues);
 
-  console.log("all values");
-  console.log(allValues);
+  // console.log("all values");
+  // console.log(allValues);
 
   edges.forEach((edge, index) => {
     //iterar sobre cada fem en fem

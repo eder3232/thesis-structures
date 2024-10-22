@@ -7,12 +7,12 @@
 // luego, si los resultados son correctos, se encargara de obtener los valores de fuerza cortante en cada paso y las coordenadas x, y para graficar el diagrama de fuerza cortante
 
 import { atom } from "jotai";
-import { atomGetErrors } from "../errors/errors";
-import { atomGetVertices } from "../vertices";
-import { atomGetEdgeLength, atomGetEdges } from "../edges";
-import { ICoordinate3D } from "../../interfaces/utils";
-import { atomGetResults } from "../results";
-import { atomGetFEM } from "../fem/fem";
+import { atomGetErrors } from "../../errors/errors";
+import { atomGetVertices } from "../../vertices";
+import { atomGetEdgeLength, atomGetEdges } from "../../edges";
+import { ICoordinate3D } from "../../../interfaces/utils";
+import { atomGetResults } from "../../results";
+import { atomGetFEM } from "../../fem/fem";
 import { computeShear } from "./computeShear";
 
 type IStatus = "prevalidationError" | "ok";
