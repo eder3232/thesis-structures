@@ -2,7 +2,7 @@ import { atom } from "jotai";
 import { produce } from "immer";
 import { v4 as uuidv4 } from "uuid";
 
-import { initialEdgesData } from "../data/exampleReact2";
+import { initialEdgesData } from "../data/currentData";
 import { IInputReactEdges } from "../interfaces/edges";
 import { atomGetVertices } from "./vertices";
 import { atomSetFEMAddRow, atomSetFEMRemoveRow } from "./fem/fem";

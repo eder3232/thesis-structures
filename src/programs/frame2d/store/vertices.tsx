@@ -1,6 +1,6 @@
 import { atom } from "jotai";
 import { IInputReactVertices } from "../interfaces/vertices";
-import { initialVerticesData } from "../data/exampleReact2";
+import { initialVerticesData } from "../data/currentData";
 import { produce } from "immer";
 import { v4 as uuidv4 } from "uuid";
 import { atomGetAreRestrictedOnTop } from "./areRestrictedsOnTop";
