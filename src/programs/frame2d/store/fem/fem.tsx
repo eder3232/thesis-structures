@@ -33,6 +33,13 @@ interface IDistributedProperties {
   FEM: IFEM;
 }
 
+interface IDistributedIntermediateProperties {
+  load: number;
+  start: number;
+  end: number;
+  FEM: IFEM;
+}
+
 interface IMomentProperties {
   load: number;
   position: number;
@@ -44,6 +51,7 @@ export interface IInputReactFEM {
   loads: {
     point: IPointProperties[];
     distributed: IDistributedProperties[];
+    distributedIntermediate: IDistributedIntermediateProperties[];
     moment: IMomentProperties[];
   };
   customFEM: IFEM;
@@ -55,6 +63,7 @@ export const atomFEM = atom<IInputReactFEM[]>(
     loads: {
       point: [],
       distributed: [],
+      distributedIntermediate: [],
       moment: [],
     },
     customFEM: {
@@ -161,6 +170,7 @@ export const atomSetFEMAddRow = atom(
           loads: {
             point: [],
             distributed: [],
+            distributedIntermediate: [],
             moment: [],
           },
           customFEM: FEMzero,

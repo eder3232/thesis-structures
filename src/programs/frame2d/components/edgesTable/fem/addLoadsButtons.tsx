@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { PlusCircle } from "lucide-react";
 import { atomSetLoadPointAdd } from "../../../store/fem/loadPoint";
 import { atomSetLoadDistributedAdd } from "../../../store/fem/loadDistributed";
+import { atomSetLoadDistributedIntermediateAdd } from "@/programs/frame2d/store/fem/loadDistributedIntermediate";
 import { atomSetLoadMomentAdd } from "../../../store/fem/loadMoment";
 
 interface Props {
@@ -18,6 +19,9 @@ interface Props {
 const AddLoadsButtons = ({ index }: Props) => {
   const [, setLoadPointAdd] = useAtom(atomSetLoadPointAdd);
   const [, setLoadDistributedAdd] = useAtom(atomSetLoadDistributedAdd);
+  const [, setLoadDistributedIntermediateAdd] = useAtom(
+    atomSetLoadDistributedIntermediateAdd,
+  );
   const [, setLoadMomentAdd] = useAtom(atomSetLoadMomentAdd);
 
   return (
@@ -64,6 +68,30 @@ const AddLoadsButtons = ({ index }: Props) => {
         </div>
 
         <Button size="icon" onClick={() => setLoadDistributedAdd({ index })}>
+          <PlusCircle className="h-6 w-6" />
+        </Button>
+      </div>
+
+      <Separator className="mt-2" />
+
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="relative flex h-6 w-6 justify-center md:h-8 md:w-8">
+            <Image
+              src="/imagesForPrograms/frame2d/loadsIcons/distributedIntermediateLoadIcon.jpg"
+              alt="distributedLoad"
+              height={40}
+              width={40}
+              className="h-full w-auto"
+            />
+          </div>
+          <span className="spanCharge">Carga distribuida intermedia</span>
+        </div>
+
+        <Button
+          size="icon"
+          onClick={() => setLoadDistributedIntermediateAdd({ index })}
+        >
           <PlusCircle className="h-6 w-6" />
         </Button>
       </div>

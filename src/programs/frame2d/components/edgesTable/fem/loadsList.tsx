@@ -4,6 +4,7 @@ import PointLoad from "./loads/pointLoad";
 import DistributedLoad from "./loads/distributedLoad";
 import { Separator } from "@/components/ui/separator";
 import MomentLoad from "./loads/momentLoad";
+import DistributedIntermediateLoad from "./loads/distributedIntermediateLoad";
 
 interface Props {
   edgeIndex: number;
@@ -25,6 +26,18 @@ const LoadList = ({ edgeIndex }: Props) => {
       <div className="space-y-2">
         {currentFEM.loads.distributed.map((e, i) => (
           <DistributedLoad key={i} loadIndex={i} edgeIndex={edgeIndex} />
+        ))}
+      </div>
+
+      <Separator />
+
+      <div className="space-y-2">
+        {currentFEM.loads.distributedIntermediate.map((e, i) => (
+          <DistributedIntermediateLoad
+            key={i}
+            loadIndex={i}
+            edgeIndex={edgeIndex}
+          />
         ))}
       </div>
 
