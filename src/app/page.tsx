@@ -1,17 +1,17 @@
-import Link from 'next/link'
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-primary">
-                  Bienvenido a Eder Structural Solutions
+              <div className="space-y-4">
+                <h1 className="text-3xl font-bold tracking-tighter text-primary sm:text-4xl md:text-5xl">
+                  Bienvenido a Eder Structures
                 </h1>
-                <p className="max-w-[600px] text-gray-500 md:text-xl dark:text-gray-400 m-auto">
+                <p className="m-auto max-w-[600px] text-gray-500 dark:text-gray-400 md:text-xl">
                   Software para el cálculo de estructuras mediante el método
                   matricial de rigideces, no solo calculamos, sino mostramos el
                   proceso completo de cálculo, ayudando a los ingenieros a
@@ -27,10 +27,10 @@ export default function Home() {
                 </Link>
                 {/* <Button className="px-8">Contact Sales</Button> */}
                 <Link
-                  className="inline-flex h-10 items-center justify-center rounded-md border  border-gray-200 bg-white px-8 text-sm font-medium shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gray-950 disabled:pointer-events-none disabled:opacity-50 dark:border-gray-800  dark:bg-gray-950 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus-visible:ring-gray-300"
-                  href="#"
+                  className="inline-flex h-10 items-center justify-center rounded-md border border-gray-200 bg-white px-8 text-sm font-medium shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gray-950 disabled:pointer-events-none disabled:opacity-50 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus-visible:ring-gray-300"
+                  href="/learn"
                 >
-                  Aprende como se hicieron
+                  Aprende como se usan
                 </Link>
               </div>
             </div>
@@ -43,12 +43,12 @@ export default function Home() {
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
                 Características clave
               </h2>
-              <p className="max-w-[600px] text-gray-500 md:text-xl dark:text-gray-400">
+              <p className="max-w-[600px] text-gray-500 dark:text-gray-400 md:text-xl">
                 Nuestra plataforma ofrece una variedad programas para tu óptimo
                 aprendizaje en estructuras.
               </p>
             </div>
-            <div className="grid w-full grid-cols-1 md:grid-cols-3 items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-5xl lg:grid-cols-3">
+            <div className="grid w-full grid-cols-1 items-start gap-8 sm:grid-cols-2 md:grid-cols-3 md:gap-12 lg:max-w-5xl lg:grid-cols-3">
               <div className="grid gap-1">
                 <h3 className="text-lg font-bold">
                   Fácil de usar, cero configuración.
@@ -69,7 +69,7 @@ export default function Home() {
               <div className="grid gap-1">
                 <h3 className="text-lg font-bold">Totalmente seguro</h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Usalo en tu navegador, sin necesidad de descargar archivos de
+                  Úsalo en tu navegador, sin necesidad de descargar archivos de
                   dudosa procedencia u hojas excel con macros que pueden poner
                   en riesgo tu dispositivo.
                 </p>
@@ -157,5 +157,5 @@ export default function Home() {
         </section> */}
       </main>
     </div>
-  )
+  );
 }

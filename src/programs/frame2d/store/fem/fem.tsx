@@ -59,7 +59,7 @@ export interface IInputReactFEM {
 
 export const atomFEM = atom<IInputReactFEM[]>(
   initialEdgesData.map((e, i) => ({
-    areUserInputCustomFEM: true,
+    areUserInputCustomFEM: false,
     loads: {
       point: [],
       distributed: [],

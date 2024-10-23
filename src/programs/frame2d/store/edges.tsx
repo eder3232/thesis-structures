@@ -100,9 +100,9 @@ export const atomSetEdgesAllNumberBeams = atom(
   ) => {
     const errors = _get(atomGetErrors);
 
-    // if (errors.length > 0) {
-    //   return;
-    // }
+    if (errors.length > 0) {
+      return;
+    }
 
     const results = _get(atomGetResults);
 

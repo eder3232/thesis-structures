@@ -21,13 +21,13 @@ export const programs = [
     imageURL: "/programs/armor3d.png",
     status: "alpha",
   },
-  {
-    name: "Vigas",
-    description: "Programa para resolver vigas",
-    path: "/programs/vigas",
-    imageURL: "/programs/viga.png",
-    status: "En desarrollo",
-  },
+  // {
+  //   name: "Vigas",
+  //   description: "Programa para resolver vigas",
+  //   path: "/programs/vigas",
+  //   imageURL: "/programs/viga.png",
+  //   status: "En desarrollo",
+  // },
   {
     name: "Pórticos 2D",
     description: "Programa para resolver pórticos en dos dimensiones.",
