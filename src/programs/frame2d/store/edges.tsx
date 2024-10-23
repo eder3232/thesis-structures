@@ -8,6 +8,8 @@ import { atomGetVertices } from "./vertices";
 import { atomSetFEMAddRow, atomSetFEMRemoveRow } from "./fem/fem";
 import { atomGetEdgesErrors } from "./errors/edgesErrors";
 import { IFEM } from "../interfaces/fem";
+import { atomGetErrors } from "./errors/errors";
+import { atomGetResults } from "./results";
 
 type stringFields = "name" | "from" | "to";
 
@@ -82,6 +84,97 @@ export const atomSetEdgesNumber = atom(
         draft[index][field] = value;
       }),
     );
+  },
+);
+
+export const atomSetEdgesAllNumberBeams = atom(
+  null,
+  (
+    _get,
+    set,
+    {
+      area,
+      elasticity,
+      inertia,
+    }: { area: number; elasticity: number; inertia: number },
+  ) => {
+    const errors = _get(atomGetErrors);
+
+    // if (errors.length > 0) {
+    //   return;
+    // }
+
+    const results = _get(atomGetResults);
+
+    const edgesFromResult = results.data.edges;
+
+    const edges = _get(atomGetEdges);
+
+    edges.map((edge, index) => {
+      const edgeFromResult = edgesFromResult.get(edge.name);
+      if (edgesFromResult === undefined) return;
+
+      const isBeam =
+        Math.abs(edgeFromResult!.cos) === 1 && edgeFromResult!.sin === 0;
+
+      if (isBeam) {
+        set(
+          atomEdges,
+          produce((draft) => {
+            draft[index].area = area;
+            draft[index].elasticity = elasticity;
+            draft[index].inertia = inertia;
+          }),
+        );
+      }
+    });
+  },
+);
+
+export const atomSetEdgesAllNumberColumns = atom(
+  null,
+  (
+    _get,
+    set,
+    {
+      area,
+      elasticity,
+      inertia,
+    }: { area: number; elasticity: number; inertia: number },
+  ) => {
+    const errors = _get(atomGetErrors);
+
+    if (errors.length > 0) {
+      return;
+    }
+
+    const results = _get(atomGetResults);
+
+    const edgesFromResult = results.data.edges;
+
+    const edges = _get(atomGetEdges);
+
+    edges.map((edge, index) => {
+      const edgeFromResult = edgesFromResult.get(edge.name);
+      if (edgesFromResult === undefined) return;
+
+      const isColumn =
+        edgeFromResult!.cos === 0 && Math.abs(edgeFromResult!.sin) === 1;
+
+      console.log(isColumn);
+      console.log(edgeFromResult!.sin);
+      console.log(edgeFromResult!.cos);
+      if (isColumn) {
+        set(
+          atomEdges,
+          produce((draft) => {
+            draft[index].area = area;
+            draft[index].elasticity = elasticity;
+            draft[index].inertia = inertia;
+          }),
+        );
+      }
+    });
   },
 );
 

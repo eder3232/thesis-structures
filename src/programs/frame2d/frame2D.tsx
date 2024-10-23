@@ -17,6 +17,7 @@ import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
 import Graphic2D from "./components/graphs/graphSchema/graphic2D";
 import DebounceError from "./components/errors/debounceError";
+import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
 
 const Frame2DComponent = () => {
   useAtom(atomEffectUpdateFEMs);
@@ -34,6 +35,8 @@ const Frame2DComponent = () => {
       <VerticesTable />
 
       <EdgesTable />
+
+      <ChangePropertiesForAllEdges />
 
       <div className="flex flex-col gap-2">
         <VerticesErrors />
