@@ -1,5 +1,5 @@
-import { useAtom } from 'jotai'
-import { atomGetAreDofDefinedByUser } from '../store/areDofDefinedByUser'
+import { useAtom } from "jotai";
+import { atomGetAreDofDefinedByUser } from "../store/areDofDefinedByUser";
 import {
   atomGetVertices,
   atomSetVerticesAddNewRow,
@@ -7,11 +7,11 @@ import {
   atomSetVerticesDeleteRow,
   atomSetVerticesNumber,
   atomSetVerticesString,
-} from '../store/vertices'
+} from "../store/vertices";
 
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Input } from '@/components/ui/input'
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -19,27 +19,27 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { cn } from '@/lib/utils'
-import { MinusCircle, PlusCircle } from 'lucide-react'
-import EderInput from '@/components/shared/utils/ederInput'
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
+import { MinusCircle, PlusCircle } from "lucide-react";
+import EderInput from "@/components/shared/utils/ederInput";
 
 const VerticesTable = () => {
-  const [vertices] = useAtom(atomGetVertices)
-  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser)
-  const [, setVerticesString] = useAtom(atomSetVerticesString)
-  const [, setVerticesNumber] = useAtom(atomSetVerticesNumber)
-  const [, setVerticesBoolean] = useAtom(atomSetVerticesSwitchRestricted)
-  const [, setVerticesAddNewRow] = useAtom(atomSetVerticesAddNewRow)
-  const [, setVerticesDeleteRow] = useAtom(atomSetVerticesDeleteRow)
+  const [vertices] = useAtom(atomGetVertices);
+  const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
+  const [, setVerticesString] = useAtom(atomSetVerticesString);
+  const [, setVerticesNumber] = useAtom(atomSetVerticesNumber);
+  const [, setVerticesBoolean] = useAtom(atomSetVerticesSwitchRestricted);
+  const [, setVerticesAddNewRow] = useAtom(atomSetVerticesAddNewRow);
+  const [, setVerticesDeleteRow] = useAtom(atomSetVerticesDeleteRow);
 
   return (
     <div className="max-w-full overflow-x-auto overflow-y-visible md:max-w-min">
-      <div className="p-4 bg-muted rounded-lg">
+      <div className="rounded-lg bg-muted p-4">
         <Table className="border">
           <TableHeader>
-            <TableRow className="[&>*]:text-center [&>*]:py-1 [&>.eder-head-text]:font-bold">
-              <TableHead className="text-primary px-0">
+            <TableRow className="[&>*]:py-1 [&>*]:text-center [&>.eder-head-text]:font-bold">
+              <TableHead className="px-0 text-primary">
                 <Button
                   size="icon"
                   variant="outline"
@@ -81,8 +81,8 @@ const VerticesTable = () => {
               <TableRow
                 key={vertex.id}
                 className={cn(
-                  '[&>*]:py-1 [&>*]:px-1',
-                  '[&>.eder-result]:text-right'
+                  "[&>*]:px-1 [&>*]:py-1",
+                  "[&>.eder-result]:text-right",
                 )}
               >
                 <TableCell className="text-center">
@@ -109,14 +109,14 @@ const VerticesTable = () => {
                   </Button>
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   <Input
                     type="text"
                     defaultValue={vertex.name}
                     className="w-32"
                     onBlur={(e) =>
                       setVerticesString({
-                        field: 'name',
+                        field: "name",
                         value: e.target.value,
                         index,
                       })
@@ -124,7 +124,7 @@ const VerticesTable = () => {
                   />
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="text"
                     value={vertex.force}
@@ -150,13 +150,13 @@ const VerticesTable = () => {
                   <EderInput
                     value={vertex.force}
                     onChange={(value) =>
-                      setVerticesNumber({ field: 'force', value, index })
+                      setVerticesNumber({ field: "force", value, index })
                     }
                     disabled={vertex.isRestricted}
                   />
                 </TableCell>
 
-                <TableCell className="text-left whitespace-nowrap">
+                <TableCell className="whitespace-nowrap text-left">
                   {/* <Input
                     type="number"
                     defaultValue={vertex.displacement}
@@ -196,7 +196,7 @@ const VerticesTable = () => {
                   <EderInput
                     value={vertex.displacement}
                     onChange={(value) =>
-                      setVerticesNumber({ field: 'displacement', value, index })
+                      setVerticesNumber({ field: "displacement", value, index })
                     }
                     disabled={!vertex.isRestricted}
                   />
@@ -215,15 +215,13 @@ const VerticesTable = () => {
                 </TableCell>
 
                 {areDofDefinedByUser && (
-                  <TableCell className="text-left whitespace-nowrap">
-                    <Input
-                      type="text"
-                      defaultValue={vertex.userDOF}
-                      className="w-32"
-                      onBlur={(e) =>
+                  <TableCell className="whitespace-nowrap text-left">
+                    <EderInput
+                      value={vertex.userDOF}
+                      onChange={(e) =>
                         setVerticesNumber({
-                          field: 'userDOF',
-                          value: e.target.valueAsNumber,
+                          field: "userDOF",
+                          value: e,
                           index,
                         })
                       }
@@ -246,7 +244,7 @@ const VerticesTable = () => {
         </pre> */}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default VerticesTable
+export default VerticesTable;
