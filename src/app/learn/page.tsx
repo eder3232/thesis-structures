@@ -15,13 +15,15 @@ const Page = () => {
     {
       id: 1,
       title: "Guía de uso - Resortes",
-      youtubeId: "dQw4w9WgXcQ",
+      youtubeId: "lY4iRpKh2AM",
     },
-    { id: 2, title: "Guía de uso - Armaduras 2D", youtubeId: "PkZNo7MFNFg" },
-    { id: 3, title: "Guía de uso - Porticos 2D", youtubeId: "Ke90Tje7VS0" },
+    // { id: 2, title: "Guía de uso - Armaduras 2D", youtubeId: "PkZNo7MFNFg" },
+    // { id: 3, title: "Guía de uso - Porticos 2D", youtubeId: "Ke90Tje7VS0" },
     // { id: 4, title: "Desarrollo Web Moderno", youtubeId: "0pThnRneDjw" },
   ];
-  return (
+
+  //youtu.be/lY4iRpKh2AM
+  https: return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="mb-8 text-3xl font-bold">Aprende como usarlos</h1>
 
@@ -71,7 +73,7 @@ const Page = () => {
               ayudarán a convertirte en un desarrollador competente.
             </p>
             <Link
-              href="https://www.youtube.com/playlist?list=PLillGF-RfqbbnEGy3ROiLWk7JMCuSyQtX"
+              href="https://www.youtube.com/watch?v=NKSG9MbB2tI&list=PL5kTbEQCzWlqMJdKe3ZcMXjV3BseFjK_J"
               target="_blank"
               rel="noopener noreferrer"
             >
