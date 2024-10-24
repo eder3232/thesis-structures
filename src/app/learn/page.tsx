@@ -66,11 +66,11 @@ const Page = () => {
         <Card>
           <CardContent className="pt-6">
             <p className="mb-4">
-              ¿Listo para dar el siguiente paso en tu viaje de aprendizaje?
-              Nuestra lista de reproducción completa te guiará paso a paso en la
-              creación de tu propio programa desde cero. Aprenderás conceptos
-              fundamentales, mejores prácticas y trucos avanzados que te
-              ayudarán a convertirte en un desarrollador competente.
+              ¿Listo para dar el siguiente paso en tu viaje de aprendizaje? En
+              la siguiente lista de reproducción, aprenderás a crear tu propio
+              programa para resolver armaduras en dos dimensiones haciendo uso
+              del lenguaje de programación Python, en una serie de videos que te
+              guiarán paso a paso para que puedas crear tu propio programa.
             </p>
             <Link
               href="https://www.youtube.com/watch?v=NKSG9MbB2tI&list=PL5kTbEQCzWlqMJdKe3ZcMXjV3BseFjK_J"
