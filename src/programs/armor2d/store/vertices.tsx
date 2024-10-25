@@ -109,7 +109,7 @@ export const atomSetVerticesSwitchRestricted = atom(
         if (axis === 'z') {
           if (draft[index].isRestrictedZ === false) {
             draft[index]['forceZ'] = 0
-            draft[index]['springX'] = 0
+            draft[index]['springZ'] = 0
           }
           if (draft[index].isRestrictedX === true) {
             draft[index]['displacementZ'] = 0
