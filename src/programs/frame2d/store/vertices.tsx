@@ -110,12 +110,23 @@ export const atomSetVerticesSwitchRestricted = atom(
           draft[index]["isRestrictedX"] = !draft[index].isRestrictedX;
         }
 
+        if (axis === "y") {
+          if (draft[index].isRestrictedY === false) {
+            draft[index]["forceY"] = 0;
+            draft[index]["springY"] = 0;
+          }
+          if (draft[index].isRestrictedY === true) {
+            draft[index]["displacementY"] = 0;
+          }
+          draft[index]["isRestrictedY"] = !draft[index].isRestrictedY;
+        }
+
         if (axis === "z") {
           if (draft[index].isRestrictedZ === false) {
             draft[index]["forceZ"] = 0;
-            draft[index]["springX"] = 0;
+            draft[index]["springZ"] = 0;
           }
-          if (draft[index].isRestrictedX === true) {
+          if (draft[index].isRestrictedZ === true) {
             draft[index]["displacementZ"] = 0;
           }
           draft[index]["isRestrictedZ"] = !draft[index].isRestrictedZ;
