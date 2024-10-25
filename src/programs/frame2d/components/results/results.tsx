@@ -96,7 +96,7 @@ const Results = () => {
                 <div className="flex min-w-min items-center">
                   <TwoDimensionalArray
                     arr={response.results.f.global}
-                    name={"fGlobal"}
+                    name={<InlineMath math="F_{Global}" />}
                   />
 
                   <div className="mx-4 text-3xl">
@@ -105,7 +105,7 @@ const Results = () => {
 
                   <TwoDimensionalArray
                     arr={response.results.k.global}
-                    name={"kGlobal"}
+                    name={<InlineMath math="K_{Global}" />}
                   />
 
                   <div className="mx-4 text-3xl">
@@ -114,7 +114,7 @@ const Results = () => {
 
                   <TwoDimensionalArray
                     arr={response.results.u.global}
-                    name={"uGlobal"}
+                    name={<InlineMath math="U_{Global}" />}
                   />
 
                   <div className="mx-4 text-3xl">
@@ -123,7 +123,7 @@ const Results = () => {
 
                   <TwoDimensionalArray
                     arr={response.results.FEM.global}
-                    name={"uGlobal"}
+                    name={<InlineMath math="F^E" />}
                   />
                 </div>
               </div>
