@@ -17,13 +17,17 @@ const Page = () => {
       title: "Guía de uso - Resortes",
       youtubeId: "lY4iRpKh2AM",
     },
-    // { id: 2, title: "Guía de uso - Armaduras 2D", youtubeId: "PkZNo7MFNFg" },
+    { id: 2, title: "Guía de uso - Armaduras 2D - Ej 1", youtubeId: "vwyqRPN6PNY" },
+    { id: 2, title: "Guía de uso - Armaduras 2D - Ej 2", youtubeId: "gXT1ksfbcKM" },
     // { id: 3, title: "Guía de uso - Porticos 2D", youtubeId: "Ke90Tje7VS0" },
     // { id: 4, title: "Desarrollo Web Moderno", youtubeId: "0pThnRneDjw" },
   ];
 
   //youtu.be/lY4iRpKh2AM
-  https: return (
+ //youtu.be/vwyqRPN6PNY
+ //youtu.be/vwyqRPN6PNY
+ //https://youtu.be/gXT1ksfbcKM
+ return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="mb-8 text-3xl font-bold">Aprende como usarlos</h1>
 
