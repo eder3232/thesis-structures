@@ -7,7 +7,7 @@ import { IInputReactEdges } from "../../../interfaces/edges";
 export interface IDiagramData {
   edgeId: string;
   isDrawable: boolean;
-  data: Array<{ x: number; y: number }>;
+  data: Array<{ x: number; y: number; value: number }>;
   coordinates: {
     i: {
       x: number;
@@ -128,6 +128,7 @@ export function computeShear({
       data.push({
         x: i * step,
         y: currentValue * factorScale,
+        value: currentValue,
       });
     }
 
@@ -152,3 +153,5 @@ export function computeShear({
 
   return response;
 }
+
+export type IComputeShear = ReturnType<typeof computeShear>;

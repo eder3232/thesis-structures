@@ -2,7 +2,7 @@
 
 // un conjunto de coordenadas x, y, donde las coordenadas x son pasos de la longitud de la barra y las coordenadas y son los valores de fuerza cortante en cada paso.
 
-// este atomo sera un atomo del tipo getter, ya que revisara los resultados, primero validando si los resultados son correctos
+// este átomo sera un átomo del tipo getter, ya que revisara los resultados, primero validando si los resultados son correctos
 
 // luego, si los resultados son correctos, se encargara de obtener los valores de fuerza cortante en cada paso y las coordenadas x, y para graficar el diagrama de fuerza cortante
 
@@ -13,7 +13,7 @@ import { atomGetEdgeLength, atomGetEdges } from "../../edges";
 import { ICoordinate3D } from "../../../interfaces/utils";
 import { atomGetResults } from "../../results";
 import { atomGetFEM } from "../../fem/fem";
-import { computeShear } from "./computeShear";
+import { computeShear, IComputeShear } from "./computeShear";
 
 type IStatus = "prevalidationError" | "ok";
 
@@ -43,7 +43,7 @@ interface IResponse {
   }>;
   // forces: IForce[];
   // reactions: IReaction[];
-  diagrams: any[];
+  diagrams: IComputeShear;
 }
 
 export const atomGetGraphShear = atom<IResponse>((get) => {

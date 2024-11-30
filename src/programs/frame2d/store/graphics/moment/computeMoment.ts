@@ -7,12 +7,13 @@ import { IInputReactEdges } from "../../../interfaces/edges";
 interface IData {
   x: number;
   y: number;
+  value: number;
 }
 
 export interface IDiagramData {
   edgeId: string;
   isDrawable: boolean;
-  data: Array<{ x: number; y: number }>;
+  data: Array<{ x: number; y: number; value: number }>;
   coordinates: {
     i: {
       x: number;
@@ -27,7 +28,7 @@ export interface IDiagramData {
   step: number;
 }
 
-export function computeShear({
+export function computeMoment({
   fem,
   results,
   edgesReact,
@@ -143,6 +144,7 @@ export function computeShear({
       dataShear.push({
         x: i * step,
         y: currentShearValue * factorScale,
+        value: currentShearValue,
       });
     }
 
@@ -164,6 +166,7 @@ export function computeShear({
       dataMoment.push({
         x: i * step,
         y: -currentMomentValue * factorScale,
+        value: currentMomentValue,
       });
     }
 
@@ -188,3 +191,5 @@ export function computeShear({
 
   return response;
 }
+
+export type IComputeMoment = ReturnType<typeof computeMoment>;

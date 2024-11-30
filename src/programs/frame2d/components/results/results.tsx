@@ -21,6 +21,8 @@ import GlobalByStep from "./globalByStep";
 import TwoDimensionalArray from "./shared/twoDimensionalArray";
 import Graphic2DShear from "../graphs/graphShear/graphic2Dshear";
 import Graphic2DMoment from "../graphs/graphMoment/graphic2Dmoment";
+import Shear from "./graphsForEachEdge/shear";
+import Moment from "./graphsForEachEdge/moment";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
@@ -506,7 +508,7 @@ const Results = () => {
                   </div>
 
                   {/* Fuerzas internas */}
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-4">
                     <TypographyH3>
                       Fuerzas internas de cada elemento:
                     </TypographyH3>
@@ -517,7 +519,7 @@ const Results = () => {
 
                     {Array.from(response.results.utils.internalForces).map(
                       ([key, value]) => (
-                        <div key={key}>
+                        <div key={key} className="my-6 space-y-4">
                           <TypographyH4>
                             Fuerzas internas del elemento: {key}
                           </TypographyH4>
@@ -583,6 +585,13 @@ const Results = () => {
                                 }
                               />
                             </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <p>Diagrama de fuerza cortante:</p>
+                            <Shear edge={key} />
+                            <p>Diagrama de momento flector:</p>
+                            <Moment edge={key} />
                           </div>
                         </div>
                       ),
