@@ -1,18 +1,14 @@
-import { twoDimensionalArray } from "../utils/twoDimensionalArray";
 import { IEdge, IEdgesGetData } from "./edges";
 import { IVertex, IVerticesUtils } from "./vertices";
+import { twoDimensionalArray } from "../utils/twoDimensionalArray";
 
 import { add, inv, multiply, subtract, transpose, zeros } from "mathjs";
-import { tablePrinter } from "../utils/printer";
 
-export interface ILocalArrays {
-  transform: number[][];
-  transformTransposed: number[][];
-  withoutEa_localCoordinates: number[][];
-  local_localCoordinates: number[][];
-  withoutEa_globalCoordinates: number[][];
-  local_globalCoordinates: number[][];
-  tableDOF: number[];
+export interface IOrderDOF {
+  name: string;
+  isRestricted: boolean;
+  dof_user: number;
+  dof_internal: number;
 }
 
 interface IDataArray {
@@ -25,18 +21,24 @@ interface IDataArray {
   k: number;
 }
 
-export interface IOrderDOF {
-  name: string;
-  isRestricted: boolean;
-  dof_user: number;
-  dof_internal: number;
+export interface ILocalArrays {
+  transform: number[][];
+  transformTransposed: number[][];
+  // withoutEa_localCoordinates: number[][]
+  // local_localCoordinates: number[][]
+  // withoutEa_globalCoordinates: number[][]
+  // local_globalCoordinates: number[][]
+  local: number[][];
+  global: number[][];
+  tableDOFInternal: number[];
+  tableDOFUser: number[];
 }
 
 interface ISolvedEdges {
   u: number[][];
 }
 
-export class Armor2D {
+export class Frame2D {
   verticesUtils: IVerticesUtils;
   vertices: Map<string, IVertex>;
   edges: Map<string, IEdge>;
@@ -65,6 +67,12 @@ export class Armor2D {
   f: {
     global: (number | string)[][];
     restricted: string[][];
+    unrestricted: number[][];
+  };
+
+  FEM: {
+    global: number[][];
+    restricted: number[][];
     unrestricted: number[][];
   };
 
@@ -107,9 +115,9 @@ export class Armor2D {
   };
 
   constructor(edgesData: IEdgesGetData) {
-    this.vertices = structuredClone(edgesData.vertices);
-    this.edges = structuredClone(edgesData.edges);
-    this.verticesUtils = structuredClone(edgesData.verticesUtils);
+    this.vertices = edgesData.vertices;
+    this.verticesUtils = edgesData.utils;
+    this.edges = edgesData.edges;
 
     const dofForVertex = this.verticesUtils.axisDOF.length;
 
@@ -122,13 +130,19 @@ export class Armor2D {
       dofUnrestricted: u,
       dofTotal: t,
       dofForVertex: dofForVertex,
-      lengthTableDOF: edgesData.verticesUtils.axisDOF.length * dofForVertex,
+      lengthTableDOF: edgesData.utils.axisDOF.length * dofForVertex,
       isRestrictedAbove: true,
     };
 
     this.f = {
       global: zeros(t, 1).valueOf() as (number | string)[][],
       restricted: twoDimensionalArray(r, 1, ""),
+      unrestricted: twoDimensionalArray(u, 1, 0),
+    };
+
+    this.FEM = {
+      global: zeros(t, 1).valueOf() as number[][],
+      restricted: twoDimensionalArray(r, 1, 0),
       unrestricted: twoDimensionalArray(u, 1, 0),
     };
 
@@ -149,56 +163,74 @@ export class Armor2D {
 
   generateLocals() {
     for (const [key, value] of this.edges) {
-      const base = [
-        [1, -1],
-        [-1, 1],
-      ];
+      const local = zeros(6, 6).valueOf() as number[][];
 
-      const cx = value["cos"];
-      const cy = value["sin"];
+      const elasticity = value.elasticity;
+      const inertia = value.inertia;
+      const length = value.lengthEdge;
+      const area = value.area;
+
+      const ea_l = (elasticity * area) / length;
+
+      const ei12_l3 = (12 * elasticity * inertia) / length ** 3;
+
+      const ei6_l2 = (6 * elasticity * inertia) / length ** 2;
+
+      const ei4_l = (4 * elasticity * inertia) / length;
+
+      const ei2_l = (2 * elasticity * inertia) / length;
+
+      local[0][0] = ea_l;
+      local[1][1] = ei12_l3;
+      local[1][2] = ei6_l2;
+      local[2][1] = ei6_l2;
+      local[2][2] = ei4_l;
+
+      local[0][3] = -ea_l;
+      local[1][4] = -ei12_l3;
+      local[1][5] = ei6_l2;
+      local[2][4] = -ei6_l2;
+      local[2][5] = ei2_l;
+
+      local[3][0] = -ea_l;
+      local[4][1] = -ei12_l3;
+      local[4][2] = -ei6_l2;
+      local[5][1] = ei6_l2;
+      local[5][2] = ei2_l;
+
+      local[3][3] = ea_l;
+      local[4][4] = ei12_l3;
+      local[4][5] = -ei6_l2;
+      local[5][4] = -ei6_l2;
+      local[5][5] = ei4_l;
+
+      const c = value.cos;
+      const s = value.sin;
 
       const transform = [
-        [cx, 0],
-        [cy, 0],
-        [0, cx],
-        [0, cy],
+        [c, s, 0, 0, 0, 0],
+        [-s, c, 0, 0, 0, 0],
+        [0, 0, 1, 0, 0, 0],
+        [0, 0, 0, c, s, 0],
+        [0, 0, 0, -s, c, 0],
+        [0, 0, 0, 0, 0, 1],
       ];
 
       const transformTransposed = transpose(transform).valueOf() as number[][];
 
-      const withoutEA_LocalCoordinates = multiply(
-        1 / value.lengthEdge,
-        base,
-      ) as number[][];
+      const global = multiply(multiply(transformTransposed, local), transform);
 
-      const complete_LocalCoordinates = multiply(
-        value.ea_l,
-        base,
-      ) as number[][];
-
-      const withoutEA_GlobalCoordinates = multiply(
-        multiply(transform, withoutEA_LocalCoordinates),
-        transformTransposed,
-      ) as number[][];
-
-      const complete_GlobalCoordinates = multiply(
-        multiply(transform, complete_LocalCoordinates),
-        transformTransposed,
-      ) as number[][];
-
-      const tableDOF = value.DOF.table.map((dof) => dof.internal);
+      const tableDOFInternal = value.DOF.table.map((dof) => dof.internal);
+      const tableDOFUser = value.DOF.table.map((dof) => dof.user);
 
       this.localArrays.set(key, {
-        transform: transform,
-        transformTransposed: transformTransposed,
-        withoutEa_localCoordinates: withoutEA_LocalCoordinates,
-        local_localCoordinates: complete_LocalCoordinates,
-        withoutEa_globalCoordinates: withoutEA_GlobalCoordinates,
-        local_globalCoordinates: complete_GlobalCoordinates,
-        tableDOF: tableDOF,
+        transform,
+        transformTransposed,
+        local,
+        global,
+        tableDOFInternal,
+        tableDOFUser,
       });
-
-      // tablePrinter(complete_GlobalCoordinates, 2)
     }
     return this.localArrays;
   }
@@ -206,23 +238,24 @@ export class Armor2D {
   generateDataArray() {
     for (const [key, value] of this.vertices) {
       this.verticesUtils.axisDOF.map((a) => {
-        const dataPartial: Partial<IDataArray> = {};
-        dataPartial.name = `Node-${key}-${a}`;
-        dataPartial.dofInternal = value.DOF[a]["internal"];
-        dataPartial.dofUser = value.DOF[a]["user"];
-        dataPartial.isRestricted = value.isRestricted[a];
-        dataPartial.k = value.springs[a];
+        const data: IDataArray = {
+          name: `Node-${key}-${a}`,
+          dofInternal: value.DOF[a]["internal"],
+          dofUser: value.DOF[a]["user"],
+          isRestricted: value.isRestrained[a],
+          k: value.springs[a],
+          force: 0, //Assign value
+          displacement: 0, //Assign value
+        };
 
-        if (value.isRestricted[a]) {
-          dataPartial.force = `F-${key}-${a}`;
-          dataPartial.displacement = value.displacements[a];
+        if (value.isRestrained[a]) {
+          data.force = `F-${key}-${a}`;
+          data.displacement = value.displacements[a];
         } else {
-          dataPartial.force = value.forces[a];
-          dataPartial.displacement = `U-${key}-${a}`;
+          data.force = value.forces[a];
+          data.displacement = `U-${key}-${a}`;
         }
 
-        const data = dataPartial as IDataArray;
-        // console.log(value.DOF[a]['internal'])
         this.dataArray.set(value.DOF[a]["internal"], data);
       });
     }
@@ -230,6 +263,8 @@ export class Armor2D {
   }
 
   generateOrderOfDOF({ isRestrictedAbove }: { isRestrictedAbove: boolean }) {
+    this.settings.isRestrictedAbove = isRestrictedAbove;
+
     const dofDataRestricted: {
       dof_user: number;
       dof_internal: number;
@@ -242,8 +277,6 @@ export class Armor2D {
       isRestricted: boolean;
       name: string;
     }[] = [];
-
-    this.settings.isRestrictedAbove = isRestrictedAbove;
 
     for (const [key, value] of this.dataArray) {
       if (value.isRestricted) {
@@ -287,10 +320,12 @@ export class Armor2D {
     const copyGlobal = structuredClone(global);
     const lengthTableDOF = this.verticesUtils.axisDOF.length * 2;
     for (let i = 0; i < lengthTableDOF; i++) {
-      const row = this.utils.dofPointerInDataArray.get(e.tableDOF[i]);
+      const row = this.utils.dofPointerInDataArray.get(e.tableDOFInternal[i]);
       for (let j = 0; j < lengthTableDOF; j++) {
-        const column = this.utils.dofPointerInDataArray.get(e.tableDOF[j]);
-        copyGlobal[row!][column!] += e.local_globalCoordinates[i][j];
+        const column = this.utils.dofPointerInDataArray.get(
+          e.tableDOFInternal[j],
+        );
+        copyGlobal[row!][column!] += e.global[i][j];
       }
     }
 
@@ -369,6 +404,55 @@ export class Armor2D {
       restricted: this.f.restricted,
       unrestricted: this.f.unrestricted,
       global: this.f.global,
+    };
+  }
+
+  buildForcesFixedEndMoments() {
+    Array.from(this.edges.values()).map((edge) => {
+      this.FEM.global[
+        this.utils.dofPointerInDataArray.get(edge.DOF.table[0].internal)!
+      ][0] += edge.fixedEndMoments.i.x;
+      this.FEM.global[
+        this.utils.dofPointerInDataArray.get(edge.DOF.table[1].internal)!
+      ][0] += edge.fixedEndMoments.i.y;
+      this.FEM.global[
+        this.utils.dofPointerInDataArray.get(edge.DOF.table[2].internal)!
+      ][0] += edge.fixedEndMoments.i.z;
+      this.FEM.global[
+        this.utils.dofPointerInDataArray.get(edge.DOF.table[3].internal)!
+      ][0] += edge.fixedEndMoments.j.x;
+      this.FEM.global[
+        this.utils.dofPointerInDataArray.get(edge.DOF.table[4].internal)!
+      ][0] += edge.fixedEndMoments.j.y;
+      this.FEM.global[
+        this.utils.dofPointerInDataArray.get(edge.DOF.table[5].internal)!
+      ][0] += edge.fixedEndMoments.j.z;
+    });
+
+    const u = this.verticesUtils.unrestrictedDOF;
+    const r = this.verticesUtils.restrictedDOF;
+
+    //TODO REVISAR:
+    if (this.settings.isRestrictedAbove) {
+      for (let i = 0; i < r; i++) {
+        this.FEM.restricted[i][0] = this.FEM.global[i][0];
+      }
+      for (let i = 0; i < u; i++) {
+        this.FEM.unrestricted[i][0] = this.FEM.global[i + r][0];
+      }
+    } else {
+      for (let i = 0; i < r; i++) {
+        this.FEM.restricted[i][0] = this.FEM.global[i + u][0];
+      }
+      for (let i = 0; i < u; i++) {
+        this.FEM.unrestricted[i][0] = this.FEM.global[i][0];
+      }
+    }
+
+    return {
+      restricted: this.FEM.restricted,
+      unrestricted: this.FEM.unrestricted,
+      global: this.FEM.global,
     };
   }
 
@@ -518,7 +602,11 @@ export class Armor2D {
 
     this.solved.u.unrestricted = multiply(
       inv(this.k.kuu),
-      subtract(this.f.unrestricted, multiply(this.k.kur, this.u.restricted)),
+      subtract(
+        subtract(this.f.unrestricted, this.FEM.unrestricted),
+
+        multiply(this.k.kur, this.u.restricted),
+      ),
     );
 
     // console.log('uSolved')
@@ -528,14 +616,18 @@ export class Armor2D {
 
   solveForces() {
     this.solved.f.restricted = add(
-      multiply(this.k.krr, this.u.restricted),
-      multiply(this.k.kru, this.solved.u.unrestricted),
+      add(
+        multiply(this.k.krr, this.u.restricted),
+        multiply(this.k.kru, this.solved.u.unrestricted),
+      ),
+      this.FEM.restricted,
     );
     // console.log('fSolved')
     // tablePrinter(this.solved.f.restricted, 6)
     return this.solved.f.restricted;
   }
 
+  //TODO: Falta fixear la resta con momentos de empotramiento perfecto.
   joinGlobalForces() {
     if (this.settings.isRestrictedAbove) {
       this.solved.f.global = [
@@ -584,6 +676,7 @@ export class Armor2D {
 
       this.solved.edges[key] = obj;
     }
+
     return this.solved.edges;
   }
 
@@ -591,41 +684,90 @@ export class Armor2D {
     const internalForces: Map<
       string,
       {
-        internalForce: number;
+        // internalForce: number;
         solution: {
-          local_localCoordinates: number[][];
-          transformTransposed: number[][];
+          local: number[][];
+          transform: number[][];
           u: number[][];
           internalForces: number[][];
+          FEM: number[][];
         };
       }
     > = new Map();
     for (const [key, value] of this.edges) {
-      const internalForcesMatrix = multiply(
-        this.localArrays.get(key)!.local_localCoordinates,
+      // console.log(this.localArrays.get(key)!.local_globalCoordinates)
+
+      // console.log(this.localArrays.get(key)!.transformTransposed)
+
+      // console.log('multiplicacion!')
+      // console.log(
+      //   multiply(
+      //     this.localArrays.get(key)!.transformTransposed, // 2x4
+      //     this.localArrays.get(key)!.local_globalCoordinates // 4x4
+      //   ) // 2x4
+      // )
+
+      // console.log(this.solved.edges[key].u)
+      // console.log('final')
+      // console.log(
+      //   multiply(
+      //     this.solved.edges[key].u, //1x4
+      //     multiply(
+      //       this.localArrays.get(key)!.transformTransposed, // 2x4
+      //       this.localArrays.get(key)!.local_globalCoordinates // 4x4
+      //     ) // 2x4
+      //   )
+      // )
+
+      const FEM = [
+        [value.fixedEndMoments.i.x],
+        [value.fixedEndMoments.i.y],
+        [value.fixedEndMoments.i.z],
+        [value.fixedEndMoments.j.x],
+        [value.fixedEndMoments.j.y],
+        [value.fixedEndMoments.j.z],
+      ];
+
+      const internalForcesMatrix = add(
         multiply(
-          this.localArrays.get(key)!.transformTransposed,
-          this.solved.edges[key].u,
+          this.localArrays.get(key)!.local,
+          multiply(
+            this.localArrays.get(key)!.transform,
+            this.solved.edges[key].u,
+          ),
         ),
+        FEM,
       );
 
-      const internalForce = multiply(
-        [[-value.cos, -value.sin, value.cos, value.sin]],
-        this.solved.edges[key].u,
-      );
+      // const internalForce = add(
+      //   multiply(
+      //     [[0, -value.cos, -value.sin, 0, value.cos, value.sin]],
+      //     this.solved.edges[key].u.map((x) => [x]),
+      //   ),
+      //   [
+      //     [
+      //       value.fixedEndMoments.i.x,
+      //       value.fixedEndMoments.i.y,
+      //       value.fixedEndMoments.i.z,
+      //       value.fixedEndMoments.j.x,
+      //       value.fixedEndMoments.j.y,
+      //       value.fixedEndMoments.j.z,
+      //     ],
+      //   ],
+      // );
 
       // const probando=multiply(this.localArrays.get(key)!.local_localCoordinates,)
 
       // console.log(fuerzasInternas)
 
       const res = {
-        internalForce: value.ea_l * internalForce[0][0],
+        // internalForce:0,
         solution: {
-          local_localCoordinates:
-            this.localArrays.get(key)!.local_localCoordinates,
-          transformTransposed: this.localArrays.get(key)!.transformTransposed,
+          local: this.localArrays.get(key)!.local,
+          transform: this.localArrays.get(key)!.transform,
           u: this.solved.edges[key].u,
           internalForces: internalForcesMatrix,
+          FEM: FEM,
         },
       };
 
