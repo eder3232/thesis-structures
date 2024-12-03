@@ -9,6 +9,7 @@ interface EderInputProps {
   onChange: (value: number) => void;
   disabled?: boolean;
   id?: string;
+  className?: string;
 }
 
 const EderInput: React.FC<EderInputProps> = ({
@@ -16,6 +17,7 @@ const EderInput: React.FC<EderInputProps> = ({
   onChange,
   disabled,
   id,
+  className,
 }) => {
   const [showValue, setShowValue] = useState<string>(value.toString() || "0");
   // const [evaluatedValue, setEvaluatedValue] = useState<string>('')
@@ -64,6 +66,7 @@ const EderInput: React.FC<EderInputProps> = ({
       <ClickAwayListener onClickAway={() => setIsEditMode(false)}>
         {isEditMode ? (
           <Input
+            className={className}
             ref={inputRef}
             value={showValue}
             onChange={(e) => setShowValue(e.target.value)}
@@ -93,6 +96,7 @@ const EderInput: React.FC<EderInputProps> = ({
               {
                 "cursor-not-allowed opacity-50": disabled,
               },
+              className,
             )}
             onClick={(e) => {
               if (disabled) return;
