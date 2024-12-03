@@ -35,4 +35,12 @@ export const programs = [
     imageURL: "/programs/frame2d.png",
     status: "alpha",
   },
+  {
+    name: "Pórticos 2D Plus",
+    description:
+      "Programa para resolver pórticos en dos dimensiones con combinaciones de carga.",
+    path: "/programs/frame2d-seismic",
+    imageURL: "/programs/frame2d.png",
+    status: "alpha",
+  },
 ];
