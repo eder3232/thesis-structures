@@ -9,8 +9,21 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { ArrowDownFromLine, Calculator, Move, MoveDown } from "lucide-react";
+import {
+  atomGetVertices,
+  atomSetVerticesDisplacements,
+} from "../../store/vertices";
+import { useAtom } from "jotai";
+import { AxisDOFArray } from "../../interfaces/axis";
+import EderInput from "@/components/shared/utils/ederInput";
 
-const Displacements = () => {
+interface Props {
+  indexColumn: number;
+}
+
+const Displacements = ({ indexColumn }: Props) => {
+  const [, setVerticesDisplacements] = useAtom(atomSetVerticesDisplacements);
+  const [vertices] = useAtom(atomGetVertices);
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -29,18 +42,25 @@ const Displacements = () => {
           <DialogDescription className="mt-4"></DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-2">
-          <div className="mx-2 flex items-center gap-4 rounded border p-2">
-            <p>x</p>
-            <Input className="w-32" />
-          </div>
-          <div className="mx-2 flex items-center gap-4 rounded border p-2">
-            <p>y</p>
-            <Input className="w-32" />
-          </div>
-          <div className="mx-2 flex items-center gap-4 rounded border p-2">
-            <p>z</p>
-            <Input className="w-32" />
-          </div>
+          {AxisDOFArray.map((axis) => (
+            <div
+              key={axis}
+              className="mx-2 flex items-center gap-4 rounded border p-2"
+            >
+              <p>{axis}</p>
+              <EderInput
+                className="w-32"
+                value={vertices[indexColumn]["displacements"][axis]}
+                onChange={(value) =>
+                  setVerticesDisplacements({
+                    index: indexColumn,
+                    axis,
+                    value,
+                  })
+                }
+              />
+            </div>
+          ))}
         </div>
       </DialogContent>
     </Dialog>

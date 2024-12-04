@@ -22,6 +22,10 @@ import { Calculator, MoveDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import styled from "styled-components";
 import { LoadType, loadTypesObject } from "../../utils/loadTypes";
+import { atomGetVertices, atomSetVerticesForces } from "../../store/vertices";
+import { useAtom } from "jotai";
+import EderInput from "@/components/shared/utils/ederInput";
+import { AxisDOFArray } from "../../interfaces/axis";
 
 // import "./forces.css";
 
@@ -53,10 +57,18 @@ const StyledTabsContent = styled(TabsContent)<ITabsContent>`
   }
 `;
 
-const Forces = () => {
+interface Props {
+  indexColumn: number;
+}
+
+const Forces = ({ indexColumn: index }: Props) => {
   const loadTypes: LoadType[] = Object.keys(loadTypesObject) as LoadType[];
 
   const { theme, setTheme } = useTheme();
+
+  const [, setVerticesForces] = useAtom(atomSetVerticesForces);
+
+  const [vertices] = useAtom(atomGetVertices);
 
   return (
     <Dialog>
@@ -75,7 +87,7 @@ const Forces = () => {
           <DialogTitle>Fuerzas:</DialogTitle>
           <DialogDescription>
             <Tabs defaultValue="death" className="large:w-[400px] w-full">
-              <TabsList className="grid h-auto w-full grid-cols-2 grid-rows-2 gap-4">
+              <TabsList className="grid h-auto w-full grid-cols-2 gap-4">
                 {loadTypes.map((loadType) => (
                   <StyledTabTrigger
                     key={loadType}
@@ -104,18 +116,26 @@ const Forces = () => {
                   }
                   className="space-y-2 rounded py-4"
                 >
-                  <div className="mx-2 flex items-center gap-4 rounded border p-2">
-                    <p>x</p>
-                    <Input className="w-32" />
-                  </div>
-                  <div className="mx-2 flex items-center gap-4 rounded border p-2">
-                    <p>y</p>
-                    <Input className="w-32" />
-                  </div>
-                  <div className="mx-2 flex items-center gap-4 rounded bg-secondary p-2">
-                    <p>z</p>
-                    <Input className="w-32" />
-                  </div>
+                  {AxisDOFArray.map((axis) => (
+                    <div
+                      key={axis}
+                      className="mx-2 flex items-center gap-4 rounded border p-2"
+                    >
+                      <p>{axis}</p>
+                      <EderInput
+                        className="w-32"
+                        value={vertices[index]["forces"][loadType][axis]}
+                        onChange={(value) =>
+                          setVerticesForces({
+                            index,
+                            axis,
+                            value,
+                            loadType,
+                          })
+                        }
+                      />
+                    </div>
+                  ))}
                 </StyledTabsContent>
               ))}
             </Tabs>

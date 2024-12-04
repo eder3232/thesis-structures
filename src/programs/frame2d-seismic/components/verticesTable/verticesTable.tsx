@@ -19,7 +19,6 @@ import { atomGetAreDofDefinedByUser } from "../../store/areDofDefinedByUser";
 import {
   atomGetVertices,
   atomSetVerticesAddNewRow,
-  atomSetVerticesBoolean,
   atomSetVerticesDeleteRow,
   atomSetVerticesNumber,
   atomSetVerticesString,
@@ -204,16 +203,16 @@ const VerticesTable = () => {
 
                 {/* Forces */}
                 <TableCell className="whitespace-nowrap text-left">
-                  <Forces />
+                  <Forces indexColumn={index} />
                 </TableCell>
 
                 <TableCell className="whitespace-nowrap text-left">
                   <EderInput
                     className="bg-destructive/10 focus-visible:ring-destructive"
-                    value={vertex.forceZ}
+                    value={vertex.seismicForce}
                     onChange={(value) =>
                       setVerticesNumber({
-                        field: "forceZ",
+                        field: "seismicForce",
                         value,
                         index,
                       })
@@ -223,7 +222,7 @@ const VerticesTable = () => {
 
                 {/* Displacements */}
                 <TableCell className="whitespace-nowrap text-center">
-                  <Displacements />
+                  <Displacements indexColumn={index} />
                 </TableCell>
 
                 {/* Restricted */}

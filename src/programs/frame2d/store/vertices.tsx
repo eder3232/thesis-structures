@@ -191,12 +191,14 @@ export const atomSetVerticesResetDofs = atom(
 
     const numberOfRestricted = _get(atomGetVertices).reduce((a, c) => {
       if (c.isRestrictedX) a++;
+      if (c.isRestrictedY) a++;
       if (c.isRestrictedZ) a++;
       return a;
     }, 0);
 
     const numberOfUnrestricted = _get(atomGetVertices).reduce((a, c) => {
       if (!c.isRestrictedX) a++;
+      if (!c.isRestrictedY) a++;
       if (!c.isRestrictedZ) a++;
       return a;
     }, 0);
@@ -211,6 +213,13 @@ export const atomSetVerticesResetDofs = atom(
               restrictedCounter++;
             } else {
               vertex.userDOFX = numberOfRestricted + unrestrictedCounter + 1;
+              unrestrictedCounter++;
+            }
+            if (vertex.isRestrictedY) {
+              vertex.userDOFY = restrictedCounter + 1;
+              restrictedCounter++;
+            } else {
+              vertex.userDOFY = numberOfRestricted + unrestrictedCounter + 1;
               unrestrictedCounter++;
             }
             if (vertex.isRestrictedZ) {
@@ -228,6 +237,13 @@ export const atomSetVerticesResetDofs = atom(
               restrictedCounter++;
             } else {
               vertex.userDOFX = unrestrictedCounter + 1;
+              unrestrictedCounter++;
+            }
+            if (vertex.isRestrictedY) {
+              vertex.userDOFY = numberOfUnrestricted + restrictedCounter + 1;
+              restrictedCounter++;
+            } else {
+              vertex.userDOFY = unrestrictedCounter + 1;
               unrestrictedCounter++;
             }
             if (vertex.isRestrictedZ) {

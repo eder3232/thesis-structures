@@ -19,20 +19,20 @@ export const loadTypesObject = {
   //   description: "Carga de viento",
   //   icon: "💨",
   // },
-  earthquake: {
-    name: "earthquake",
-    colorLight: "#FF0000",
-    colorDark: "#FF6347",
-    description: "Carga sísmica",
-    icon: "🌍",
-  },
-  others: {
-    name: "others",
-    colorLight: "#FF0000",
-    colorDark: "#FF6347",
-    description: "Otras cargas",
-    icon: "📦",
-  },
+  // earthquake: {
+  //   name: "earthquake",
+  //   colorLight: "#FF0000",
+  //   colorDark: "#FF6347",
+  //   description: "Carga sísmica",
+  //   icon: "🌍",
+  // },
+  // others: {
+  //   name: "others",
+  //   colorLight: "#FF0000",
+  //   colorDark: "#FF6347",
+  //   description: "Otras cargas",
+  //   icon: "📦",
+  // },
 } as const;
 
 export type LoadType = keyof typeof loadTypesObject;
