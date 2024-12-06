@@ -161,9 +161,6 @@ export const atomSetEdgesAllNumberColumns = atom(
       const isColumn =
         edgeFromResult!.cos === 0 && Math.abs(edgeFromResult!.sin) === 1;
 
-      console.log(isColumn);
-      console.log(edgeFromResult!.sin);
-      console.log(edgeFromResult!.cos);
       if (isColumn) {
         set(
           atomEdges,
