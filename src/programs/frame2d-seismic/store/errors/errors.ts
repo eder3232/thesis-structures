@@ -8,13 +8,13 @@ import { atomGetDebounceError } from "./debounce";
 const atomErrors = atom<IErrors[]>((get) => {
   const edgesErrors = get(atomGetEdgesErrors);
   const verticesErrors = get(atomGetVerticesErrors);
-  const femErrors = get(atomGetFEMErrors);
+  // const femErrors = get(atomGetFEMErrors);
   const debounceError = get(atomGetDebounceError);
 
   return [
     ...structuredClone(edgesErrors),
     ...structuredClone(verticesErrors),
-    ...structuredClone(femErrors),
+    // ...structuredClone(femErrors),
     ...structuredClone(debounceError),
   ];
 });

@@ -1,3 +1,6 @@
+import { zeroFEM } from "./fem";
+import { ILoads } from "./loadTypes";
+
 export interface IInputReactEdges {
   name: string;
   area: number;
@@ -5,11 +8,10 @@ export interface IInputReactEdges {
   inertia: number;
   from: string;
   to: string;
-  femIX: number;
-  femIY: number;
-  femIZ: number;
-  femJX: number;
-  femJY: number;
-  femJZ: number;
   id: string;
+  fem: {
+    dead: ILoads;
+    live: ILoads;
+    // total: IFEM;
+  };
 }

@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from "uuid";
 import { IInputReactVertices } from "../interfaces/vertices";
 import { IInputReactEdges } from "../interfaces/edges";
+import { zeroFEM } from "../interfaces/fem";
 
 export const initialVerticesData: IInputReactVertices[] = [
   {
@@ -25,15 +26,21 @@ export const initialVerticesData: IInputReactVertices[] = [
       y: 0,
       z: 0,
     },
-    isRestrictedX: true,
-    isRestrictedY: true,
-    isRestrictedZ: true,
-    springX: 0,
-    springY: 0,
-    springZ: 0,
-    userDOFX: 1,
-    userDOFY: 2,
-    userDOFZ: 3,
+    isRestricted: {
+      x: true,
+      y: true,
+      z: true,
+    },
+    springs: {
+      x: 0,
+      y: 0,
+      z: 0,
+    },
+    userDOF: {
+      x: 1,
+      y: 2,
+      z: 3,
+    },
     id: uuidv4(),
   },
   {
@@ -58,15 +65,21 @@ export const initialVerticesData: IInputReactVertices[] = [
       y: 0,
       z: 0,
     },
-    isRestrictedX: false,
-    isRestrictedY: false,
-    isRestrictedZ: false,
-    springX: 0,
-    springY: 0,
-    springZ: 0,
-    userDOFX: 7,
-    userDOFY: 8,
-    userDOFZ: 9,
+    isRestricted: {
+      x: false,
+      y: false,
+      z: false,
+    },
+    springs: {
+      x: 0,
+      y: 0,
+      z: 0,
+    },
+    userDOF: {
+      x: 7,
+      y: 8,
+      z: 9,
+    },
     id: uuidv4(),
   },
   {
@@ -91,15 +104,21 @@ export const initialVerticesData: IInputReactVertices[] = [
       y: 0,
       z: 0,
     },
-    isRestrictedX: false,
-    isRestrictedY: false,
-    isRestrictedZ: false,
-    springX: 0,
-    springY: 0,
-    springZ: 0,
-    userDOFX: 13,
-    userDOFY: 14,
-    userDOFZ: 15,
+    isRestricted: {
+      x: false,
+      y: false,
+      z: false,
+    },
+    springs: {
+      x: 0,
+      y: 0,
+      z: 0,
+    },
+    userDOF: {
+      x: 13,
+      y: 14,
+      z: 15,
+    },
     id: uuidv4(),
   },
   {
@@ -108,7 +127,7 @@ export const initialVerticesData: IInputReactVertices[] = [
     coordinateY: 0,
     forces: {
       dead: {
-        x: 5,
+        x: 0,
         y: 0,
         z: 0,
       },
@@ -124,15 +143,21 @@ export const initialVerticesData: IInputReactVertices[] = [
       y: 0,
       z: 0,
     },
-    isRestrictedX: true,
-    isRestrictedY: true,
-    isRestrictedZ: true,
-    springX: 0,
-    springY: 0,
-    springZ: 0,
-    userDOFX: 4,
-    userDOFY: 5,
-    userDOFZ: 6,
+    isRestricted: {
+      x: true,
+      y: true,
+      z: true,
+    },
+    springs: {
+      x: 0,
+      y: 0,
+      z: 0,
+    },
+    userDOF: {
+      x: 4,
+      y: 5,
+      z: 6,
+    },
     id: uuidv4(),
   },
 ];
@@ -162,13 +187,23 @@ export const initialEdgesData: IInputReactEdges[] = [
     area: areaColumna,
     elasticity: elasticidadColumna,
     inertia: inerciaColumna,
-    femIX: 0,
-    femIY: 0,
-    femIZ: 0,
-    femJX: 0,
-    femJY: 0,
-    femJZ: 0,
     id: uuidv4(),
+    fem: {
+      dead: {
+        point: [],
+        distributedUniformly: [],
+        distributedIntermediate: [],
+        moment: [],
+        custom: [],
+      },
+      live: {
+        point: [],
+        distributedUniformly: [],
+        distributedIntermediate: [],
+        moment: [],
+        custom: [],
+      },
+    },
   },
   {
     name: "e2",
@@ -177,13 +212,23 @@ export const initialEdgesData: IInputReactEdges[] = [
     area: areaViga,
     elasticity: elasticidadViga,
     inertia: inerciaViga,
-    femIX: 0,
-    femIY: 0,
-    femIZ: 0,
-    femJX: 0,
-    femJY: 0,
-    femJZ: 0,
     id: uuidv4(),
+    fem: {
+      dead: {
+        point: [],
+        distributedUniformly: [],
+        distributedIntermediate: [],
+        moment: [],
+        custom: [],
+      },
+      live: {
+        point: [],
+        distributedUniformly: [],
+        distributedIntermediate: [],
+        moment: [],
+        custom: [],
+      },
+    },
   },
   {
     name: "e3",
@@ -192,12 +237,22 @@ export const initialEdgesData: IInputReactEdges[] = [
     area: areaColumna,
     elasticity: elasticidadColumna,
     inertia: inerciaColumna,
-    femIX: 0,
-    femIY: 0,
-    femIZ: 0,
-    femJX: 0,
-    femJY: 0,
-    femJZ: 0,
     id: uuidv4(),
+    fem: {
+      dead: {
+        point: [],
+        distributedUniformly: [],
+        distributedIntermediate: [],
+        moment: [],
+        custom: [],
+      },
+      live: {
+        point: [],
+        distributedUniformly: [],
+        distributedIntermediate: [],
+        moment: [],
+        custom: [],
+      },
+    },
   },
 ];

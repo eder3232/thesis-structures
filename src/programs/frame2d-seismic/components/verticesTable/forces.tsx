@@ -1,12 +1,5 @@
+import EderInput from "@/components/shared/utils/ederInput";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -15,26 +8,21 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAtom } from "jotai";
 import { Calculator, MoveDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import styled from "styled-components";
-import { LoadType, loadTypesObject } from "../../utils/loadTypes";
-import { atomGetVertices, atomSetVerticesForces } from "../../store/vertices";
-import { useAtom } from "jotai";
-import EderInput from "@/components/shared/utils/ederInput";
 import { AxisDOFArray } from "../../interfaces/axis";
+import {
+  ILoadCategoriesTypes,
+  loadCategoriesObject,
+} from "../../interfaces/loadCategories";
+import { atomGetVertices, atomSetVerticesForces } from "../../store/vertices";
+import { hexToRgba } from "../../utils/hexToRgba";
+import AmplifiedLoad from "./amplifiedLoad";
 
 // import "./forces.css";
-
-const hexToRgba = (hex: string, alpha: number): string => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-};
 
 interface ITabsTrigger {
   "data-color": string; // Define explícitamente el atributo personalizado
@@ -53,7 +41,7 @@ interface ITabsContent {
 const StyledTabsContent = styled(TabsContent)<ITabsContent>`
   &[data-state="active"] {
     background-color: ${(props) =>
-      hexToRgba(props["data-color"], 0.1) || "transparent"};
+      hexToRgba(props["data-color"], 0.3) || "transparent"};
   }
 `;
 
@@ -62,7 +50,9 @@ interface Props {
 }
 
 const Forces = ({ indexColumn: index }: Props) => {
-  const loadTypes: LoadType[] = Object.keys(loadTypesObject) as LoadType[];
+  const loadCategoriesTypes: ILoadCategoriesTypes[] = Object.keys(
+    loadCategoriesObject,
+  ) as ILoadCategoriesTypes[];
 
   const { theme, setTheme } = useTheme();
 
@@ -85,62 +75,67 @@ const Forces = ({ indexColumn: index }: Props) => {
       <DialogContent className="w-full lg:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Fuerzas:</DialogTitle>
-          <DialogDescription>
-            <Tabs defaultValue="death" className="large:w-[400px] w-full">
-              <TabsList className="grid h-auto w-full grid-cols-2 gap-4">
-                {loadTypes.map((loadType) => (
-                  <StyledTabTrigger
-                    key={loadType}
-                    value={loadType}
-                    data-color-light={loadTypesObject[loadType].colorLight}
-                    data-color-dark={loadTypesObject[loadType].colorDark}
-                    data-color={
-                      theme === "light"
-                        ? loadTypesObject[loadType].colorLight
-                        : loadTypesObject[loadType].colorDark
-                    }
-                  >
-                    {loadTypesObject[loadType].icon}
-                    {loadTypesObject[loadType].description}
-                  </StyledTabTrigger>
-                ))}
-              </TabsList>
-              {loadTypes.map((loadType) => (
-                <StyledTabsContent
-                  value={loadType}
-                  key={loadType}
-                  data-color={
-                    theme === "light"
-                      ? loadTypesObject[loadType].colorLight
-                      : loadTypesObject[loadType].colorDark
-                  }
-                  className="space-y-2 rounded py-4"
-                >
-                  {AxisDOFArray.map((axis) => (
-                    <div
-                      key={axis}
-                      className="mx-2 flex items-center gap-4 rounded border p-2"
-                    >
-                      <p>{axis}</p>
-                      <EderInput
-                        className="w-32"
-                        value={vertices[index]["forces"][loadType][axis]}
-                        onChange={(value) =>
-                          setVerticesForces({
-                            index,
-                            axis,
-                            value,
-                            loadType,
-                          })
-                        }
-                      />
-                    </div>
-                  ))}
-                </StyledTabsContent>
-              ))}
-            </Tabs>
-          </DialogDescription>
+          <DialogDescription></DialogDescription>
         </DialogHeader>
+
+        <Tabs defaultValue="death" className="large:w-[400px] w-full">
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-4">
+            {loadCategoriesTypes.map((loadCategory) => (
+              <StyledTabTrigger
+                key={loadCategory}
+                value={loadCategory}
+                data-color-light={loadCategoriesObject[loadCategory].colorLight}
+                data-color-dark={loadCategoriesObject[loadCategory].colorDark}
+                data-color={
+                  theme === "light"
+                    ? loadCategoriesObject[loadCategory].colorLight
+                    : loadCategoriesObject[loadCategory].colorDark
+                }
+              >
+                {loadCategoriesObject[loadCategory].icon}
+                {loadCategoriesObject[loadCategory].description}
+              </StyledTabTrigger>
+            ))}
+          </TabsList>
+          {loadCategoriesTypes.map((loadCategory) => (
+            <StyledTabsContent
+              value={loadCategory}
+              key={loadCategory}
+              data-color={
+                theme === "light"
+                  ? loadCategoriesObject[loadCategory].colorLight
+                  : loadCategoriesObject[loadCategory].colorDark
+              }
+              className="space-y-2 rounded py-4"
+            >
+              {AxisDOFArray.map((axis) => (
+                <div
+                  key={axis}
+                  className="mx-2 flex items-center gap-4 rounded border p-2"
+                >
+                  <span>{axis}</span>
+                  <EderInput
+                    className="w-32"
+                    value={vertices[index]["forces"][loadCategory][axis]}
+                    onChange={(value) =>
+                      setVerticesForces({
+                        index,
+                        axis,
+                        value,
+                        loadType: loadCategory,
+                      })
+                    }
+                    disabled={vertices[index]["isRestricted"][axis]}
+                  />
+                  <AmplifiedLoad
+                    value={vertices[index]["forces"][loadCategory][axis]}
+                    loadCategory={loadCategory}
+                  />
+                </div>
+              ))}
+            </StyledTabsContent>
+          ))}
+        </Tabs>
       </DialogContent>
     </Dialog>
   );

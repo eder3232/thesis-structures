@@ -7,7 +7,8 @@ import TypographyH2 from "@/components/typography/typography-h2";
 import TypographyH3 from "@/components/typography/typography-h3";
 import AreDofDefinedByUser from "./components/areDofDefinedByUser";
 import VerticesTable from "./components/verticesTable/verticesTable";
-// import EdgesTable from "./components/edgesTable/edgesTable";
+import EdgesTable from "./components/edgesTable/edgesTable";
+import LoadFactors from "./components/loadFactors";
 // import VerticesErrors from "./components/errors/verticesErrors";
 // import EdgesErrors from "./components/errors/edgesErrors";
 // import FEMErrors from "./components/errors/femErrors";
@@ -28,15 +29,17 @@ const Frame2DSeismicComponent = () => {
 
       <p>Ingresa los datos:</p>
 
+      <LoadFactors />
+
       <AreDofDefinedByUser />
 
       <TypographyH2>Nudos</TypographyH2>
 
       <VerticesTable />
 
-      {/* <EdgesTable />
+      <EdgesTable />
 
-      <ChangePropertiesForAllEdges />
+      {/*  <ChangePropertiesForAllEdges />
 
       <div className="flex flex-col gap-2">
         <VerticesErrors />

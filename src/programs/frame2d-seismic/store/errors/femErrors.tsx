@@ -1,7 +1,7 @@
 import { atom } from "jotai";
 import { atomGetFEM } from "../fem/fem";
 import { IErrorFEM } from "../../interfaces/errors";
-import { atomGetEdgeLength, atomGetEdges } from "../edges";
+import { atomGetEdgeLength, atomGetEdges } from "../edges/edges";
 
 export const atomGetFEMErrors = atom((get) => {
   const edges = get(atomGetEdges);

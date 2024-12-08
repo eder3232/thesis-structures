@@ -21,6 +21,7 @@ import {
   atomSetVerticesAddNewRow,
   atomSetVerticesDeleteRow,
   atomSetVerticesNumber,
+  atomSetVerticesNumberWithFieldAndAxis,
   atomSetVerticesString,
   atomSetVerticesSwitchRestricted,
 } from "../../store/vertices";
@@ -29,6 +30,7 @@ import SpecialConditions from "./specialConditions";
 import EderInput from "@/components/shared/utils/ederInput";
 import Forces from "./forces";
 import Displacements from "./displacements";
+import { AxisDOFArray } from "../../interfaces/axis";
 
 const VerticesTable = () => {
   const [vertices] = useAtom(atomGetVertices);
@@ -36,6 +38,10 @@ const VerticesTable = () => {
 
   const [, setVerticesString] = useAtom(atomSetVerticesString);
   const [, setVerticesNumber] = useAtom(atomSetVerticesNumber);
+  const [, setVerticesNumberWithFieldAndAxis] = useAtom(
+    atomSetVerticesNumberWithFieldAndAxis,
+  );
+
   // const [, setVerticesBoolean] = useAtom(atomSetVerticesBoolean)
   const [, setVerticesSwitchRestricted] = useAtom(
     atomSetVerticesSwitchRestricted,
@@ -113,15 +119,19 @@ const VerticesTable = () => {
                 <Edit className="m-auto h-6 w-6 text-primary" />
               </TableHead>
               {/* Restringido */}
-              <TableHead className="eder-head-text">x</TableHead>
-              <TableHead className="eder-head-text">y</TableHead>
-              <TableHead className="eder-head-text">z</TableHead>
+              {AxisDOFArray.map((a, i) => (
+                <TableHead className="eder-head-text" key={i}>
+                  {a}
+                </TableHead>
+              ))}
 
               {areDofDefinedByUser && (
                 <>
-                  <TableHead className="eder-head-text">x</TableHead>
-                  <TableHead className="eder-head-text">y</TableHead>
-                  <TableHead className="eder-head-text">z</TableHead>
+                  {AxisDOFArray.map((a, i) => (
+                    <TableHead className="eder-head-text" key={i}>
+                      {a}
+                    </TableHead>
+                  ))}
                 </>
               )}
             </TableRow>
@@ -217,6 +227,7 @@ const VerticesTable = () => {
                         index,
                       })
                     }
+                    disabled={vertex.isRestricted["x"]}
                   />
                 </TableCell>
 
@@ -226,39 +237,21 @@ const VerticesTable = () => {
                 </TableCell>
 
                 {/* Restricted */}
-                <TableCell className="text-center">
-                  <Checkbox
-                    checked={vertex.isRestrictedX}
-                    onCheckedChange={() =>
-                      setVerticesSwitchRestricted({
-                        axis: "x",
-                        index,
-                      })
-                    }
-                  />
-                </TableCell>
-                <TableCell className="text-center">
-                  <Checkbox
-                    checked={vertex.isRestrictedY}
-                    onCheckedChange={() =>
-                      setVerticesSwitchRestricted({
-                        axis: "y",
-                        index,
-                      })
-                    }
-                  />
-                </TableCell>
-                <TableCell className="text-center">
-                  <Checkbox
-                    checked={vertex.isRestrictedZ}
-                    onCheckedChange={() =>
-                      setVerticesSwitchRestricted({
-                        axis: "z",
-                        index,
-                      })
-                    }
-                  />
-                </TableCell>
+
+                {AxisDOFArray.map((a, i) => (
+                  <TableCell className="whitespace-nowrap text-left" key={i}>
+                    <Checkbox
+                      checked={vertex.isRestricted[a]}
+                      onCheckedChange={() =>
+                        setVerticesSwitchRestricted({
+                          axis: a,
+                          index,
+                        })
+                      }
+                    />
+                  </TableCell>
+                ))}
+
                 {/* 
                 <TableCell className="text-center">
                   <SpecialConditions
@@ -270,42 +263,24 @@ const VerticesTable = () => {
 
                 {areDofDefinedByUser && (
                   <>
-                    <TableCell className="whitespace-nowrap text-left">
-                      <EderInput
-                        value={vertex.userDOFX}
-                        onChange={(value) =>
-                          setVerticesNumber({
-                            field: "userDOFX",
-                            value,
-                            index,
-                          })
-                        }
-                      />
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap text-left">
-                      <EderInput
-                        value={vertex.userDOFY}
-                        onChange={(value) =>
-                          setVerticesNumber({
-                            field: "userDOFY",
-                            value,
-                            index,
-                          })
-                        }
-                      />
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap text-left">
-                      <EderInput
-                        value={vertex.userDOFZ}
-                        onChange={(value) =>
-                          setVerticesNumber({
-                            field: "userDOFZ",
-                            value,
-                            index,
-                          })
-                        }
-                      />
-                    </TableCell>
+                    {AxisDOFArray.map((e, i) => (
+                      <TableCell
+                        className="whitespace-nowrap text-left"
+                        key={i}
+                      >
+                        <EderInput
+                          value={vertex["userDOF"][e]}
+                          onChange={(value) =>
+                            setVerticesNumberWithFieldAndAxis({
+                              field: "userDOF",
+                              axis: e,
+                              value,
+                              index,
+                            })
+                          }
+                        />
+                      </TableCell>
+                    ))}
                   </>
                 )}
               </TableRow>

@@ -4,31 +4,24 @@ import { initialVerticesData } from "../data/currentData";
 import { produce } from "immer";
 import { v4 as uuidv4 } from "uuid";
 import { atomGetAreRestrictedOnTop } from "./areRestrictedsOnTop";
-import { TAxisDOF } from "../interfaces/axis";
-import { LoadType, loadTypesObject } from "../utils/loadTypes";
+import {
+  AxisCoordinatesArray,
+  AxisDOFArray,
+  createInitialValuesAxisDOF,
+  TAxisDOF,
+} from "../interfaces/axis";
+import {
+  ILoadCategoriesTypes,
+  loadCategoriesObject,
+} from "../interfaces/loadCategories";
 
 const atomVertices = atom<IInputReactVertices[]>(initialVerticesData);
 
 export const atomGetVertices = atom((get) => get(atomVertices));
 
-const axisCoordinates = ["x", "y"] as const;
-
-type AxisDOF = (typeof axisDOF)[number];
-
-const axisDOF = ["x", "y", "z"] as const;
-
 type stringFields = "name";
 
-type numberFields =
-  | "coordinateX"
-  | "coordinateY"
-  | "seismicForce"
-  | "springX"
-  | "springY"
-  | "springZ"
-  | "userDOFX"
-  | "userDOFY"
-  | "userDOFZ";
+type numberFields = "coordinateX" | "coordinateY" | "seismicForce";
 
 type booleanFields = "isRestrictedX" | "isRestrictedZ";
 
@@ -47,43 +40,6 @@ export const atomSetVerticesString = atom(
       atomVertices,
       produce((draft) => {
         draft[index][field] = value;
-      }),
-    );
-  },
-);
-
-export const atomSetVerticesForces = atom(
-  null,
-  (
-    _get,
-    set,
-    {
-      value,
-      index,
-      loadType,
-      axis,
-    }: { value: number; index: number; loadType: LoadType; axis: AxisDOF },
-  ) => {
-    set(
-      atomVertices,
-      produce((draft) => {
-        draft[index]["forces"][loadType][axis] = value; //[forces][typeLoad][axis] = 2;
-      }),
-    );
-  },
-);
-
-export const atomSetVerticesDisplacements = atom(
-  null,
-  (
-    _get,
-    set,
-    { value, index, axis }: { value: number; index: number; axis: AxisDOF },
-  ) => {
-    set(
-      atomVertices,
-      produce((draft) => {
-        draft[index]["displacements"][axis] = value; //[forces][typeLoad][axis] = 2;
       }),
     );
   },
@@ -109,25 +65,54 @@ export const atomSetVerticesNumber = atom(
   },
 );
 
-// export const atomSetVerticesBoolean = atom(
-//   null,
-//   (
-//     _get,
-//     set,
-//     {
-//       field,
-//       value,
-//       index,
-//     }: { field: booleanFields; value: boolean; index: number },
-//   ) => {
-//     set(
-//       atomVertices,
-//       produce((draft) => {
-//         draft[index][field] = value;
-//       }),
-//     );
-//   },
-// );
+export const atomSetVerticesForces = atom(
+  null,
+  (
+    _get,
+    set,
+    {
+      value,
+      index,
+      loadType,
+      axis,
+    }: {
+      value: number;
+      index: number;
+      loadType: ILoadCategoriesTypes;
+      axis: TAxisDOF;
+    },
+  ) => {
+    set(
+      atomVertices,
+      produce((draft) => {
+        draft[index]["forces"][loadType][axis] = value; //[forces][typeLoad][axis] = 2;
+      }),
+    );
+  },
+);
+
+type IKey = "displacements" | "springs" | "userDOF";
+
+export const atomSetVerticesNumberWithFieldAndAxis = atom(
+  null,
+  (
+    _get,
+    set,
+    {
+      value,
+      index,
+      axis,
+      field,
+    }: { value: number; index: number; axis: TAxisDOF; field: IKey },
+  ) => {
+    set(
+      atomVertices,
+      produce((draft) => {
+        draft[index][field][axis] = value; //[forces][typeLoad][axis] = 2;
+      }),
+    );
+  },
+);
 
 export const atomSetVerticesSwitchRestricted = atom(
   null,
@@ -135,43 +120,20 @@ export const atomSetVerticesSwitchRestricted = atom(
     set(
       atomVertices,
       produce((draft) => {
-        if (axis === "x") {
-          if (draft[index].isRestrictedX === false) {
-            for (let e of Object.keys(loadTypesObject) as LoadType[]) {
-              draft[index]["forces"][e]["x"] = 0;
+        for (let a of AxisDOFArray) {
+          if (axis === a) {
+            if (draft[index].isRestricted[a] === false) {
+              for (let e of Object.keys(
+                loadCategoriesObject,
+              ) as ILoadCategoriesTypes[]) {
+                draft[index]["forces"][e][a] = 0;
+              }
+              draft[index]["springs"][a] = 0;
+            } else {
+              draft[index]["displacements"][a] = 0;
             }
-            draft[index]["springX"] = 0;
+            draft[index]["isRestricted"][a] = !draft[index]["isRestricted"][a];
           }
-          if (draft[index].isRestrictedZ === true) {
-            draft[index]["displacements"]["x"] = 0;
-          }
-          draft[index]["isRestrictedX"] = !draft[index].isRestrictedX;
-        }
-
-        if (axis === "y") {
-          if (draft[index].isRestrictedY === false) {
-            for (let e of Object.keys(loadTypesObject) as LoadType[]) {
-              draft[index]["forces"][e]["y"] = 0;
-            }
-            draft[index]["springY"] = 0;
-          }
-          if (draft[index].isRestrictedY === true) {
-            draft[index]["displacements"]["y"] = 0;
-          }
-          draft[index]["isRestrictedY"] = !draft[index].isRestrictedY;
-        }
-
-        if (axis === "z") {
-          if (draft[index].isRestrictedZ === false) {
-            for (let e of Object.keys(loadTypesObject) as LoadType[]) {
-              draft[index]["forces"][e]["y"] = 0;
-            }
-            draft[index]["springZ"] = 0;
-          }
-          if (draft[index].isRestrictedZ === true) {
-            draft[index]["displacements"]["z"] = 0;
-          }
-          draft[index]["isRestrictedZ"] = !draft[index].isRestrictedZ;
         }
       }),
     );
@@ -202,20 +164,14 @@ export const atomSetVerticesAddNewRow = atom(
             },
           },
           seismicForce: 0,
-          displacements: {
-            x: 0,
-            y: 0,
-            z: 0,
+          displacements: createInitialValuesAxisDOF(0),
+          isRestricted: createInitialValuesAxisDOF(false),
+          springs: createInitialValuesAxisDOF(0),
+          userDOF: {
+            x: draft.length * AxisDOFArray.length + 1,
+            y: draft.length * AxisDOFArray.length + 2,
+            z: draft.length * AxisDOFArray.length + 3,
           },
-          isRestrictedX: false,
-          isRestrictedY: false,
-          isRestrictedZ: false,
-          springX: 0,
-          springY: 0,
-          springZ: 0,
-          userDOFX: draft.length * axisDOF.length + 1,
-          userDOFY: draft.length * axisDOF.length + 2,
-          userDOFZ: draft.length * axisDOF.length + 3,
         });
       }),
     );
@@ -244,16 +200,17 @@ export const atomSetVerticesResetDofs = atom(
     let unrestrictedCounter = 0;
 
     const numberOfRestricted = _get(atomGetVertices).reduce((a, c) => {
-      if (c.isRestrictedX) a++;
-      if (c.isRestrictedY) a++;
-      if (c.isRestrictedZ) a++;
+      AxisCoordinatesArray.forEach((axis) => {
+        if (c.isRestricted[axis]) a++;
+      });
       return a;
     }, 0);
 
     const numberOfUnrestricted = _get(atomGetVertices).reduce((a, c) => {
-      if (!c.isRestrictedX) a++;
-      if (!c.isRestrictedZ) a++;
-      if (!c.isRestrictedZ) a++;
+      AxisCoordinatesArray.forEach((axis) => {
+        if (!c.isRestricted[axis]) a++;
+      });
+
       return a;
     }, 0);
 
@@ -262,51 +219,29 @@ export const atomSetVerticesResetDofs = atom(
       produce((draft) => {
         if (areRestrictedOnTop) {
           draft.forEach((vertex) => {
-            if (vertex.isRestrictedX) {
-              vertex.userDOFX = restrictedCounter + 1;
-              restrictedCounter++;
-            } else {
-              vertex.userDOFX = numberOfRestricted + unrestrictedCounter + 1;
-              unrestrictedCounter++;
-            }
-            if (vertex.isRestrictedY) {
-              vertex.userDOFY = restrictedCounter + 1;
-              restrictedCounter++;
-            } else {
-              vertex.userDOFY = numberOfRestricted + unrestrictedCounter + 1;
-              unrestrictedCounter++;
-            }
-            if (vertex.isRestrictedZ) {
-              vertex.userDOFZ = restrictedCounter + 1;
-              restrictedCounter++;
-            } else {
-              vertex.userDOFZ = numberOfRestricted + unrestrictedCounter + 1;
-              unrestrictedCounter++;
-            }
+            AxisCoordinatesArray.forEach((axis) => {
+              if (vertex.isRestricted[axis]) {
+                vertex.userDOF[axis] = restrictedCounter + 1;
+                restrictedCounter++;
+              } else {
+                vertex.userDOF[axis] =
+                  numberOfRestricted + unrestrictedCounter + 1;
+                unrestrictedCounter++;
+              }
+            });
           });
         } else {
           draft.forEach((vertex) => {
-            if (vertex.isRestrictedX) {
-              vertex.userDOFX = numberOfUnrestricted + restrictedCounter + 1;
-              restrictedCounter++;
-            } else {
-              vertex.userDOFX = unrestrictedCounter + 1;
-              unrestrictedCounter++;
-            }
-            if (vertex.isRestrictedY) {
-              vertex.userDOFY = numberOfUnrestricted + restrictedCounter + 1;
-              restrictedCounter++;
-            } else {
-              vertex.userDOFY = unrestrictedCounter + 1;
-              unrestrictedCounter++;
-            }
-            if (vertex.isRestrictedZ) {
-              vertex.userDOFZ = numberOfUnrestricted + restrictedCounter + 1;
-              restrictedCounter++;
-            } else {
-              vertex.userDOFZ = unrestrictedCounter + 1;
-              unrestrictedCounter++;
-            }
+            AxisCoordinatesArray.forEach((axis) => {
+              if (vertex.isRestricted[axis]) {
+                vertex.userDOF[axis] =
+                  numberOfUnrestricted + restrictedCounter + 1;
+                restrictedCounter++;
+              } else {
+                vertex.userDOF[axis] = unrestrictedCounter + 1;
+                unrestrictedCounter++;
+              }
+            });
           });
         }
       }),

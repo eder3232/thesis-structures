@@ -10,15 +10,9 @@ export interface IInputReactVertices {
   };
   seismicForce: number;
   displacements: IAxisDOF<number>;
-  isRestrictedX: boolean;
-  isRestrictedY: boolean;
-  isRestrictedZ: boolean;
-  springX: number;
-  springY: number;
-  springZ: number;
-  userDOFX: number;
-  userDOFY: number;
-  userDOFZ: number;
+  isRestricted: IAxisDOF<boolean>;
+  springs: IAxisDOF<number>;
+  userDOF: IAxisDOF<number>;
   id: string;
 }
 

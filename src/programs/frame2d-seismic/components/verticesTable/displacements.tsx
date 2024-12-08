@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowDownFromLine, Calculator, Move, MoveDown } from "lucide-react";
 import {
   atomGetVertices,
-  atomSetVerticesDisplacements,
+  atomSetVerticesNumberWithFieldAndAxis,
 } from "../../store/vertices";
 import { useAtom } from "jotai";
 import { AxisDOFArray } from "../../interfaces/axis";
@@ -22,7 +22,9 @@ interface Props {
 }
 
 const Displacements = ({ indexColumn }: Props) => {
-  const [, setVerticesDisplacements] = useAtom(atomSetVerticesDisplacements);
+  const [, setVerticesNumberWithFieldAndAxis] = useAtom(
+    atomSetVerticesNumberWithFieldAndAxis,
+  );
   const [vertices] = useAtom(atomGetVertices);
   return (
     <Dialog>
@@ -52,8 +54,9 @@ const Displacements = ({ indexColumn }: Props) => {
                 className="w-32"
                 value={vertices[indexColumn]["displacements"][axis]}
                 onChange={(value) =>
-                  setVerticesDisplacements({
+                  setVerticesNumberWithFieldAndAxis({
                     index: indexColumn,
+                    field: "displacements",
                     axis,
                     value,
                   })

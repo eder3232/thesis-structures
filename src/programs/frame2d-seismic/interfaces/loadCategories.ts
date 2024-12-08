@@ -1,15 +1,15 @@
-export const loadTypesObject = {
+export const loadCategoriesObject = {
   dead: {
     name: "dead",
-    colorLight: "#808080",
-    colorDark: "#D3D3D3",
+    colorLight: "#885DD9",
+    colorDark: "#9370DB",
     description: "Carga muerta",
     icon: "🧱",
   },
   live: {
     name: "live",
-    colorLight: "#008000",
-    colorDark: "#00FF00",
+    colorLight: "#00B300",
+    colorDark: "#00CF00",
     description: "Carga viva",
     icon: "🌱",
   },
@@ -35,4 +35,8 @@ export const loadTypesObject = {
   // },
 } as const;
 
-export type LoadType = keyof typeof loadTypesObject;
+export type ILoadCategoriesTypes = keyof typeof loadCategoriesObject;
+
+export const loadCategoriesArray: ILoadCategoriesTypes[] = Object.keys(
+  loadCategoriesObject,
+) as ILoadCategoriesTypes[];
