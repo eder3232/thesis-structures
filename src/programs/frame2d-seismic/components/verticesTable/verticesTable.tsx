@@ -26,7 +26,6 @@ import {
   atomSetVerticesSwitchRestricted,
 } from "../../store/vertices";
 
-import SpecialConditions from "./specialConditions";
 import EderInput from "@/components/shared/utils/ederInput";
 import Forces from "./forces";
 import Displacements from "./displacements";
