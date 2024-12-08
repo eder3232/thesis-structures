@@ -9,16 +9,16 @@ import AreDofDefinedByUser from "./components/areDofDefinedByUser";
 import VerticesTable from "./components/verticesTable/verticesTable";
 import EdgesTable from "./components/edgesTable/edgesTable";
 import LoadFactors from "./components/loadFactors";
-// import VerticesErrors from "./components/errors/verticesErrors";
-// import EdgesErrors from "./components/errors/edgesErrors";
-// import FEMErrors from "./components/errors/femErrors";
+import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
+import VerticesErrors from "./components/errors/verticesErrors";
+import EdgesErrors from "./components/errors/edgesErrors";
+import FEMErrors from "./components/errors/femErrors";
 // import { atomEffectUpdateFEMs } from "./store/fem/fem";
 // import { atomGetErrors } from "./store/errors/errors";
 // import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 // import Results from "./components/results/results";
 // import Graphic2D from "./components/graphs/graphSchema/graphic2D";
-// import DebounceError from "./components/errors/debounceError";
-// import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
+import DebounceError from "./components/errors/debounceError";
 
 const Frame2DSeismicComponent = () => {
   // useAtom(atomEffectUpdateFEMs);
@@ -39,7 +39,7 @@ const Frame2DSeismicComponent = () => {
 
       <EdgesTable />
 
-      {/*  <ChangePropertiesForAllEdges />
+      <ChangePropertiesForAllEdges />
 
       <div className="flex flex-col gap-2">
         <VerticesErrors />
@@ -50,7 +50,7 @@ const Frame2DSeismicComponent = () => {
 
         <DebounceError />
       </div>
-
+      {/*
       <Graphic2D />
 
       <div className="flex flex-col gap-4">
