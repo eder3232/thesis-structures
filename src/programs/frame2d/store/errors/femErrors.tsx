@@ -56,8 +56,8 @@ export const atomGetFEMErrors = atom((get) => {
 
   // Validación de cargas uniformemente distribuidas
   fem.forEach((femRow, index) => {
-    femRow.loads.distributed.forEach((pointLoad, i) => {
-      if (isNaN(pointLoad.load)) {
+    femRow.loads.distributed.forEach((distributedUniformly, i) => {
+      if (isNaN(distributedUniformly.load)) {
         femErrors.push({
           name: "Magnitud de la carga distribuida no numérica",
           message: `El momento ${i + 1} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
@@ -72,7 +72,7 @@ export const atomGetFEMErrors = atom((get) => {
   // Validación de cargas uniformemente distribuidas intermedias
   fem.forEach((femRow, index) => {
     femRow.loads.distributedIntermediate.forEach((e, i) => {
-      if (isNaN(exports.load)) {
+      if (isNaN(e.load)) {
         femErrors.push({
           name: "Magnitud de la carga distribuida no numérica",
           message: `El momento ${i + 1} de la barra ${edges[i].name} tiene una magnitud no numérica.`,

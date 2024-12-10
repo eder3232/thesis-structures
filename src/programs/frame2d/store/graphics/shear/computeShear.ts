@@ -108,10 +108,11 @@ export function computeShear({
     );
 
     for (let i = 0; i < numberOfPartitions; i++) {
+      const currentPosition = i * step;
       // for point load
       for (let j = 0; j < currentFEM.loads.point.length; j++) {
         if (
-          i * step > currentFEM.loads.point[j].position &&
+          currentPosition > currentFEM.loads.point[j].position &&
           !isLoadPointCalculatedArray[j]
         ) {
           isLoadPointCalculatedArray[j] = true;
@@ -123,6 +124,17 @@ export function computeShear({
       const lengthStep = lengthEdge / numberOfPartitions;
       for (let j = 0; j < currentFEM.loads.distributed.length; j++) {
         currentValue -= currentFEM.loads.distributed[j].load * lengthStep;
+      }
+
+      // for distributed intermediate
+      const distributedIntermediate = currentFEM.loads.distributedIntermediate;
+      for (let j = 0; j < distributedIntermediate.length; j++) {
+        if (
+          currentPosition > distributedIntermediate[j].start &&
+          currentPosition > distributedIntermediate[j].end
+        ) {
+          currentValue -= distributedIntermediate[j].load * lengthStep;
+        }
       }
 
       data.push({
