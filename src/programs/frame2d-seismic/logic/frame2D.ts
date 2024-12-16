@@ -393,8 +393,8 @@ export class Frame2D {
       }
     }
 
-    // console.log('Vector de fuerzas global:')
-    // console.table(this.f.global)
+    // console.log("Vector de fuerzas global:");
+    // console.table(this.f.global);
     // console.log('Vector de fuerzas restringidas:')
     // console.table(this.f.restricted)
     // console.log('Vector de fuerzas irrestringidas:')

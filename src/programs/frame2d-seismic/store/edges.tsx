@@ -248,7 +248,7 @@ export const atomSetEdgesDeleteRow = atom(null, (_get, set, index: number) => {
 
 export const atomGetTotalForces = atom((get) => {
   const edges = get(atomGetEdges);
-  const vertices = get(atomGetVertices);
+  // const vertices = get(atomGetVertices);
   const edgesErrors = get(atomGetEdgesErrors);
   if (edgesErrors.length > 0) return [];
 

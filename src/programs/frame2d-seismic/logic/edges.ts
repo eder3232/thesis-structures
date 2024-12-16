@@ -18,7 +18,7 @@ interface IInputBase {
     j: IAxisDOF<number>;
   };
 }
-interface IInputEdge extends IInputBase {}
+export interface IInputEdge extends IInputBase {}
 
 interface IDOF {
   string: {

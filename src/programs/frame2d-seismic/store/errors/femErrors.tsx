@@ -80,7 +80,7 @@ export const atomGetFEMErrors = atom((get) => {
     edges.forEach((edgeRow, index) => {
       edgeRow["fem"][loadCategory]["distributedIntermediate"].forEach(
         (e, i) => {
-          if (isNaN(exports.load)) {
+          if (isNaN(e.load)) {
             femErrors.push({
               name: "Magnitud de la carga distribuida no numérica",
               message: `El momento ${i + 1} de la barra ${edges[i].name} tiene una magnitud no numérica.`,
