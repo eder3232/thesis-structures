@@ -25,7 +25,7 @@ const Locals = ({ locals }: Props) => {
     tableDOFInternal: true,
     tableDOFUser: true,
     //Cambiar a true, false solo para desarrollo
-    all: false,
+    all: true,
   });
 
   return (
@@ -132,40 +132,23 @@ const Locals = ({ locals }: Props) => {
               <div key={index} className="flex flex-col gap-4">
                 <TypographyH4>Barra: {key}</TypographyH4>
 
-                {(showLocal.local || showLocal.global) && (
+                {showLocal.local && (
                   <div className="flex flex-col gap-4">
                     <p>Matriz local de rigidez en coordenadas locales:</p>
                     <div className="relative overflow-x-auto">
                       <div className="flex min-w-min items-center">
                         <div className="mx-4 text-3xl">
-                          <InlineMath math={`k_{${key}}`} />
+                          <InlineMath math={`kLocal_{${key}}`} />
                         </div>
 
-                        {showLocal.local && (
-                          <>
-                            <div className="mx-4 whitespace-nowrap text-3xl">
-                              <InlineMath math={`= E \\times A`} />
-                            </div>
-                            <TwoDimensionalArray
-                              arr={value.local}
-                              name="L - L - sin EA"
-                              caption="Matriz local de rigidez en coordenadas locales"
-                            />
-                          </>
-                        )}
-
-                        {showLocal.global && (
-                          <>
-                            <div className="mx-4 whitespace-nowrap text-3xl">
-                              <InlineMath math={`=`} />
-                            </div>
-                            <TwoDimensionalArray
-                              arr={value.global}
-                              name="L - L - con EA"
-                              caption="Matriz local de rigidez en coordenadas globales"
-                            />
-                          </>
-                        )}
+                        <div className="mx-4 whitespace-nowrap text-3xl">
+                          <InlineMath math={`= E \\times A`} />
+                        </div>
+                        <TwoDimensionalArray
+                          arr={value.local}
+                          name="L - L"
+                          caption="Matriz local de rigidez en coordenadas locales"
+                        />
                       </div>
                     </div>
                   </div>
@@ -178,22 +161,22 @@ const Locals = ({ locals }: Props) => {
                       locales a globales:
                     </p>
                     <div className="relative overflow-x-auto">
-                      <div className="flex min-w-min items-center">
+                      <div className="flex min-w-min flex-col gap-4">
                         {showLocal.transform && (
-                          <>
+                          <div className="flex items-center gap-4">
                             <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath
                                 math={`
-                          A
-                          =
-                          \\begin{bmatrix}
-                          C_x & 0\\\\
-                          C_y & 0\\\\
-                          0 & C_x\\\\
-                          0 & C_y
-                          \\end{bmatrix}
-                          =
-                          `}
+                                A
+                                =
+                                \\begin{bmatrix}
+                                C_x & 0\\\\
+                                C_y & 0\\\\
+                                0 & C_x\\\\
+                                0 & C_y
+                                \\end{bmatrix}
+                                =
+                                `}
                               />
                             </div>
                             <TwoDimensionalArray
@@ -201,22 +184,22 @@ const Locals = ({ locals }: Props) => {
                               name="A"
                               caption="Matriz de transformación"
                             />
-                          </>
+                          </div>
                         )}
 
                         {showLocal.transformTransposed && (
-                          <>
+                          <div className="flex items-center gap-4">
                             <div className="mx-4 whitespace-nowrap text-3xl">
                               <InlineMath
                                 math={`
-                          A^T
-                          =
-                          \\begin{bmatrix}
-                          C_x & C_y & 0 & 0\\\\
-                          0 & 0 & C_x & C_y\\\\
-                          \\end{bmatrix}
-                          =
-                          `}
+                                A^T
+                                =
+                                \\begin{bmatrix}
+                                C_x & C_y & 0 & 0\\\\
+                                0 & 0 & C_x & C_y\\\\
+                                \\end{bmatrix}
+                                =
+                                `}
                               />
                             </div>
                             <TwoDimensionalArray
@@ -224,8 +207,30 @@ const Locals = ({ locals }: Props) => {
                               name={<InlineMath math={`A^T `} />}
                               caption="Matriz de transformación transpuesta"
                             />
-                          </>
+                          </div>
                         )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {showLocal.global && (
+                  <div className="flex flex-col gap-4">
+                    <p>Matriz local de rigidez en coordenadas globales:</p>
+                    <div className="relative overflow-x-auto">
+                      <div className="flex min-w-min items-center">
+                        <div className="mx-4 text-3xl">
+                          <InlineMath math={`kGlobal_{${key}}`} />
+                        </div>
+
+                        <div className="mx-4 whitespace-nowrap text-3xl">
+                          <InlineMath math={`=`} />
+                        </div>
+                        <TwoDimensionalArray
+                          arr={value.global}
+                          name="L - G"
+                          caption="Matriz local de rigidez en coordenadas globales"
+                        />
                       </div>
                     </div>
                   </div>
