@@ -57,18 +57,18 @@ const EdgesCombobox = ({ value, collection, field, index }: Props) => {
           </CommandEmpty>
 
           <CommandGroup>
-            {collection.map((framework) => (
+            {collection.map((vertex) => (
               <CommandItem
-                key={framework.id}
-                value={framework.name}
+                key={vertex.id}
+                value={vertex.name}
                 onSelect={(currentValue) => {
                   // setValue(currentValue === value ? '' : currentValue)
-                  setReactEdgesCombobox({ field, index, value: currentValue });
+                  setReactEdgesCombobox({ field, index, value: vertex.name });
 
                   setOpen(false);
                 }}
               >
-                {framework.name}
+                {vertex.name}
               </CommandItem>
             ))}
           </CommandGroup>
