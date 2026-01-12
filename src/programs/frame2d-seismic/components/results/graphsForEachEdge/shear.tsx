@@ -3,9 +3,10 @@ import { Box, Html, Line, OrthographicCamera, Sphere } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { useAtom } from "jotai";
 import { useState } from "react";
-import { ICoordinate3D } from "../../../../armor2d/interfaces/utils";
+
 import { atomGetGraphShear } from "../../../store/graphs/locals/shear/graphShear";
 import { ICasesType } from "../../../interfaces/results";
+import { ICoordinate3D } from "../../../interfaces/utils";
 
 interface ShearProps {
   edge: string;

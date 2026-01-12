@@ -19,10 +19,12 @@ import Graphic2D from "./components/graphs/graphSchema/graphic2D";
 import { atomGetErrors } from "./store/errors/errors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
+import { atomEffectListener } from "./store/errors/debounce";
 
 const Frame2DSeismicComponent = () => {
   // useAtom(atomEffectUpdateFEMs);
   const [errors] = useAtom(atomGetErrors);
+  useAtom(atomEffectListener);
   return (
     <div className="flex flex-col gap-4">
       <TypographyH1>Porticos 2D Plus</TypographyH1>

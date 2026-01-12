@@ -21,6 +21,8 @@ import { atomGetResults } from "../../store/results";
 import Graphic2DShear from "../graphs/graphShear/graphic2Dshear";
 // import Graphic2DShear from "../graphs/graphSchema";
 import Graphic2DMoment from "../graphs/graphMoment/graphic2Dmoment";
+import GraphDynamicShear from "../graphs/graphDynamic/graphDynamicShear";
+import Graphic2DEnvelopShear from "../graphs/graphEnvelopShear/graphic2DEnvelopShear";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
@@ -96,7 +98,8 @@ const Results = () => {
 
         <div className="flex flex-col gap-6">
           <TypographyH4>Diagrama de fuerza cortante:</TypographyH4>
-          <Graphic2DShear caseType="noSeismic" />
+          {/* <Graphic2DShear caseType="noSeismic" /> */}
+          <GraphDynamicShear />
         </div>
 
         <div className="flex flex-col gap-6">
