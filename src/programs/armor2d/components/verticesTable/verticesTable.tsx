@@ -27,7 +27,7 @@ import {
 } from "../../store/vertices";
 
 import SpecialConditions from "./specialConditions";
-import EderInput from "@/components/shared/utils/ederInput";
+import EderInput from "@/components/shared/utils/ederInputV4";
 
 const VerticesTable = () => {
   const [vertices] = useAtom(atomGetVertices);
@@ -155,15 +155,16 @@ const VerticesTable = () => {
                 <TableCell className="whitespace-nowrap text-left">
                   <Input
                     type="text"
-                    defaultValue={vertex.name}
-                    className="w-32"
-                    onBlur={(e) =>
+                    value={vertex.name}
+                    onChange={(e) =>
                       setVerticesString({
                         field: "name",
                         value: e.target.value,
                         index,
                       })
                     }
+                    className="w-32"
+                   
                   />
                 </TableCell>
 

@@ -14,7 +14,7 @@ import {
 
 import { MinusCircle, PlusCircle } from "lucide-react";
 
-import EderInput from "@/components/shared/utils/ederInput";
+import EderInput from "@/components/shared/utils/ederInputV4";
 
 import {
   atomGetEdges,
