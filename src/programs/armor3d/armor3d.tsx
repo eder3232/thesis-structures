@@ -25,14 +25,7 @@ const Armor3D = () => {
   useAtom(atomEffectListener);
   return (
     <div className="flex flex-col gap-4">
-      
-      <div>
-        errores:
-        
-        {
-          JSON.stringify(errors, null, 2)
-        }
-      </div>
+
       <TypographyH1>Armaduras 3D</TypographyH1>
       <p>Ingresa los datos.</p>
 
