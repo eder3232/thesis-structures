@@ -143,6 +143,7 @@ export function StructureViewport({
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [view, setView] = useState<IView>({ k: 40, tx: 0, ty: 0 });
   const hasFitted = useRef(false);
+  const lastSize = useRef({ width: 0, height: 0 });
 
   const boundsRef = useRef(bounds);
   boundsRef.current = bounds;
@@ -152,6 +153,14 @@ export function StructureViewport({
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
+      // al cambiar el tamaño (abrir el panel lateral, girar el celular) se conserva el centro
+      const prev = lastSize.current;
+      if (hasFitted.current && prev.width > 0) {
+        const dx = (width - prev.width) / 2;
+        const dy = (height - prev.height) / 2;
+        if (dx || dy) setView((v) => ({ ...v, tx: v.tx + dx, ty: v.ty + dy }));
+      }
+      lastSize.current = { width, height };
       setSize({ width, height });
     });
     observer.observe(el);

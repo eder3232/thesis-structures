@@ -35,6 +35,13 @@ function serialize(svg: SVGSVGElement) {
   return new XMLSerializer().serializeToString(clone);
 }
 
+/** Descarga un Blob con el nombre indicado. */
+export function downloadBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  triggerDownload(url, filename);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function triggerDownload(url: string, filename: string) {
   const a = document.createElement("a");
   a.href = url;

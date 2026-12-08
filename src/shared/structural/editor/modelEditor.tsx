@@ -16,6 +16,8 @@ import { IInteractionContext, IPoint, StructureViewport, useViewport } from "../
 import { historyFor } from "./history";
 import { ISnap, clean, snapPoint, splitMemberActions } from "./snapping";
 import { NodeInspector, MemberInspector } from "./inspectors";
+import { MemberLoadsEditor, NodeLoadsEditor } from "./loadEditors";
+import { modelIssues } from "./issues";
 
 export type EditorTool = "select" | "node" | "member" | "erase";
 export type Selection = { kind: "node" | "member"; id: string } | null;
@@ -334,7 +336,20 @@ export function ModelEditor<T>({
   });
 
   const bounds = useMemo(() => modelBounds(model.nodes), [model.nodes]);
+  // si el modelo se reemplaza (generador, archivo, ejemplo) la vista se vuelve a ajustar
+  const [fitKey, setFitKey] = useState(0);
+  const previousIds = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    const ids = new Set(model.nodes.map((n) => n.id));
+    const before = previousIds.current;
+    const kept = model.nodes.some((n) => before.has(n.id));
+    // (dibujar la primera barra en un lienzo vacío crea 2 nudos y no debe mover la vista)
+    if (!kept && ids.size > 0 && (before.size > 0 || ids.size > 2)) setFitKey((k) => k + 1);
+    previousIds.current = ids;
+  }, [model.nodes]);
   const selectedSet = useMemo(() => new Set(selection ? [selection.id] : []), [selection]);
+  const issues = useMemo(() => modelIssues(model), [model]);
+  const errorSet = useMemo(() => new Set(issues.flatMap((i) => (i.target ? [i.target.id] : []))), [issues]);
   const highlighted = useMemo(() => new Set(hoverItem ? [hoverItem] : []), [hoverItem]);
   const currentTool = TOOLS.find((t) => t.id === tool)!;
 
@@ -377,6 +392,7 @@ export function ModelEditor<T>({
           ariaLabel={`Editor gráfico de ${adapter.title}`}
           interaction={interaction}
           insets={{ bottom: 56 }}
+          fitKey={fitKey}
           overlay={
             <>
               {toolbar}
@@ -390,7 +406,7 @@ export function ModelEditor<T>({
         >
           <ModelLayer
             model={model}
-            options={{ showNodeNames, showMemberNames, showLoads, selected: selectedSet, highlighted }}
+            options={{ showNodeNames, showMemberNames, showLoads, selected: selectedSet, highlighted, errors: errorSet }}
           />
           <EditorOverlay draft={tool === "member" ? draft : null} hover={tool === "node" || (tool === "member" && !draft) ? hover : null} />
         </StructureViewport>
@@ -401,6 +417,28 @@ export function ModelEditor<T>({
             Ajustar a la cuadrícula
           </label>
         </div>
+        {issues.length > 0 && (
+          <ul className="flex flex-col gap-1 rounded-lg border border-destructive/40 bg-destructive/5 p-2 text-sm" aria-label="Problemas del modelo">
+            {issues.map((issue, k) => (
+              <li key={k}>
+                <button
+                  className={cn(
+                    "flex w-full items-start gap-2 rounded px-1 py-1 text-left",
+                    issue.target ? "hover:bg-destructive/10" : "cursor-default",
+                  )}
+                  onClick={() => {
+                    if (!issue.target) return;
+                    changeTool("select");
+                    setSelection(issue.target);
+                  }}
+                >
+                  <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", issue.severity === "error" ? "bg-destructive" : "bg-amber-500")} />
+                  <span>{issue.message}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         {footer}
       </div>
 
@@ -413,7 +451,9 @@ export function ModelEditor<T>({
             dispatch(a);
           }}
           onClose={() => setSelection(null)}
-        />
+        >
+          <NodeLoadsEditor node={selectedNode} model={model} dispatch={(a) => void dispatch(a)} />
+        </NodeInspector>
       )}
       {selectedMember && (
         <MemberInspector
@@ -424,7 +464,14 @@ export function ModelEditor<T>({
             dispatch(a);
           }}
           onClose={() => setSelection(null)}
-        />
+        >
+          <MemberLoadsEditor
+            member={selectedMember}
+            model={model}
+            length={memberGeometry(selectedMember, nodeMap(model))?.length ?? 0}
+            dispatch={(a) => void dispatch(a)}
+          />
+        </MemberInspector>
       )}
     </div>
   );

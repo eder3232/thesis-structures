@@ -19,8 +19,6 @@ import OrderOfDof from "./orderOfDof";
 import GlobalByStep from "./globalByStep";
 import TwoDimensionalArray from "./shared/twoDimensionalArray";
 import TypographyH4 from "@/components/typography/typography-h4";
-import Graph2DResults from "../graphs/graphResults/graph2DResults";
-import Graph2DDeformed from "../graphs/graphDeformed/graph2DDeformed";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
@@ -513,23 +511,6 @@ const Results = () => {
                   <p className="text-xl font-bold">Fin de los resultados!</p>
                 </div>
               )}
-            </div>
-
-            {/* Gráficos */}
-            <div className="flex flex-col gap-4">
-              <TypographyH3>Gráficos:</TypographyH3>
-
-              <p>Gráficos de los resultados:</p>
-
-              <div className="flex flex-col gap-6">
-                <TypographyH4>Gráfico de resultados:</TypographyH4>
-                <Graph2DResults />
-              </div>
-
-              <div className="flex flex-col gap-6">
-                <TypographyH4>Gráfico de deformaciones:</TypographyH4>
-                <Graph2DDeformed />
-              </div>
             </div>
 
             {/* Imagen de despedida - eso es todo amigos */}

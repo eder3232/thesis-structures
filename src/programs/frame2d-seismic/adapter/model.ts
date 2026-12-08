@@ -31,7 +31,8 @@ export const SEISMIC_CATEGORY = "seismic";
 export const seismicCategories = [
   { id: "dead", label: "Muerta (D)", color: loadCategoriesObject.dead.colorLight },
   { id: "live", label: "Viva (L)", color: loadCategoriesObject.live.colorLight },
-  { id: SEISMIC_CATEGORY, label: "Sismo (S)", color: "#e11d48" },
+  // el sismo es una fuerza horizontal en los nudos (seismicForce)
+  { id: SEISMIC_CATEGORY, label: "Sismo (S)", color: "#e11d48", nodeComponents: ["fx" as const], memberLoads: false },
 ];
 
 const emptyLoads = (): ILoads => ({

@@ -68,6 +68,18 @@ export interface ILoadCategory {
   id: string;
   label: string;
   color: string;
+  /** Componentes de carga en nudos que admite (por defecto, todas las del tipo de estructura). */
+  nodeComponents?: ("fx" | "fy" | "mz")[];
+  /** Si admite cargas en barras (por defecto sí en pórticos y no en armaduras). */
+  memberLoads?: boolean;
+}
+
+export function nodeComponentsOf(category: ILoadCategory, dofPerNode: DofPerNode) {
+  return category.nodeComponents ?? (dofPerNode === 3 ? (["fx", "fy", "mz"] as const) : (["fx", "fy"] as const));
+}
+
+export function acceptsMemberLoads(category: ILoadCategory, dofPerNode: DofPerNode) {
+  return category.memberLoads ?? dofPerNode === 3;
 }
 
 export interface ISModel {

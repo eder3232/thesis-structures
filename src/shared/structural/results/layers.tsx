@@ -330,3 +330,49 @@ export function ProbeMarker({ model, memberId, x }: { model: ISModel; memberId: 
     </g>
   );
 }
+
+/**
+ * Axiales de armadura: cada barra se pinta azul (tracción) o roja (compresión), con
+ * grosor proporcional a |N| y el valor en el centro. Es la forma habitual en armaduras.
+ */
+export function AxialColorLayer({
+  model,
+  results,
+  showValues,
+}: {
+  model: ISModel;
+  results: ICaseResults;
+  showValues: boolean;
+}) {
+  const { toScreen } = useViewport();
+  const nodes = nodeMap(model);
+  let peak = 0;
+  for (const r of Object.values(results.members)) peak = Math.max(peak, Math.abs(r.endForces[0]));
+  return (
+    <g>
+      {model.members.map((m) => {
+        const g = memberGeometry(m, nodes);
+        const r = results.members[m.id];
+        if (!g || !r) return null;
+        const N = -r.endForces[0];
+        const a = toScreen(g.i.x, g.i.y);
+        const b = toScreen(g.j.x, g.j.y);
+        const zero = Math.abs(N) <= 1e-9 * Math.max(peak, 1);
+        const color = zero ? "#94a3b8" : N > 0 ? diagramStyles.N.positive : diagramStyles.N.negative;
+        const width = zero ? 2 : 2.5 + (peak > 0 ? (5.5 * Math.abs(N)) / peak : 0);
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        return (
+          <g key={m.id}>
+            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={width} strokeLinecap="round" strokeDasharray={zero ? "4 4" : undefined} />
+            {showValues && (
+              <Label x={mx} y={my + 4} size={11} weight={600} className="fill-foreground">
+                {zero ? "0" : `${formatNumber(N, 2)}`}
+              </Label>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}

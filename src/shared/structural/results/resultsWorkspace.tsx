@@ -20,6 +20,7 @@ import {
   MemberCurveLayer,
   ProbeMarker,
   ReactionsLayer,
+  AxialColorLayer,
   diagramStyles,
   maxAbs,
 } from "./layers";
@@ -89,9 +90,9 @@ export function ResultsWorkspace({
   const size = Math.max(modelBox.maxX - modelBox.minX, modelBox.maxY - modelBox.minY, 1);
   // margen para que los diagramas y sus valores no queden fuera del encuadre
   const bounds = useMemo(() => {
-    const m = 0.24 * size;
+    const m = (frame ? 0.24 : 0.08) * size;
     return { minX: modelBox.minX - m, maxX: modelBox.maxX + m, minY: modelBox.minY - m, maxY: modelBox.maxY + m };
-  }, [modelBox, size]);
+  }, [modelBox, size, frame]);
 
   const diagram = useMemo(() => {
     if (view === "deformed" || view === "reactions") return null;
@@ -255,7 +256,10 @@ export function ResultsWorkspace({
         {view === "reactions" && current && (
           <ReactionsLayer model={model} results={current} dofPerNode={results.dofPerNode} />
         )}
-        {diagram && "curves" in diagram && diagram.curves && (
+        {!frame && view === "N" && current && !isEnvelope && (
+          <AxialColorLayer model={model} results={current} showValues={showValues} />
+        )}
+        {diagram && "curves" in diagram && diagram.curves && (frame || isEnvelope) && (
           <MemberCurveLayer
             model={model}
             curves={diagram.curves}
@@ -293,7 +297,7 @@ export function ResultsWorkspace({
       </StructureViewport>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        {view !== "reactions" && (
+        {view !== "reactions" && (frame || view !== "N" || isEnvelope) && (
           <div className="flex min-w-[200px] flex-1 items-center gap-3 sm:max-w-xs">
             <span className="whitespace-nowrap text-muted-foreground">Escala</span>
             <Slider min={0.2} max={4} step={0.1} value={[scale]} onValueChange={([v]) => setScale(v)} aria-label="Escala del gráfico" />
@@ -316,7 +320,9 @@ export function ResultsWorkspace({
           : view === "V"
             ? "Cortante positivo: en la cara izquierda del corte la fuerza va hacia +y local."
             : view === "N"
-              ? "Axial positivo en tracción."
+              ? frame
+                ? "Axial positivo en tracción."
+                : "Azul: tracción; rojo: compresión. El grosor es proporcional a la fuerza."
               : null}{" "}
         {probeEnabled && "Toca o arrastra sobre una barra para leer N, V y M en ese punto."}
       </p>

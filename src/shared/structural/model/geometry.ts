@@ -74,7 +74,9 @@ export function niceStep(raw: number) {
 export function formatNumber(value: number, digits = 3) {
   if (!Number.isFinite(value)) return "—";
   const abs = Math.abs(value);
-  if (abs !== 0 && (abs < 1e-3 || abs >= 1e6)) return value.toExponential(2);
+  // ruido numérico de la solución (p. ej. −9e-14 en una reacción que vale 0)
+  if (abs < 1e-12) return "0";
+  if (abs < 1e-3 || abs >= 1e6) return value.toExponential(2);
   const rounded = Number(value.toFixed(digits));
   return Object.is(rounded, -0) ? "0" : String(rounded);
 }

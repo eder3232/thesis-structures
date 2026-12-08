@@ -8,7 +8,7 @@ import { Label as UILabel } from "@/components/ui/label";
 
 import { IProgramAdapter } from "../model/adapter";
 import { ModelEditor } from "./modelEditor";
-import { Section } from "../ui/programShell";
+import { FileMenu, GeneratorPanel } from "./modelTools";
 
 /**
  * Pestaña "Modelo": el editor gráfico arriba y, debajo, las tablas como vista
@@ -48,7 +48,19 @@ export function ModelWorkspace<T>({
 
       {settings}
 
-      <Section title="Datos en tabla">{tables}</Section>
+      <FileMenu adapter={adapter} />
+
+      <details className="group rounded-lg border bg-card">
+        <summary className="flex h-12 cursor-pointer list-none items-center px-4 font-medium">Generar una estructura típica</summary>
+        <div className="border-t p-4">
+          <GeneratorPanel adapter={adapter} dofPerNode={model.dofPerNode} />
+        </div>
+      </details>
+
+      <details className="group rounded-lg border bg-card">
+        <summary className="flex h-12 cursor-pointer list-none items-center px-4 font-medium">Datos en tabla (vista avanzada)</summary>
+        <div className="border-t p-4">{tables}</div>
+      </details>
     </div>
   );
 }
