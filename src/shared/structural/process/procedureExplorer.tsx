@@ -12,9 +12,10 @@ import { ModelLayer } from "../layers/modelLayers";
 import { Arrow, Label, MomentArrow } from "../layers/primitives";
 import { StructureViewport, useViewport } from "../viewport/viewport";
 import { IDof, IProcedureData, IProcedureElement, cellContributions, elementColor, elementMatrices } from "./procedure";
+import { PracticeMode } from "./practiceMode";
 import { ICellStyle, IMatrixFormat, MatrixFormatContext, MatrixGrid, formatCell, tint } from "./matrixGrid";
 
-type Tab = "dofs" | "element" | "transform" | "assembly" | "partition";
+type Tab = "dofs" | "element" | "transform" | "assembly" | "partition" | "practice";
 
 const TABS: { id: Tab; label: string; short: string }[] = [
   { id: "dofs", label: "1. Grados de libertad", short: "GDL" },
@@ -22,6 +23,7 @@ const TABS: { id: Tab; label: string; short: string }[] = [
   { id: "transform", label: "3. Transformación", short: "Transf." },
   { id: "assembly", label: "4. Ensamblaje", short: "Ensam." },
   { id: "partition", label: "5. Partición", short: "Partic." },
+  { id: "practice", label: "6. Práctica", short: "Práctica" },
 ];
 
 /** Margen para que las flechas y números de los GDL no se corten en los bordes. */
@@ -79,7 +81,7 @@ export function ProcedureExplorer({ data }: { data: IProcedureData }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-5 gap-1 rounded-lg bg-muted p-1" role="tablist">
+        <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1 sm:grid-cols-6" role="tablist">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -106,6 +108,7 @@ export function ProcedureExplorer({ data }: { data: IProcedureData }) {
         {tab === "transform" && element && <TransformView data={data} element={element} />}
         {tab === "assembly" && <AssemblyView data={data} />}
         {tab === "partition" && <PartitionView data={data} />}
+        {tab === "practice" && <PracticeMode procedure={data} initialLevel={data.dofPerNode === 2 ? "truss" : "beam"} />}
       </section>
     </MatrixFormatContext.Provider>
   );

@@ -12,6 +12,7 @@ import EdgesErrors from './components/errors/edgesErrors'
 import Results from './components/results/results'
 import { useAtom } from 'jotai'
 import { atomGetErrors } from './store/errors/errors'
+import { PracticeMode } from '@/shared/structural/process/practiceMode'
 
 const Springs = () => {
   const [errors] = useAtom(atomGetErrors)
@@ -46,6 +47,14 @@ const Springs = () => {
 
         {errors.length === 0 && <Results />}
       </div>
+
+      <section className="flex flex-col gap-4 rounded-xl border bg-card p-3 sm:p-4" aria-label="Modo práctica">
+        <TypographyH2>Practica</TypographyH2>
+        <p className="text-sm text-muted-foreground">
+          Completa las celdas que faltan, con pistas si las necesitas. Empieza con resortes y sube de nivel.
+        </p>
+        <PracticeMode levels={['springs', 'truss', 'assembly', 'beam', 'frame']} initialLevel="springs" />
+      </section>
     </div>
   )
 }
