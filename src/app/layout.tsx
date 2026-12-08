@@ -13,7 +13,7 @@ import './globals.css'
 import Footer from '@/components/shared/footer/footer'
 import Navbar from '@/components/shared/navbar/navbar'
 
-export const fontSans = FontSans({
+const fontSans = FontSans({
   subsets: ['latin'],
   variable: '--font-sans',
 })

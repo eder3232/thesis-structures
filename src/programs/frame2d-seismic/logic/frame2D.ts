@@ -598,6 +598,11 @@ export class Frame2D {
   }
 
   solveDisplacements() {
+    // todos los GDL restringidos (p. ej. viga biempotrada cargada en el tramo)
+    if (this.k.kuu.length === 0) {
+      this.solved.u.unrestricted = [];
+      return { uuSolved: this.solved.u.unrestricted, ok: true, message: "" };
+    }
     try {
       inv(this.k.kuu);
     } catch {
@@ -623,6 +628,13 @@ export class Frame2D {
   }
 
   solveForces() {
+    if (this.solved.u.unrestricted.length === 0) {
+      this.solved.f.restricted = add(
+        multiply(this.k.krr, this.u.restricted),
+        this.FEM.restricted,
+      );
+      return this.solved.f.restricted;
+    }
     this.solved.f.restricted = add(
       add(
         multiply(this.k.krr, this.u.restricted),

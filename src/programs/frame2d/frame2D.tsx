@@ -1,9 +1,9 @@
 "use client";
 
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 
 import TypographyH3 from "@/components/typography/typography-h3";
-import TypographyH4 from "@/components/typography/typography-h4";
+import { ResultsWorkspace } from "@/shared/structural/results/resultsWorkspace";
 import { ProgramShell } from "@/shared/structural/ui/programShell";
 import { ModelWorkspace } from "@/shared/structural/editor/modelWorkspace";
 
@@ -16,11 +16,10 @@ import FEMErrors from "./components/errors/femErrors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
 import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
-import Graphic2DShear from "./components/graphs/graphShear/graphic2Dshear";
-import Graphic2DMoment from "./components/graphs/graphMoment/graphic2Dmoment";
 import { atomEffectUpdateFEMs } from "./store/fem/fem";
 import { atomGetErrors } from "./store/errors/errors";
-import { frameAdapter } from "./adapter/model";
+import { frameAdapter, atomModelView } from "./adapter/model";
+import { atomFrameResults } from "./adapter/results";
 
 const ErrorsList = () => (
   <div className="flex flex-col gap-2">
@@ -33,6 +32,8 @@ const ErrorsList = () => (
 const Frame2DComponent = () => {
   useAtom(atomEffectUpdateFEMs);
   const [errors] = useAtom(atomGetErrors);
+  const model = useAtomValue(atomModelView);
+  const results = useAtomValue(atomFrameResults);
 
   return (
     <ProgramShell
@@ -61,12 +62,7 @@ const Frame2DComponent = () => {
         errors.length > 0 ? (
           <ErrorsList />
         ) : (
-          <div className="flex flex-col gap-6">
-            <TypographyH4>Diagrama de fuerza cortante:</TypographyH4>
-            <Graphic2DShear />
-            <TypographyH4>Diagrama de momento flector:</TypographyH4>
-            <Graphic2DMoment />
-          </div>
+          <ResultsWorkspace model={model} results={results} exportName="porticos-2d" />
         )
       }
       procedure={

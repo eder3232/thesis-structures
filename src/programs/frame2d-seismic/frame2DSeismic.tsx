@@ -1,9 +1,9 @@
 "use client";
 
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 
 import TypographyH3 from "@/components/typography/typography-h3";
-import TypographyH4 from "@/components/typography/typography-h4";
+import { ResultsWorkspace } from "@/shared/structural/results/resultsWorkspace";
 import { ProgramShell } from "@/shared/structural/ui/programShell";
 import { ModelWorkspace } from "@/shared/structural/editor/modelWorkspace";
 
@@ -17,10 +17,9 @@ import EdgesErrors from "./components/errors/edgesErrors";
 import FEMErrors from "./components/errors/femErrors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
-import GraphDynamicShear from "./components/graphs/graphDynamic/graphDynamicShear";
-import Graphic2DMoment from "./components/graphs/graphMoment/graphic2Dmoment";
 import { atomGetErrors } from "./store/errors/errors";
-import { seismicAdapter } from "./adapter/model";
+import { seismicAdapter, atomModelView } from "./adapter/model";
+import { atomSeismicResults } from "./adapter/results";
 
 const ErrorsList = () => (
   <div className="flex flex-col gap-2">
@@ -32,6 +31,8 @@ const ErrorsList = () => (
 
 const Frame2DSeismicComponent = () => {
   const [errors] = useAtom(atomGetErrors);
+  const model = useAtomValue(atomModelView);
+  const results = useAtomValue(atomSeismicResults);
 
   return (
     <ProgramShell
@@ -61,12 +62,7 @@ const Frame2DSeismicComponent = () => {
         errors.length > 0 ? (
           <ErrorsList />
         ) : (
-          <div className="flex flex-col gap-6">
-            <TypographyH4>Diagrama de fuerza cortante:</TypographyH4>
-            <GraphDynamicShear />
-            <TypographyH4>Diagrama de momento flector:</TypographyH4>
-            <Graphic2DMoment caseType="noSeismic" />
-          </div>
+          <ResultsWorkspace model={model} results={results} exportName="porticos-2d-plus" />
         )
       }
       procedure={
