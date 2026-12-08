@@ -1,11 +1,12 @@
 import { atom } from 'jotai'
+import { nextFreeName } from "@/shared/structural/model/geometry";
 import { IInputReactVertices } from '../interfaces/vertices'
 import { initialVerticesData } from '../data/data1'
 import { produce } from 'immer'
 import { v4 as uuidv4 } from 'uuid'
 import { atomGetAreRestrictedOnTop } from './areRestrictedsOnTop'
 
-const atomVertices = atom<IInputReactVertices[]>(initialVerticesData)
+export const atomVertices = atom<IInputReactVertices[]>(initialVerticesData)
 
 export const atomGetVertices = atom((get) => get(atomVertices))
 
@@ -129,7 +130,7 @@ export const atomSetVerticesAddNewRow = atom(
       produce((draft) => {
         draft.splice(index + 1, 0, {
           id: uuidv4(),
-          name: `v${draft.length + 1}`,
+          name: nextFreeName("v", draft.map((x) => x.name)),
           coordinateX: 0,
           coordinateZ: 0,
           forceX: 0,

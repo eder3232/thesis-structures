@@ -1,4 +1,5 @@
 import { atom } from 'jotai'
+import { nextFreeName } from "@/shared/structural/model/geometry";
 import { IInputReactVertices } from '../interfaces/vertices'
 import { initialVerticesData } from '../data/data1'
 import { produce } from 'immer'
@@ -143,7 +144,7 @@ export const atomSetVerticesAddNewRow = atom(
       atomVertices,
       produce((draft) => {
         draft.splice(index + 1, 0, {
-          name: `v${draft.length + 1}`,
+          name: nextFreeName("v", draft.map((x) => x.name)),
           coordinateX: 0,
           coordinateY: 0,
           coordinateZ: 0,

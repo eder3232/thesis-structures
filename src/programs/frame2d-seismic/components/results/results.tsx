@@ -18,16 +18,11 @@ import ResponsePartial from "./responsePartial";
 import { atomGetAreRestrictedOnTop } from "../../store/areRestrictedsOnTop";
 import { atomGetResults } from "../../store/results";
 
-import Graphic2DShear from "../graphs/graphShear/graphic2Dshear";
-// import Graphic2DShear from "../graphs/graphSchema";
-import Graphic2DMoment from "../graphs/graphMoment/graphic2Dmoment";
-import GraphDynamicShear from "../graphs/graphDynamic/graphDynamicShear";
-import Graphic2DEnvelopShear from "../graphs/graphEnvelopShear/graphic2DEnvelopShear";
 
 const Results = () => {
   const [response] = useAtom(atomGetResults);
   const [areRestrictedOnTop] = useAtom(atomGetAreRestrictedOnTop);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
 
   // console.log(response);
 
@@ -91,30 +86,6 @@ const Results = () => {
         </CollapsibleContent>
       </Collapsible>
 
-      {/* Gráficos */}
-      <div className="flex flex-col gap-4">
-        <TypographyH3>Gráficos:</TypographyH3>
-
-        <p>Gráficos de los resultados:</p>
-
-        <div className="flex flex-col gap-6">
-          <TypographyH4>Diagrama de fuerza cortante:</TypographyH4>
-          {/* <Graphic2DShear caseType="noSeismic" /> */}
-          <GraphDynamicShear />
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <TypographyH4>Diagrama de momento flector:</TypographyH4>
-          <Graphic2DMoment caseType="noSeismic" />
-        </div>
-
-        <p className="text-xl font-bold">Fin de los resultados!</p>
-
-        {/* <div className="flex flex-col gap-6">
-                <TypographyH4>Gráfico de deformaciones:</TypographyH4>
-                <Graph2DDeformed />
-              </div> */}
-      </div>
     </div>
   );
 };

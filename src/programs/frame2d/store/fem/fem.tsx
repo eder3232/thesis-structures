@@ -6,7 +6,9 @@ import {
   atomSetEdgesNumber,
   atomSetEdgesUpdateFEMs,
 } from "../edges";
-import { initialEdgesData } from "../../data/exampleReact1";
+// Debe venir del mismo ejemplo que las barras: antes usaba exampleReact1 mientras las barras
+// usaban currentData y las listas podían no coincidir.
+import { initialEdgesData } from "../../data/currentData";
 
 import { produce } from "immer";
 import { IFEM } from "../../interfaces/fem";

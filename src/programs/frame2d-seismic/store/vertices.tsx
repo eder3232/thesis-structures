@@ -1,4 +1,5 @@
 import { atom } from "jotai";
+import { nextFreeName } from "@/shared/structural/model/geometry";
 import { IInputReactVertices } from "../interfaces/vertices";
 import { initialVerticesData } from "../data/currentData";
 import { produce } from "immer";
@@ -15,7 +16,7 @@ import {
   loadCategoriesObject,
 } from "../interfaces/loadCategories";
 
-const atomVertices = atom<IInputReactVertices[]>(initialVerticesData);
+export const atomVertices = atom<IInputReactVertices[]>(initialVerticesData);
 
 export const atomGetVertices = atom((get) => get(atomVertices));
 
@@ -148,7 +149,7 @@ export const atomSetVerticesAddNewRow = atom(
       produce((draft) => {
         draft.splice(index + 1, 0, {
           id: uuidv4(),
-          name: `v${draft.length + 1}`,
+          name: nextFreeName("v", draft.map((x) => x.name)),
           coordinateX: 0,
           coordinateY: 0,
           forces: {
@@ -200,14 +201,14 @@ export const atomSetVerticesResetDofs = atom(
     let unrestrictedCounter = 0;
 
     const numberOfRestricted = _get(atomGetVertices).reduce((a, c) => {
-      AxisCoordinatesArray.forEach((axis) => {
+      AxisDOFArray.forEach((axis) => {
         if (c.isRestricted[axis]) a++;
       });
       return a;
     }, 0);
 
     const numberOfUnrestricted = _get(atomGetVertices).reduce((a, c) => {
-      AxisCoordinatesArray.forEach((axis) => {
+      AxisDOFArray.forEach((axis) => {
         if (!c.isRestricted[axis]) a++;
       });
 
@@ -219,7 +220,7 @@ export const atomSetVerticesResetDofs = atom(
       produce((draft) => {
         if (areRestrictedOnTop) {
           draft.forEach((vertex) => {
-            AxisCoordinatesArray.forEach((axis) => {
+            AxisDOFArray.forEach((axis) => {
               if (vertex.isRestricted[axis]) {
                 vertex.userDOF[axis] = restrictedCounter + 1;
                 restrictedCounter++;
@@ -232,7 +233,7 @@ export const atomSetVerticesResetDofs = atom(
           });
         } else {
           draft.forEach((vertex) => {
-            AxisCoordinatesArray.forEach((axis) => {
+            AxisDOFArray.forEach((axis) => {
               if (vertex.isRestricted[axis]) {
                 vertex.userDOF[axis] =
                   numberOfUnrestricted + restrictedCounter + 1;

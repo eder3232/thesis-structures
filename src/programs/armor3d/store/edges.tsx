@@ -1,4 +1,5 @@
 import { atom } from 'jotai'
+import { nextFreeName } from "@/shared/structural/model/geometry";
 import { initialEdgesData } from '../data/data1'
 import { IInputReactEdges } from '../interfaces/edges'
 import { produce } from 'immer'
@@ -78,7 +79,7 @@ export const atomSetEdgesAddNewRow = atom(
         const lastItem = vertices.at(-1)
         draft.splice(index + 1, 0, {
           id: uuidv4(),
-          name: `e${draft.length + 1}`,
+          name: nextFreeName("e", draft.map((x) => x.name)),
           from: fistItem?.name || '',
           to: lastItem?.name || '',
           area: 0,

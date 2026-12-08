@@ -1,4 +1,6 @@
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
+import { CommitTextInput } from "@/shared/structural/ui/commitInput";
+import { atomModelAction } from "../../adapter/model";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,7 @@ import { atomGetVertices } from "../../store/vertices";
 import EdgesCombobox from "./edgesCombobox";
 
 const EdgesTable = () => {
+  const modelAction = useSetAtom(atomModelAction);
   const [edges] = useAtom(atomGetEdges);
   const [vertices] = useAtom(atomGetVertices);
 
@@ -111,16 +114,12 @@ const EdgesTable = () => {
                 </TableCell>
 
                 <TableCell className="whitespace-nowrap text-left">
-                  <Input
-                    type="text"
-                    defaultValue={edge.name}
+                  <CommitTextInput
+                    ariaLabel="Nombre de la barra"
+                    value={edge.name}
                     className="w-32"
-                    onBlur={(e) =>
-                      setEdgesString({
-                        field: "name",
-                        value: e.target.value,
-                        index,
-                      })
+                    onCommit={(name) =>
+                      modelAction({ type: "updateMember", id: edge.id, name })
                     }
                   />
                 </TableCell>

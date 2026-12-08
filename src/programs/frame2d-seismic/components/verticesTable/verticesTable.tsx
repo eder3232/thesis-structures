@@ -1,4 +1,4 @@
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,11 +22,12 @@ import {
   atomSetVerticesDeleteRow,
   atomSetVerticesNumber,
   atomSetVerticesNumberWithFieldAndAxis,
-  atomSetVerticesString,
   atomSetVerticesSwitchRestricted,
 } from "../../store/vertices";
 
 import EderInput from "@/components/shared/utils/ederInput";
+import { CommitTextInput } from "@/shared/structural/ui/commitInput";
+import { atomModelAction } from "../../adapter/model";
 import Forces from "./forces";
 import Displacements from "./displacements";
 import { AxisDOFArray } from "../../interfaces/axis";
@@ -35,7 +36,7 @@ const VerticesTable = () => {
   const [vertices] = useAtom(atomGetVertices);
   const [areDofDefinedByUser] = useAtom(atomGetAreDofDefinedByUser);
 
-  const [, setVerticesString] = useAtom(atomSetVerticesString);
+  const modelAction = useSetAtom(atomModelAction);
   const [, setVerticesNumber] = useAtom(atomSetVerticesNumber);
   const [, setVerticesNumberWithFieldAndAxis] = useAtom(
     atomSetVerticesNumberWithFieldAndAxis,
@@ -170,16 +171,12 @@ const VerticesTable = () => {
                 </TableCell>
 
                 <TableCell className="whitespace-nowrap text-left">
-                  <Input
-                    type="text"
-                    defaultValue={vertex.name}
+                  <CommitTextInput
+                    ariaLabel="Nombre del nudo"
+                    value={vertex.name}
                     className="w-32"
-                    onBlur={(e) =>
-                      setVerticesString({
-                        field: "name",
-                        value: e.target.value,
-                        index,
-                      })
+                    onCommit={(name) =>
+                      modelAction({ type: "updateNode", id: vertex.id, name })
                     }
                   />
                 </TableCell>

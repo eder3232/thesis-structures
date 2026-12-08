@@ -19,8 +19,6 @@ import Locals from "./locals/locals";
 import OrderOfDof from "./orderOfDof";
 import GlobalByStep from "./globalByStep";
 import TwoDimensionalArray from "./shared/twoDimensionalArray";
-import Graphic2DShear from "../graphs/graphShear/graphic2Dshear";
-import Graphic2DMoment from "../graphs/graphMoment/graphic2Dmoment";
 import Shear from "./graphsForEachEdge/shear";
 import Moment from "./graphsForEachEdge/moment";
 
@@ -596,28 +594,6 @@ const Results = () => {
                         </div>
                       ),
                     )}
-                  </div>
-
-                  {/* Gráficos */}
-                  <div className="flex flex-col gap-4">
-                    <TypographyH3>Gráficos:</TypographyH3>
-
-                    <p>Gráficos de los resultados:</p>
-
-                    <div className="flex flex-col gap-6">
-                      <TypographyH4>Diagrama de fuerza cortante:</TypographyH4>
-                      <Graphic2DShear />
-                    </div>
-
-                    <div className="flex flex-col gap-6">
-                      <TypographyH4>Diagrama de momento flector:</TypographyH4>
-                      <Graphic2DMoment />
-                    </div>
-
-                    {/* <div className="flex flex-col gap-6">
-                <TypographyH4>Gráfico de deformaciones:</TypographyH4>
-                <Graph2DDeformed />
-              </div> */}
                   </div>
 
                   <p className="text-xl font-bold">Fin de los resultados!</p>
