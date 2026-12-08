@@ -7,13 +7,11 @@ import { Switch } from "@/components/ui/switch";
 import { Label as UILabel } from "@/components/ui/label";
 
 import { IProgramAdapter } from "../model/adapter";
-import { modelBounds } from "../model/geometry";
-import { ModelLayer } from "../layers/modelLayers";
-import { StructureViewport } from "../viewport/viewport";
+import { ModelEditor } from "./modelEditor";
 import { Section } from "../ui/programShell";
 
 /**
- * Pestaña "Modelo": el esquema interactivo arriba y, debajo, las tablas como vista
+ * Pestaña "Modelo": el editor gráfico arriba y, debajo, las tablas como vista
  * avanzada (sincronizadas con el dibujo porque leen el mismo store).
  */
 export function ModelWorkspace<T>({
@@ -34,16 +32,12 @@ export function ModelWorkspace<T>({
 
   return (
     <div className="flex flex-col gap-4">
-      <StructureViewport
-        bounds={modelBounds(model.nodes)}
-        exportName={`${adapter.key}-modelo`}
-        ariaLabel={`Esquema de ${adapter.title}`}
-      >
-        <ModelLayer
-          model={model}
-          options={{ showNodeNames: showNames, showMemberNames, showLoads }}
-        />
-      </StructureViewport>
+      <ModelEditor
+        adapter={adapter}
+        showNodeNames={showNames}
+        showMemberNames={showMemberNames}
+        showLoads={showLoads}
+      />
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
         <Toggle id="names" checked={showNames} onChange={setShowNames} label="Nombres de nudos" />

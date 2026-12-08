@@ -59,12 +59,20 @@ export function useViewport() {
   return ctx;
 }
 
+/** Datos de la vista que necesitan las herramientas (tolerancias en píxeles, cuadrícula). */
+export interface IInteractionContext {
+  pxToWorld: (px: number) => number;
+  gridStep: number;
+}
+
 export interface IViewportInteraction {
   /** Devuelve true si la herramienta toma el gesto (entonces no se desplaza la vista). */
-  onDown?: (p: IPoint, e: React.PointerEvent) => boolean;
-  onMove?: (p: IPoint, e: React.PointerEvent) => void;
-  onUp?: (p: IPoint, e: React.PointerEvent) => void;
-  onHover?: (p: IPoint | null) => void;
+  onDown?: (p: IPoint, e: React.PointerEvent, ctx: IInteractionContext) => boolean;
+  onMove?: (p: IPoint, e: React.PointerEvent, ctx: IInteractionContext) => void;
+  onUp?: (p: IPoint, e: React.PointerEvent, ctx: IInteractionContext) => void;
+  onHover?: (p: IPoint | null, ctx: IInteractionContext) => void;
+  /** Toque breve que no tomó la herramienta (no se movió la vista): sirve para deseleccionar. */
+  onTap?: (p: IPoint, ctx: IInteractionContext) => void;
   /** Se cancela el gesto de la herramienta (por ejemplo al empezar a pellizcar). */
   onCancel?: () => void;
   cursor?: string;
@@ -78,6 +86,8 @@ interface IStructureViewportProps {
   showGrid?: boolean;
   /** Cambiar esta clave vuelve a ajustar la vista al modelo. */
   fitKey?: string | number;
+  /** Zonas tapadas por controles propios (por ejemplo, la barra de herramientas). */
+  insets?: IInsets;
   /** Nombre base para exportar la imagen; si falta no se muestra el botón. */
   exportName?: string;
   /** Contenido extra para la barra de herramientas flotante (arriba a la derecha). */
@@ -89,7 +99,18 @@ interface IStructureViewportProps {
 
 const PADDING = 0.14;
 
-function fitView(bounds: IBounds, width: number, height: number): IView {
+/** Márgenes en píxeles que tapan controles flotantes (la vista se ajusta al resto). */
+export interface IInsets {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
+
+function fitView(bounds: IBounds, fullWidth: number, fullHeight: number, insets: IInsets = {}): IView {
+  const { top = 0, right = 0, bottom = 0, left = 0 } = insets;
+  const width = Math.max(fullWidth - left - right, 40);
+  const height = Math.max(fullHeight - top - bottom, 40);
   const w = Math.max(bounds.maxX - bounds.minX, 1e-6);
   const h = Math.max(bounds.maxY - bounds.minY, 1e-6);
   const extent = Math.max(w, h, 1);
@@ -101,7 +122,7 @@ function fitView(bounds: IBounds, width: number, height: number): IView {
   );
   const cx = (bounds.minX + bounds.maxX) / 2;
   const cy = (bounds.minY + bounds.maxY) / 2;
-  return { k, tx: width / 2 - cx * k, ty: height / 2 + cy * k };
+  return { k, tx: left + width / 2 - cx * k, ty: top + height / 2 + cy * k };
 }
 
 export function StructureViewport({
@@ -111,6 +132,7 @@ export function StructureViewport({
   interaction,
   showGrid = true,
   fitKey,
+  insets,
   exportName,
   toolbar,
   overlay,
@@ -136,9 +158,12 @@ export function StructureViewport({
     return () => observer.disconnect();
   }, []);
 
+  const insetsRef = useRef(insets);
+  insetsRef.current = insets;
+
   const fit = useCallback(() => {
     if (size.width === 0 || size.height === 0) return;
-    setView(fitView(boundsRef.current, size.width, size.height));
+    setView(fitView(boundsRef.current, size.width, size.height, insetsRef.current));
   }, [size.width, size.height]);
 
   useEffect(() => {
@@ -196,7 +221,7 @@ export function StructureViewport({
   const gesture = useRef<
     | { kind: "none" }
     | { kind: "tool" }
-    | { kind: "pan"; last: IPoint }
+    | { kind: "pan"; last: IPoint; start: IPoint }
     | { kind: "pinch"; distance: number; mid: IPoint }
   >({ kind: "none" });
 
@@ -213,6 +238,8 @@ export function StructureViewport({
     };
   };
 
+  const ictx = (): IInteractionContext => ({ pxToWorld, gridStep });
+
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0 && e.button !== 1) return;
     const p = local(e);
@@ -227,14 +254,14 @@ export function StructureViewport({
     if (pointers.current.size > 2) return;
 
     const consumed =
-      e.button !== 1 && interaction?.onDown?.(toWorld(p.x, p.y), e) === true;
-    gesture.current = consumed ? { kind: "tool" } : { kind: "pan", last: p };
+      e.button !== 1 && interaction?.onDown?.(toWorld(p.x, p.y), e, ictx()) === true;
+    gesture.current = consumed ? { kind: "tool" } : { kind: "pan", last: p, start: p };
   };
 
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const p = local(e);
     if (!pointers.current.has(e.pointerId)) {
-      if (e.pointerType === "mouse") interaction?.onHover?.(toWorld(p.x, p.y));
+      if (e.pointerType === "mouse") interaction?.onHover?.(toWorld(p.x, p.y), ictx());
       return;
     }
     pointers.current.set(e.pointerId, p);
@@ -255,9 +282,9 @@ export function StructureViewport({
       const dx = p.x - g.last.x;
       const dy = p.y - g.last.y;
       setView((v) => ({ ...v, tx: v.tx + dx, ty: v.ty + dy }));
-      gesture.current = { kind: "pan", last: p };
+      gesture.current = { ...g, last: p };
     } else if (g.kind === "tool") {
-      interaction?.onMove?.(toWorld(p.x, p.y), e);
+      interaction?.onMove?.(toWorld(p.x, p.y), e, ictx());
     }
   };
 
@@ -268,14 +295,18 @@ export function StructureViewport({
     const g = gesture.current;
     if (g.kind === "tool") {
       if (cancelled) interaction?.onCancel?.();
-      else interaction?.onUp?.(toWorld(p.x, p.y), e);
+      else interaction?.onUp?.(toWorld(p.x, p.y), e, ictx());
       gesture.current = { kind: "none" };
     } else if (g.kind === "pinch") {
       if (pointers.current.size === 1) {
         const [rest] = Array.from(pointers.current.values());
-        gesture.current = { kind: "pan", last: rest };
+        // el dedo que queda sigue desplazando, pero ya no cuenta como toque
+        gesture.current = { kind: "pan", last: rest, start: { x: -1e9, y: -1e9 } };
       } else if (pointers.current.size === 0) gesture.current = { kind: "none" };
     } else if (pointers.current.size === 0) {
+      if (g.kind === "pan" && !cancelled && Math.hypot(p.x - g.start.x, p.y - g.start.y) < 6) {
+        interaction?.onTap?.(toWorld(p.x, p.y), ictx());
+      }
       gesture.current = { kind: "none" };
     }
   };
@@ -302,7 +333,7 @@ export function StructureViewport({
         onPointerMove={onPointerMove}
         onPointerUp={(e) => endPointer(e, false)}
         onPointerCancel={(e) => endPointer(e, true)}
-        onPointerLeave={() => interaction?.onHover?.(null)}
+        onPointerLeave={() => interaction?.onHover?.(null, ictx())}
         onContextMenu={(e) => e.preventDefault()}
       >
         <rect width={size.width} height={size.height} className="fill-background" />
@@ -417,11 +448,7 @@ function Grid() {
       {lines}
       <line x1={origin.x} x2={origin.x} y1={0} y2={size.height} className="stroke-muted-foreground/40" />
       <line x1={0} x2={size.width} y1={origin.y} y2={origin.y} className="stroke-muted-foreground/40" />
-      <text
-        x={8}
-        y={size.height - 8}
-        className="fill-muted-foreground text-[11px]"
-      >
+      <text x={8} y={16} className="fill-muted-foreground text-[11px]">
         cuadrícula: {Number(gridStep.toPrecision(3))}
       </text>
     </g>
