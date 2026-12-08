@@ -1,91 +1,58 @@
-import { useState } from "react";
-import { useAtom } from "jotai";
+"use client";
 
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import TypographyH3 from "@/components/typography/typography-h3";
-import TypographyH4 from "@/components/typography/typography-h4";
+import { useAtom, useAtomValue } from "jotai";
 
-import { ChevronsUpDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { describeCombination } from "@/shared/structural/combinations/combinations";
 
 import ResponsePartial from "./responsePartial";
 
-import { atomGetAreRestrictedOnTop } from "../../store/areRestrictedsOnTop";
 import { atomGetResults } from "../../store/results";
+import { atomCombinations, atomProcedureCombination } from "../../store/combinations";
+import { seismicCategories } from "../../adapter/model";
 
-
+/**
+ * Procedimiento del método de rigidez para UNA combinación de carga: las matrices de
+ * rigidez no cambian entre combinaciones, solo los vectores de fuerzas.
+ */
 const Results = () => {
-  const [response] = useAtom(atomGetResults);
-  const [areRestrictedOnTop] = useAtom(atomGetAreRestrictedOnTop);
-  const [isOpen, setIsOpen] = useState(true);
-
-  // console.log(response);
+  const response = useAtomValue(atomGetResults);
+  const combinations = useAtomValue(atomCombinations);
+  const [current, setCurrent] = useAtom(atomProcedureCombination);
+  const currentResponse = response.cases[response.combinationId];
 
   return (
-    <div>
-      {/* Calculos  */}
-      <Collapsible open={isOpen} onOpenChange={setIsOpen} className="space-y-2">
-        <div className="flex items-center justify-between space-x-4">
-          {/* <h4 className="text-sm font-semibold">
-            ¿Deseas ver el procedimiento?
-          </h4> */}
-          <CollapsibleTrigger asChild>
-            <Button>
-              ¿Deseas ver el procedimiento?
-              <div className="ml-2">
-                <ChevronsUpDown className="h-4 w-4" />
-                <span className="sr-only">Toggle</span>
-              </div>
-            </Button>
-          </CollapsibleTrigger>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <span className="text-sm text-muted-foreground">Combinación que se desarrolla paso a paso:</span>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Combinación de carga">
+          {combinations.map((c) => (
+            <button
+              key={c.id}
+              aria-pressed={current?.id === c.id}
+              onClick={() => setCurrent(c.id)}
+              className={cn(
+                "h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition-colors",
+                current?.id === c.id ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-accent",
+              )}
+            >
+              <span className="font-medium">{c.name}</span>
+              <span className="ml-1 text-xs opacity-70">{describeCombination(c, seismicCategories)}</span>
+            </button>
+          ))}
         </div>
+      </div>
 
-        <CollapsibleContent className="space-y-2">
-          {response.status !== "preValidationError" &&
-            response.status !== "verticesError" &&
-            response.status !== "edgesError" && (
-              <Tabs defaultValue="noSeismic">
-                <TabsList className="grid w-full grid-cols-3">
-                  <TabsTrigger value="noSeismic">Sin sismo</TabsTrigger>
-                  {/* seismicLeft resta la fuerza sísmica en x (hacia la izquierda) */}
-                  <TabsTrigger value="seismicLeft">
-                    Sismo a la izquierda
-                  </TabsTrigger>
-                  <TabsTrigger value="seismicRight">
-                    Sismo a la derecha
-                  </TabsTrigger>
-                </TabsList>
-                <TabsContent value="noSeismic">
-                  <ResponsePartial
-                    currentResponse={response.cases.noSeismic}
-                    responseStatus={response.status}
-                    caseAnalysis={"noSeismic"}
-                  />
-                </TabsContent>
-                <TabsContent value="seismicLeft">
-                  <ResponsePartial
-                    currentResponse={response.cases.seismicLeft}
-                    responseStatus={response.status}
-                    caseAnalysis={"seismicLeft"}
-                  />
-                </TabsContent>
-                <TabsContent value="seismicRight">
-                  <ResponsePartial
-                    currentResponse={response.cases.seismicRight}
-                    responseStatus={response.status}
-                    caseAnalysis={"seismicRight"}
-                  />
-                </TabsContent>
-              </Tabs>
-            )}
-        </CollapsibleContent>
-      </Collapsible>
-
+      {response.status !== "preValidationError" &&
+        response.status !== "verticesError" &&
+        response.status !== "edgesError" &&
+        currentResponse && (
+          <ResponsePartial
+            currentResponse={currentResponse}
+            responseStatus={response.status}
+            caseAnalysis={response.combinationId}
+          />
+        )}
     </div>
   );
 };

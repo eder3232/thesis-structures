@@ -10,7 +10,7 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 
-import { atomGetFactorDead, atomGetFactorLive } from "../../store/factors";
+import { atomProcedureCombination } from "@/programs/frame2d-seismic/store/combinations";
 import {
   ILoadCategoriesTypes,
   loadCategoriesObject,
@@ -24,17 +24,9 @@ interface PropsAmplifiedLoad {
 const AmplifiedLoad = ({ value, loadCategory }: PropsAmplifiedLoad) => {
   let decimals = 2;
 
-  const [factorDead] = useAtom(atomGetFactorDead);
-  const [factorLive] = useAtom(atomGetFactorLive);
-
-  let factor: number;
-  if (loadCategory === "dead") {
-    factor = factorDead;
-  } else if (loadCategory === "live") {
-    factor = factorLive;
-  } else {
-    factor = 1;
-  }
+  // factor de la categoría en la combinación que se desarrolla en el procedimiento
+  const [combination] = useAtom(atomProcedureCombination);
+  const factor = combination?.factors[loadCategory] ?? 0;
 
   return (
     <>
@@ -51,7 +43,9 @@ const AmplifiedLoad = ({ value, loadCategory }: PropsAmplifiedLoad) => {
         <HoverCardContent className="w-64">
           <div className="flex flex-col">
             <span>{loadCategoriesObject[loadCategory].description}</span>
-            <span>Factor de amplificación: {factor}</span>
+            <span>
+              Factor en la combinación {combination?.name}: {factor}
+            </span>
           </div>
         </HoverCardContent>
       </HoverCard>

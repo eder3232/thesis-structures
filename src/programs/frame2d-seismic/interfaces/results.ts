@@ -60,45 +60,24 @@ export type IStatus =
   | "inverseMatrixError"
   | "ok";
 
-export const objectCases = {
-  noSeismic: {
-    label: "Sin carga sísmica",
-  },
-  seismicLeft: {
-    label: "Fuerza sísmica hacia la izquierda",
-  },
-  seismicRight: {
-    label: "Fuerza sísmica hacia la derecha",
-  },
-} as const;
-
-export type ICasesType = keyof typeof objectCases;
-
-export const arrayCases: ICasesType[] = Object.keys(
-  objectCases,
-) as ICasesType[];
+/** Id de la combinación de carga que se desarrolla en el procedimiento. */
+export type ICasesType = string;
 
 export interface IResponseResults {
   status: IStatus;
 
   errors: IErrorLogic[];
 
-  cases: {
-    noSeismic: {
-      data: IEdgesGetData;
-      results: IFrame2DResults;
-    };
-    seismicLeft: {
-      results: IFrame2DResults;
+  /** Combinación desarrollada (una sola, la elegida en el procedimiento). */
+  combinationId: string;
 
+  cases: Record<
+    string,
+    {
       data: IEdgesGetData;
-    };
-    seismicRight: {
       results: IFrame2DResults;
-
-      data: IEdgesGetData;
-    };
-  };
+    }
+  >;
 }
 
 export const createInitialData = () => ({

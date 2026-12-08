@@ -25,10 +25,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  atomGetFactorDead,
-  atomGetFactorLive,
-} from "@/programs/frame2d-seismic/store/factors";
+import { atomProcedureCombination } from "@/programs/frame2d-seismic/store/combinations";
 import { useAtom } from "jotai";
 
 interface Props {
@@ -38,17 +35,9 @@ interface Props {
 
 const ShowFEM = ({ data, loadCategory }: Props) => {
   const decimals = 2;
-  const [factorDead] = useAtom(atomGetFactorDead);
-  const [factorLive] = useAtom(atomGetFactorLive);
-
-  let factor: number;
-  if (loadCategory === "dead") {
-    factor = factorDead;
-  } else if (loadCategory === "live") {
-    factor = factorLive;
-  } else {
-    factor = 1;
-  }
+  // factor de la categoría en la combinación que se desarrolla en el procedimiento
+  const [combination] = useAtom(atomProcedureCombination);
+  const factor = combination?.factors[loadCategory] ?? 0;
 
   const amplified = {
     femIX: data.femIX * factor,
@@ -105,7 +94,9 @@ const ShowFEM = ({ data, loadCategory }: Props) => {
       <TabsContent value="amplified">
         <Table>
           <TableCaption>
-            <span>Factor de amplificación: {factor}</span>
+            <span>
+              Factor en la combinación {combination?.name}: {factor}
+            </span>
           </TableCaption>
           <TableHeader>
             <TableRow>

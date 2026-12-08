@@ -10,23 +10,12 @@ import { Edges } from "../logic/edges";
 import { atomGetVertices } from "../store/vertices";
 import { atomGetEdges } from "../store/edges";
 import { atomGetErrors } from "../store/errors/errors";
-import { atomModelView, SEISMIC_CATEGORY } from "./model";
+import { describeCombination } from "@/shared/structural/combinations/combinations";
+
+import { atomCombinations } from "../store/combinations";
+import { atomModelView, seismicCategories } from "./model";
 
 const solver = { Frame2D, Vertices, Edges } as unknown as IFrameSolverClasses;
-
-export interface ISeismicCase {
-  id: string;
-  label: string;
-  detail: string;
-  factors: ILoadFactors;
-}
-
-/** Casos del programa original: cargas de servicio, y con sismo hacia cada lado. */
-export const seismicCases: ISeismicCase[] = [
-  { id: "noSeismic", label: "Sin sismo", detail: "D + L", factors: { dead: 1, live: 1 } },
-  { id: "seismicRight", label: "Sismo →", detail: "D + L + S", factors: { dead: 1, live: 1, [SEISMIC_CATEGORY]: 1 } },
-  { id: "seismicLeft", label: "Sismo ←", detail: "D + L − S", factors: { dead: 1, live: 1, [SEISMIC_CATEGORY]: -1 } },
-];
 
 /** Resortes, desplazamientos impuestos y FEM personalizados, que no están en el modelo común. */
 export const atomSeismicExtras = atom((get) => {
@@ -66,10 +55,11 @@ export const atomSeismicResults = atom<ISResults>((get) => {
   const model = get(atomModelView);
   const extras = get(atomSeismicExtras);
   const out: ISResults = { status: "ok", dofPerNode: 3, cases: [], byCase: {} };
-  for (const c of seismicCases) {
+  // cada combinación se resuelve directamente con sus cargas factorizadas
+  for (const c of get(atomCombinations)) {
     const run = runFrameCase(solver, model, c.factors, extrasFor(extras, c.factors));
-    if (!run.ok) return { ...emptyResults(3, `${c.label}: ${run.message}`), status: "unstable" };
-    out.cases.push({ id: c.id, label: c.label, detail: c.detail });
+    if (!run.ok) return { ...emptyResults(3, `${c.name}: ${run.message}`), status: "unstable" };
+    out.cases.push({ id: c.id, label: c.name, detail: describeCombination(c, seismicCategories) });
     out.byCase[c.id] = run.results;
   }
   return out;

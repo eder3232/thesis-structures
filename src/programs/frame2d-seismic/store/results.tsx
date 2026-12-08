@@ -16,8 +16,8 @@ import { atomGetErrors } from "./errors/errors";
 import { loadCategoriesArray } from "../interfaces/loadCategories";
 import { AxisDOFArray } from "../interfaces/axis";
 import { produce } from "immer";
+import { atomProcedureCombination } from "./combinations";
 import {
-  arrayCases,
   createInitialData,
   createInitialResults,
   IResponseResults,
@@ -25,19 +25,16 @@ import {
 } from "../interfaces/results";
 
 export const atomGetResults = atom((get) => {
+  const combination = get(atomProcedureCombination);
+  const factor = (category: string) => combination?.factors[category] ?? 0;
+  const caseId = combination?.id ?? "none";
+
   const response: IResponseResults = {
     status: "ok",
     errors: [],
+    combinationId: caseId,
     cases: {
-      noSeismic: {
-        data: createInitialData(),
-        results: createInitialResults(),
-      },
-      seismicLeft: {
-        data: createInitialData(),
-        results: createInitialResults(),
-      },
-      seismicRight: {
+      [caseId]: {
         data: createInitialData(),
         results: createInitialResults(),
       },
@@ -69,9 +66,12 @@ export const atomGetResults = atom((get) => {
       y: v.coordinateY,
     },
     forces: {
-      x: loadCategoriesArray.reduce((a, c) => a + v.forces[c].x, 0),
-      y: loadCategoriesArray.reduce((a, c) => a + v.forces[c].y, 0),
-      z: loadCategoriesArray.reduce((a, c) => a + v.forces[c].z, 0),
+      // cargas de la combinación: Σ factor × carga de cada categoría, más el sismo
+      x:
+        loadCategoriesArray.reduce((a, c) => a + factor(c) * v.forces[c].x, 0) +
+        factor("seismic") * v.seismicForce,
+      y: loadCategoriesArray.reduce((a, c) => a + factor(c) * v.forces[c].y, 0),
+      z: loadCategoriesArray.reduce((a, c) => a + factor(c) * v.forces[c].z, 0),
     },
     displacements: {
       x: v.displacements.x,
@@ -95,28 +95,6 @@ export const atomGetResults = atom((get) => {
     },
   }));
 
-  const dataVerticesLeft: IInputVertex[] = structuredClone(
-    dataVerticesBase,
-  ).map((e, i) =>
-    produce(e, (draft) => {
-      draft.forces.x -= verticesData[i].seismicForce;
-    }),
-  );
-
-  const dataVerticesRight: IInputVertex[] = structuredClone(
-    dataVerticesBase,
-  ).map((e, i) =>
-    produce(e, (draft) => {
-      draft.forces.x += verticesData[i].seismicForce;
-    }),
-  );
-
-  const objectDataVertices = {
-    noSeismic: dataVerticesBase,
-    seismicLeft: dataVerticesLeft,
-    seismicRight: dataVerticesRight,
-  } as const;
-
   const dataEdgesBase: IInputEdge[] = edgesData.map((edge, i) => ({
     id: edge.name,
     area: edge.area,
@@ -126,33 +104,33 @@ export const atomGetResults = atom((get) => {
     to: edge.to,
     fixedEndMoments: {
       i: {
-        x: totalForces[i].total.femIX,
-        y: totalForces[i].total.femIY,
-        z: totalForces[i].total.femIZ,
+        x: factor("dead") * totalForces[i].dead.femIX +
+          factor("live") * totalForces[i].live.femIX,
+        y: factor("dead") * totalForces[i].dead.femIY +
+          factor("live") * totalForces[i].live.femIY,
+        z: factor("dead") * totalForces[i].dead.femIZ +
+          factor("live") * totalForces[i].live.femIZ,
       },
       j: {
-        x: totalForces[i].total.femJX,
-        y: totalForces[i].total.femJY,
-        z: totalForces[i].total.femJZ,
+        x: factor("dead") * totalForces[i].dead.femJX +
+          factor("live") * totalForces[i].live.femJX,
+        y: factor("dead") * totalForces[i].dead.femJY +
+          factor("live") * totalForces[i].live.femJY,
+        z: factor("dead") * totalForces[i].dead.femJZ +
+          factor("live") * totalForces[i].live.femJZ,
       },
     },
   }));
 
-  const objectDataEdges = {
-    noSeismic: structuredClone(dataEdgesBase),
-    seismicRight: structuredClone(dataEdgesBase),
-    seismicLeft: structuredClone(dataEdgesBase),
-  } as const;
-
   //Ejecutando para cada caso:
-  arrayCases.forEach((currentCase) => {
+  [caseId].forEach((currentCase) => {
     const vertices = new Vertices({
       userHasDefinedDOF: areDofDefinedByUser,
     });
 
-    objectDataVertices[currentCase].forEach((vertex, i) => {
+    dataVerticesBase.forEach((vertex, i) => {
       try {
-        vertices.add(objectDataVertices[currentCase][i]);
+        vertices.add(dataVerticesBase[i]);
       } catch (e) {
         if (e instanceof Error) {
           status = "verticesError";
@@ -169,9 +147,9 @@ export const atomGetResults = atom((get) => {
 
     const edges = new Edges(vertices.getData());
 
-    objectDataEdges[currentCase].forEach((edge, i) => {
+    dataEdgesBase.forEach((edge, i) => {
       try {
-        edges.add(objectDataEdges[currentCase][i]);
+        edges.add(dataEdgesBase[i]);
       } catch (e) {
         if (e instanceof Error) {
           status = "edgesError";

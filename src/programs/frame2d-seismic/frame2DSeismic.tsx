@@ -10,7 +10,7 @@ import { ModelWorkspace } from "@/shared/structural/editor/modelWorkspace";
 import AreDofDefinedByUser from "./components/areDofDefinedByUser";
 import VerticesTable from "./components/verticesTable/verticesTable";
 import EdgesTable from "./components/edgesTable/edgesTable";
-import LoadFactors from "./components/loadFactors";
+import CombinationsPanel from "./components/combinationsPanel";
 import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
 import VerticesErrors from "./components/errors/verticesErrors";
 import EdgesErrors from "./components/errors/edgesErrors";
@@ -46,7 +46,7 @@ const Frame2DSeismicComponent = () => {
       model={
         <ModelWorkspace
           adapter={seismicAdapter}
-          settings={<LoadFactors />}
+          settings={<CombinationsPanel />}
           tables={
             <div className="flex flex-col gap-4">
               <AreDofDefinedByUser />
@@ -62,7 +62,12 @@ const Frame2DSeismicComponent = () => {
         errors.length > 0 ? (
           <ErrorsList />
         ) : (
-          <ResultsWorkspace model={model} results={results} exportName="porticos-2d-plus" />
+          <ResultsWorkspace
+            model={model}
+            results={results}
+            exportName="porticos-2d-plus"
+            caseSelector={<CombinationsPanel />}
+          />
         )
       }
       procedure={
