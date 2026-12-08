@@ -3,16 +3,18 @@ import { produce } from "immer";
 import { v4 as uuidv4 } from "uuid";
 
 import { initialEdgesData } from "../data/currentData";
-import { ILoadsArray, ILoadsType, zeroLoads } from "../interfaces/loadTypes";
+import { ILoadsArray, zeroLoads } from "../interfaces/loadTypes";
 import { IInputReactEdges } from "../interfaces/edges";
 import { atomGetVertices } from "./vertices";
 // import { atomSetFEMAddRow, atomSetFEMRemoveRow } from "./fem/fem";
 import { atomGetEdgesErrors } from "./errors/edgesErrors";
-import { IFEM, zeroFEM } from "../interfaces/fem";
+import { IFEM } from "../interfaces/fem";
 import { atomGetErrors } from "./errors/errors";
 import { IInputReactVertices } from "../interfaces/vertices";
 import { ILoadCategoriesTypes } from "../interfaces/loadCategories";
 import { atomGetVerticesErrors } from "./errors/verticesErrors";
+import { computeLoadsFEM } from "../logic/loadsFEM";
+import { sumFixedEndForces } from "../../../shared/structural/fem/fixedEndForces";
 // import { atomGetResults } from "./results";
 
 type stringFields = "name" | "from" | "to";
@@ -248,77 +250,23 @@ export const atomSetEdgesDeleteRow = atom(null, (_get, set, index: number) => {
 
 export const atomGetTotalForces = atom((get) => {
   const edges = get(atomGetEdges);
-  // const vertices = get(atomGetVertices);
+  const vertices = get(atomGetVertices);
   const edgesErrors = get(atomGetEdgesErrors);
   if (edgesErrors.length > 0) return [];
+
+  // Los FEM se derivan de las cargas y de la longitud actual de cada barra.
+  const dataFromEdges = computeDataFromEdges({ edges, vertices });
+  if (!dataFromEdges.isOk) return [];
 
   const response: {
     dead: IFEM;
     live: IFEM;
     total: IFEM;
-  }[] = edges.map((e) => {
-    //(loop de arriba)Se busca devolver un array de igual dimension a los edges, en el cual cada edge debe tener el subtotal de cargas vivas, subtotal de cargas muertas y el totalTotal.
-    const dead = Object.keys(e.fem.dead).reduce((a, c) => {
-      //(loop de arriba)Se busca devolver un FEM con el total de las cargas muertas.
-      const typed = c as ILoadsType;
-
-      const totalForceForType = e.fem.dead[typed].reduce(
-        //(loop de arriba)Se busca devolver la suma de FEM para cada tipo de carga.
-
-        (a2, c2) => ({
-          femIX: a2.femIX + c2.FEM.femIX,
-          femIY: a2.femIY + c2.FEM.femIY,
-          femIZ: a2.femIZ + c2.FEM.femIZ,
-          femJX: a2.femIX + c2.FEM.femIX,
-          femJY: a2.femIY + c2.FEM.femIY,
-          femJZ: a2.femIZ + c2.FEM.femIZ,
-        }),
-        zeroFEM,
-      );
-
-      return {
-        femIX: a.femIX + totalForceForType.femIX,
-        femIY: a.femIY + totalForceForType.femIY,
-        femIZ: a.femIZ + totalForceForType.femIZ,
-        femJX: a.femJX + totalForceForType.femJX,
-        femJY: a.femJY + totalForceForType.femJY,
-        femJZ: a.femJZ + totalForceForType.femJZ,
-      };
-    }, zeroFEM);
-
-    const live = Object.keys(e.fem.dead).reduce((a, c) => {
-      const typed = c as ILoadsType;
-
-      const totalForceForType = e.fem.live[typed].reduce(
-        (a2, c2) => ({
-          femIX: a2.femIX + c2.FEM.femIX,
-          femIY: a2.femIY + c2.FEM.femIY,
-          femIZ: a2.femIZ + c2.FEM.femIZ,
-          femJX: a2.femJX + c2.FEM.femJX,
-          femJY: a2.femJY + c2.FEM.femJY,
-          femJZ: a2.femJZ + c2.FEM.femJZ,
-        }),
-        zeroFEM,
-      );
-
-      return {
-        femIX: a.femIX + totalForceForType.femIX,
-        femIY: a.femIY + totalForceForType.femIY,
-        femIZ: a.femIZ + totalForceForType.femIZ,
-        femJX: a.femJX + totalForceForType.femJX,
-        femJY: a.femJY + totalForceForType.femJY,
-        femJZ: a.femJZ + totalForceForType.femJZ,
-      };
-    }, zeroFEM);
-
-    const total = {
-      femIX: dead.femIX + live.femIX,
-      femIY: dead.femIY + live.femIY,
-      femIZ: dead.femIZ + live.femIZ,
-      femJX: dead.femJX + live.femJX,
-      femJY: dead.femJY + live.femJY,
-      femJZ: dead.femJZ + live.femJZ,
-    };
+  }[] = edges.map((e, i) => {
+    const length = dataFromEdges.payload[i].length;
+    const dead = computeLoadsFEM(e.fem.dead, length);
+    const live = computeLoadsFEM(e.fem.live, length);
+    const total = sumFixedEndForces([dead, live]);
 
     return {
       dead,

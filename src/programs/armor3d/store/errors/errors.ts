@@ -4,16 +4,13 @@ import { IErrors } from "../../interfaces/errors";
 
 import { atomGetEdgesErrors } from "./edgesErrors";
 import { atomGetVerticesErrors } from "./verticesErrors";
-import { atomGetDebounceError } from "./debounce";
 
 const atomErrors = atom<IErrors[]>((get) => {
   const edgesErrors = get(atomGetEdgesErrors);
   const verticesErrors = get(atomGetVerticesErrors);
-  const debounceError = get(atomGetDebounceError);
   return [
     ...structuredClone(edgesErrors),
     ...structuredClone(verticesErrors),
-    ...structuredClone(debounceError),
   ];
 });
 

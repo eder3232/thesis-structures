@@ -16,14 +16,11 @@ import VerticesTable from "./components/verticesTable/verticesTable";
 import Graphic2D from "./components/graphs/graphSchema/graphic2D";
 
 import { atomGetErrors } from "./store/errors/errors";
-import { atomEffectListener } from "./store/errors/debounce";
-import DebounceError from "./components/errors/debounceError";
 import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
 
 const Armor2D = () => {
   const [errors] = useAtom(atomGetErrors);
 
-  useAtom(atomEffectListener);
   return (
     <div className="flex flex-col gap-4">
       <TypographyH1>Armaduras 2D</TypographyH1>
@@ -47,7 +44,6 @@ const Armor2D = () => {
 
         <EdgesErrors />
 
-        <DebounceError />
       </div>
 
       <Graphic2D />

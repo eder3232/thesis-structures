@@ -16,13 +16,10 @@ import Results from "./components/results/results";
 import GraphSchema3D from "./components/graphs/graphSchema/graphSchema3D";
 
 import { atomGetErrors } from "./store/errors/errors";
-import { atomEffectListener } from "./store/errors/debounce";
-import DebounceError from "./components/errors/debounceError";
 
 const Armor3D = () => {
   const [errors] = useAtom(atomGetErrors);
 
-  useAtom(atomEffectListener);
   return (
     <div className="flex flex-col gap-4">
 
@@ -42,7 +39,6 @@ const Armor3D = () => {
       <div className="flex flex-col gap-4">
         <VerticesErrors />
         <EdgesErrors />
-        <DebounceError />
       </div>
 
       <GraphSchema3D />

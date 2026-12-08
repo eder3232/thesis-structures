@@ -338,7 +338,7 @@ export class Armor3D {
         if (value['isRestricted']) {
           this.f.restricted[
             this.utils.dofPointerInDataArray.get(value['dofInternal'])! -
-              this.verticesUtils.restrictedDOF
+              this.verticesUtils.unrestrictedDOF
           ][0] = value.force.toString() //`F-${key}`
           this.f.global[
             this.utils.dofPointerInDataArray.get(value['dofInternal'])!

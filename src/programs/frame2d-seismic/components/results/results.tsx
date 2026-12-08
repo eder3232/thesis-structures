@@ -57,11 +57,12 @@ const Results = () => {
               <Tabs defaultValue="noSeismic">
                 <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="noSeismic">Sin sismo</TabsTrigger>
+                  {/* seismicLeft resta la fuerza sísmica en x (hacia la izquierda) */}
                   <TabsTrigger value="seismicLeft">
-                    Sismo a la derecha
+                    Sismo a la izquierda
                   </TabsTrigger>
                   <TabsTrigger value="seismicRight">
-                    Sismo a la izquierda
+                    Sismo a la derecha
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="noSeismic">

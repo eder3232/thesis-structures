@@ -16,14 +16,11 @@ import { atomGetErrors } from "./store/errors/errors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
 import Graphic2D from "./components/graphs/graphSchema/graphic2D";
-import DebounceError from "./components/errors/debounceError";
 import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertiesForAllEdges";
-import { atomEffectListener } from "./store/errors/debounce";
 
 const Frame2DComponent = () => {
   useAtom(atomEffectUpdateFEMs);
   const [errors] = useAtom(atomGetErrors);
-  useAtom(atomEffectListener);
   
   return (
     <div className="flex flex-col gap-4">
@@ -48,7 +45,6 @@ const Frame2DComponent = () => {
 
         <FEMErrors />
 
-        <DebounceError />
       </div>
 
       <Graphic2D />

@@ -13,18 +13,15 @@ import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertie
 import VerticesErrors from "./components/errors/verticesErrors";
 import EdgesErrors from "./components/errors/edgesErrors";
 import FEMErrors from "./components/errors/femErrors";
-import DebounceError from "./components/errors/debounceError";
 import Graphic2D from "./components/graphs/graphSchema/graphic2D";
 // import { atomEffectUpdateFEMs } from "./store/fem/fem";
 import { atomGetErrors } from "./store/errors/errors";
 import AreRestrictedOnTop from "./components/areRestrictedsOnTop";
 import Results from "./components/results/results";
-import { atomEffectListener } from "./store/errors/debounce";
 
 const Frame2DSeismicComponent = () => {
   // useAtom(atomEffectUpdateFEMs);
   const [errors] = useAtom(atomGetErrors);
-  useAtom(atomEffectListener);
   return (
     <div className="flex flex-col gap-4">
       <TypographyH1>Porticos 2D Plus</TypographyH1>
@@ -50,7 +47,6 @@ const Frame2DSeismicComponent = () => {
 
         <FEMErrors />
 
-        <DebounceError />
       </div>
 
       <Graphic2D />

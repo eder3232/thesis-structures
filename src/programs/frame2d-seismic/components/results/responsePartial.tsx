@@ -581,7 +581,7 @@ const ResponsePartial = ({
                         <p>Diagrama de fuerza cortante:</p>
                         <Shear edge={key} caseAnalysis={caseAnalysis} />
                         <p>Diagrama de momento flector:</p>
-                        <Moment edge={key} />
+                        <Moment edge={key} caseAnalysis={caseAnalysis} />
                       </div>
                     </div>
                   ),

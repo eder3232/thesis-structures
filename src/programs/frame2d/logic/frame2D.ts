@@ -1,6 +1,7 @@
 import { IEdge, IEdgesGetData } from "./edges";
 import { IVertex, IVerticesUtils } from "./vertices";
 import { twoDimensionalArray } from "../utils/twoDimensionalArray";
+import { localEndForcesToGlobal } from "../../../shared/structural/fem/fixedEndForces";
 
 import { add, inv, multiply, subtract, transpose, zeros } from "mathjs";
 
@@ -377,7 +378,7 @@ export class Frame2D {
         if (value["isRestricted"]) {
           this.f.restricted[
             this.utils.dofPointerInDataArray.get(value["dofInternal"])! -
-              this.verticesUtils.restrictedDOF
+              this.verticesUtils.unrestrictedDOF
           ][0] = value.force.toString(); //`F-${key}`
           this.f.global[
             this.utils.dofPointerInDataArray.get(value["dofInternal"])!
@@ -409,24 +410,31 @@ export class Frame2D {
 
   buildForcesFixedEndMoments() {
     Array.from(this.edges.values()).map((edge) => {
+      // Los FEM se ingresan en ejes locales de la barra: se pasan a globales con Tᵀ
+      // antes de ensamblarlos (en barras horizontales Tᵀ es la identidad).
+      const femGlobal = localEndForcesToGlobal(
+        edge.fixedEndMoments,
+        edge.cos,
+        edge.sin,
+      );
       this.FEM.global[
         this.utils.dofPointerInDataArray.get(edge.DOF.table[0].internal)!
-      ][0] += edge.fixedEndMoments.i.x;
+      ][0] += femGlobal.i.x;
       this.FEM.global[
         this.utils.dofPointerInDataArray.get(edge.DOF.table[1].internal)!
-      ][0] += edge.fixedEndMoments.i.y;
+      ][0] += femGlobal.i.y;
       this.FEM.global[
         this.utils.dofPointerInDataArray.get(edge.DOF.table[2].internal)!
-      ][0] += edge.fixedEndMoments.i.z;
+      ][0] += femGlobal.i.z;
       this.FEM.global[
         this.utils.dofPointerInDataArray.get(edge.DOF.table[3].internal)!
-      ][0] += edge.fixedEndMoments.j.x;
+      ][0] += femGlobal.j.x;
       this.FEM.global[
         this.utils.dofPointerInDataArray.get(edge.DOF.table[4].internal)!
-      ][0] += edge.fixedEndMoments.j.y;
+      ][0] += femGlobal.j.y;
       this.FEM.global[
         this.utils.dofPointerInDataArray.get(edge.DOF.table[5].internal)!
-      ][0] += edge.fixedEndMoments.j.z;
+      ][0] += femGlobal.j.z;
     });
 
     const u = this.verticesUtils.unrestrictedDOF;

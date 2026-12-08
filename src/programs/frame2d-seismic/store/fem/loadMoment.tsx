@@ -104,7 +104,8 @@ export const atomSetLoadMomentUpdate = atom(
         const jy = (6 * m * a * b) / length ** 3;
 
         const iz = ((m * b) / length) * ((3 * b) / length - 2);
-        const jz = ((m * b) / length) * (2 - (3 * a) / length);
+        // Corregido: femJZ = (m·a/L)·(3a/L − 2) (antes usaba b y no cumplía el equilibrio).
+        const jz = ((m * a) / length) * ((3 * a) / length - 2);
 
         draft[edgeIndex]["fem"][loadCategory]["moment"][loadIndex].FEM.femIY =
           iy;

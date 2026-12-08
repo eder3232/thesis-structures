@@ -1,4 +1,6 @@
-import { atomGetGraphMoment } from "@/programs/frame2d/store/graphics/moment/graphMoment";
+// Antes importaba el store de frame2d: mostraba datos de otro programa e ignoraba el caso.
+import { atomGetGraphMoment } from "../../../store/graphs/locals/moment/graphMoment";
+import { ICasesType } from "../../../interfaces/results";
 import { IDiagramData } from "@/programs/frame2d/store/graphics/shear/computeShear";
 import { Box, Html, Line, OrthographicCamera, Sphere } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
@@ -8,16 +10,17 @@ import { ICoordinate3D } from "../../../../armor2d/interfaces/utils";
 
 interface ShearProps {
   edge: string;
+  caseAnalysis: ICasesType;
 }
 
-const Shear = ({ edge }: ShearProps) => {
+const Shear = ({ caseAnalysis, edge }: ShearProps) => {
   const [graph] = useAtom(atomGetGraphMoment);
 
-  const currentDiagram = graph.diagrams.find(
+  const currentDiagram = graph.cases[caseAnalysis].diagrams.find(
     (diagram) => diagram.edgeId === edge,
-  )!;
+  );
 
-  if (graph.status !== "ok") return null;
+  if (graph.status !== "ok" || currentDiagram === undefined) return null;
 
   // console.log(graph)
   return (

@@ -12,6 +12,13 @@ import { produce } from "immer";
 import { IFEM } from "../../interfaces/fem";
 
 import { atomEffect } from "jotai-effect";
+import {
+  femMomentLoad,
+  femPartialUniformLoad,
+  femPointLoad,
+  femUniformLoad,
+  sumFixedEndForces,
+} from "../../../../shared/structural/fem/fixedEndForces";
 
 export const FEMzero = {
   femIX: 0,
@@ -81,32 +88,20 @@ export const atomGetFEM = atom((get) => get(atomFEM));
 
 export const atomSumFEM = atom((get) => {
   const fem = get(atomFEM);
-  return fem.map((e) => ({
-    femIX:
-      e.loads.point.reduce((acc, curr) => acc + curr.FEM.femIX, 0) +
-      e.loads.distributed.reduce((acc, curr) => acc + curr.FEM.femIX, 0) +
-      e.loads.moment.reduce((acc, curr) => acc + curr.FEM.femIX, 0),
-    femIY:
-      e.loads.point.reduce((acc, curr) => acc + curr.FEM.femIY, 0) +
-      e.loads.distributed.reduce((acc, curr) => acc + curr.FEM.femIY, 0) +
-      e.loads.moment.reduce((acc, curr) => acc + curr.FEM.femIY, 0),
-    femIZ:
-      e.loads.point.reduce((acc, curr) => acc + curr.FEM.femIZ, 0) +
-      e.loads.distributed.reduce((acc, curr) => acc + curr.FEM.femIZ, 0) +
-      e.loads.moment.reduce((acc, curr) => acc + curr.FEM.femIZ, 0),
-    femJX:
-      e.loads.point.reduce((acc, curr) => acc + curr.FEM.femJX, 0) +
-      e.loads.distributed.reduce((acc, curr) => acc + curr.FEM.femJX, 0) +
-      e.loads.moment.reduce((acc, curr) => acc + curr.FEM.femJX, 0),
-    femJY:
-      e.loads.point.reduce((acc, curr) => acc + curr.FEM.femJY, 0) +
-      e.loads.distributed.reduce((acc, curr) => acc + curr.FEM.femJY, 0) +
-      e.loads.moment.reduce((acc, curr) => acc + curr.FEM.femJY, 0),
-    femJZ:
-      e.loads.point.reduce((acc, curr) => acc + curr.FEM.femJZ, 0) +
-      e.loads.distributed.reduce((acc, curr) => acc + curr.FEM.femJZ, 0) +
-      e.loads.moment.reduce((acc, curr) => acc + curr.FEM.femJZ, 0),
-  }));
+  const edgesLength = get(atomGetEdgeLength);
+  // Los FEM se derivan de las cargas y de la longitud ACTUAL de cada barra
+  // (antes se guardaban al escribir la carga y no incluían las cargas parciales).
+  return fem.map((e, i) => {
+    const length = edgesLength[i] ?? 0;
+    return sumFixedEndForces([
+      ...e.loads.point.map((l) => femPointLoad(l.load, l.position, length)),
+      ...e.loads.distributed.map((l) => femUniformLoad(l.load, length)),
+      ...e.loads.distributedIntermediate.map((l) =>
+        femPartialUniformLoad(l.load, l.start, l.end, length),
+      ),
+      ...e.loads.moment.map((l) => femMomentLoad(l.load, l.position, length)),
+    ]);
+  });
 });
 
 const atomFinalFEM = atom((get) => {
