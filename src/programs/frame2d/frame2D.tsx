@@ -4,6 +4,7 @@ import { useAtom, useAtomValue } from "jotai";
 
 import TypographyH3 from "@/components/typography/typography-h3";
 import { ResultsWorkspace } from "@/shared/structural/results/resultsWorkspace";
+import { ProcedureExplorer } from "@/shared/structural/process/procedureExplorer";
 import { ProgramShell } from "@/shared/structural/ui/programShell";
 import { ModelWorkspace } from "@/shared/structural/editor/modelWorkspace";
 
@@ -19,7 +20,13 @@ import ChangePropertiesForAllEdges from "./components/edgesTable/changePropertie
 import { atomEffectUpdateFEMs } from "./store/fem/fem";
 import { atomGetErrors } from "./store/errors/errors";
 import { frameAdapter, atomModelView } from "./adapter/model";
+import { atomProcedureData } from "./adapter/procedure";
 import { atomFrameResults } from "./adapter/results";
+
+const Explorer = () => {
+  const data = useAtomValue(atomProcedureData);
+  return data ? <ProcedureExplorer data={data} /> : null;
+};
 
 const ErrorsList = () => (
   <div className="flex flex-col gap-2">
@@ -69,7 +76,19 @@ const Frame2DComponent = () => {
         <div className="flex flex-col gap-4">
           <TypographyH3>Método de rigidez paso a paso</TypographyH3>
           <AreRestrictedOnTop />
-          {errors.length === 0 ? <Results /> : <ErrorsList />}
+          {errors.length === 0 ? (
+            <>
+              <Explorer />
+              <details className="group rounded-lg border bg-card">
+                <summary className="cursor-pointer select-none p-4 font-medium">Desarrollo completo con fórmulas</summary>
+                <div className="border-t p-4">
+                  <Results />
+                </div>
+              </details>
+            </>
+          ) : (
+            <ErrorsList />
+          )}
         </div>
       }
     />

@@ -88,6 +88,7 @@ export function Label({
   anchor = "middle",
   size = 12,
   weight,
+  style,
 }: {
   x: number;
   y: number;
@@ -96,6 +97,7 @@ export function Label({
   anchor?: "start" | "middle" | "end";
   size?: number;
   weight?: number;
+  style?: React.CSSProperties;
 }) {
   return (
     <text
@@ -104,7 +106,7 @@ export function Label({
       textAnchor={anchor}
       dominantBaseline="middle"
       className={`${className} stroke-background`}
-      style={{ fontSize: size, paintOrder: "stroke", strokeWidth: 3, fontWeight: weight }}
+      style={{ fontSize: size, paintOrder: "stroke", strokeWidth: 3, fontWeight: weight, ...style }}
     >
       {children}
     </text>
