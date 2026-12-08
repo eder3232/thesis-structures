@@ -105,7 +105,7 @@ export function MatrixGrid({
                           pad,
                           onCellClick && "cursor-pointer hover:outline hover:outline-1 hover:outline-primary",
                           Math.abs(v) < 1e-9 && !s?.background && "text-muted-foreground/50",
-                          s?.pulse && "animate-[pulse_1.2s_ease-in-out_2]",
+                          s?.pulse && "animate-[pulse_1.2s_ease-in-out_2] motion-reduce:animate-none",
                           isSelected && "outline outline-2 outline-primary",
                         )}
                         style={{ background: s?.background, color: s?.color, boxShadow: s?.ring ? `inset 0 0 0 2px ${s.ring}` : undefined }}

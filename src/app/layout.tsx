@@ -1,10 +1,11 @@
 import { Inter as FontSans } from 'next/font/google'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
 import { cn } from '@/lib/utils'
 
 import JotaiProvider from '@/shared/providers/jotai-provider'
 import ThemeProvider from '@/shared/providers/theme-provider'
+import ServiceWorker from '@/shared/providers/service-worker'
 
 import { siteConfig } from '@/shared/config/site'
 
@@ -21,11 +22,21 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   title: siteConfig.name,
   description: siteConfig.description,
+  appleWebApp: { capable: true, title: 'Estructuras', statusBarStyle: 'default' },
+  other: { 'mobile-web-app-capable': 'yes' },
   icons: [
+    { rel: 'apple-touch-icon', url: '/icons/icon-192.png' },
     {
       url: '/bocchi_right.ico',
       href: '/bocchi_right.ico',
     },
+  ],
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 }
 
@@ -42,6 +53,7 @@ export default function RootLayout({
           fontSans.variable
         )}
       >
+        <ServiceWorker />
         <JotaiProvider>
           <ThemeProvider
             attribute="class"
